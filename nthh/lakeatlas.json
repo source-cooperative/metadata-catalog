@@ -4,15 +4,16 @@
   "stac_version": "1.1.0",
   "id": "nthh/lakeatlas",
   "title": "HydroATLAS LakeATLAS v1.0 \u2014 global hydro-environmental lake attributes",
-  "description": "LakeATLAS v1.0 provides global lake polygons and separate pour-point layers carrying hydro-environmental attributes from HydroATLAS, as spatially ordered GeoParquet files. A versioned field-semantics supplement and separately versioned PMTiles for map display accompany the analytical release.",
+  "description": "Global lake polygons and pour points from HydroATLAS (LakeATLAS v1.0) with hydro-environmental attributes, published as spatially ordered GeoParquet files with a field-semantics supplement and PMTiles for map display.",
   "keywords": [
     "hydrology",
     "geoparquet",
     "pmtiles",
     "global-coverage",
-    "land-cover",
+    "hydrography",
     "climate",
-    "topography"
+    "topography",
+    "land-cover"
   ],
   "providers": [
     {
@@ -77,77 +78,33 @@
       "rel": "via",
       "href": "https://source.coop/nthh/lakeatlas",
       "title": "Source Cooperative product page"
-    },
-    {
-      "href": "README.md",
-      "rel": "describedby",
-      "type": "text/markdown"
-    },
-    {
-      "href": "AGENTS.md",
-      "rel": "agents",
-      "type": "text/markdown"
-    },
-    {
-      "href": "display/thumbnail.png",
-      "rel": "thumbnail",
-      "type": "image/png"
-    },
-    {
-      "href": "https://doi.org/10.6084/m9.figshare.19312001.v1",
-      "rel": "via",
-      "title": "LakeATLAS v1.0 producer data and documentation",
-      "type": "text/html"
-    },
-    {
-      "href": "https://creativecommons.org/licenses/by/4.0/",
-      "rel": "license",
-      "type": "text/html"
-    },
-    {
-      "rel": "cite-as",
-      "href": "https://doi.org/10.1038/s41597-022-01425-z"
     }
   ],
+  "featured": 0,
+  "exts": {
+    "json": 7,
+    "pmtiles": 2,
+    "pdf": 2,
+    "parquet": 2,
+    "md": 1,
+    "png": 1,
+    "txt": 1
+  },
+  "disabled": false,
+  "total_bytes": 3084873174,
+  "updated_at": "2026-11-07T22:02:57.617Z",
+  "created_at": "2026-11-06T23:43:47.646Z",
   "ext_bytes": {
     "pmtiles": 1599214526,
     "parquet": 1427772917,
     "pdf": 57712741,
-    "json": 2058371,
-    "py": 334793,
-    "lock": 226662,
-    "txt": 117655,
-    "md": 58334,
-    "": 12152,
-    "yaml": 10734,
-    "png": 4138,
-    "toml": 582
+    "png": 118659,
+    "json": 48309,
+    "md": 5586,
+    "txt": 436
   },
-  "total_bytes": 3087523605,
-  "objects_updated_at": "2026-11-12T22:30:17+00:00",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "exts": {
-    "json": 48,
-    "py": 20,
-    "md": 13,
-    "txt": 5,
-    "pmtiles": 2,
-    "yaml": 2,
-    "lock": 2,
-    "toml": 2,
-    "parquet": 2,
-    "": 2,
-    "pdf": 2,
-    "png": 1
-  },
-  "disabled": false,
   "data_mode": null,
-  "created_at": "2026-11-06T23:43:47.646Z",
-  "featured": 0,
-  "object_count": 101,
+  "object_count": 16,
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -155,18 +112,19 @@
       "prefix": "nthh/lakeatlas/"
     }
   },
-  "product_id": "lakeatlas",
-  "updated_at": "2026-11-07T22:02:57.617Z",
   "account_id": "nthh",
+  "product_id": "lakeatlas",
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
   "visibility": "public",
-  "readme": "## README.md\n# LakeATLAS v1.0 \u2014 global lake attributes and pour points\n\nLakeATLAS lake polygons and pour points with hydro-environmental attributes in separate spatially ordered GeoParquet files, with a versioned field-semantics supplement. Separately versioned PMTiles provide map display for both layers and source-ID attribute lookup.\n\n**Validated hosted release:** `lakeatlas-v1.0-r2`. The canonical record binds the public Source Cooperative package and its completed hosting checks.\n\n## Scope and formats\n\nTwo analytic GeoParquet assets from the pinned LakeATLAS v1.0 producer File Geodatabase: the complete polygon layer and separate pour-point layer. The deterministic spatially ordered representations preserve producer OBJECTID, Hylak_id and all decoded source fields, nulls, and WKB; WGS84 bbox fields support spatial filtering. No geometries are repaired or simplified. Attribute years vary by source and do not represent a 2026 observation.\n\nFormats: `application/json`, `application/pdf`, `application/vnd.apache.parquet`, `application/vnd.pmtiles`, `image/png`, `text/markdown`.\n\n## Producer, source, and license\n\n- Producer attribution: HydroSHEDS / HydroATLAS authors; Lehner, Messager, Korver and Linke (2022), DOI 10.1038/s41597-022-01425-z. Original conversion evidence retains Folia attribution.\n- License: Mixed field-level terms: the producer catalog identifies CC BY 4.0 and ODbL 1.0 attributes. Retain the catalog, source attribution and original-source notices; do not describe the entire attribute table as uniformly CC BY 4.0.\n- Temporal scope: Observation and model-input dates vary by contributing attribute; use the producer catalog and field supplement for interpretation.\n\n- [License terms](https://creativecommons.org/licenses/by/4.0/)\n- [Research paper](https://doi.org/10.1038/s41597-022-01425-z)\n- [Dataset release](https://doi.org/10.6084/m9.figshare.19312001.v1)\n- [Folia converter/host](https://folia.sh)\n- [Producer technical documentation](https://ndownloader.figshare.com/files/35959532)\n- [Producer attribute catalogue](https://ndownloader.figshare.com/files/35959535)\n- [Original download](https://ndownloader.figshare.com/files/35959544)\n- [Producer: HydroSHEDS / HydroATLAS authors](https://www.hydrosheds.org/products/hydroatlas)\n\n## Release files\n\n- [lakeatlas-polygons.parquet](releases/lakeatlas-v1.0-r2/assets/lakeatlas-polygons.parquet) (asset)\n- [lakeatlas-pour-points.parquet](releases/lakeatlas-v1.0-r2/assets/lakeatlas-pour-points.parquet) (asset)\n- [thumbnail.png](releases/lakeatlas-v1.0-r2/display/thumbnail.png) (display_derivatives)\n- [data-license.json](releases/lakeatlas-v1.0-r2/licenses/data-license.json) (data_license)\n- [source-license.json](releases/lakeatlas-v1.0-r2/licenses/source-license.json) (source_license)\n- [lakeatlas-polygons-field-dictionary.json](releases/lakeatlas-v1.0-r2/metadata/lakeatlas-polygons-field-dictionary.json) (field_dictionary)\n- [lakeatlas-pour-points-field-dictionary.json](releases/lakeatlas-v1.0-r2/metadata/lakeatlas-pour-points-field-dictionary.json) (field_dictionary)\n- [clean-rebuild.json](releases/lakeatlas-v1.0-r2/provenance/clean-rebuild.json) (supporting_files)\n- [evidence-provenance.json](releases/lakeatlas-v1.0-r2/provenance/evidence-provenance.json) (supporting_files)\n- [rebuild-environment.json](releases/lakeatlas-v1.0-r2/provenance/rebuild-environment.json) (supporting_files)\n- [source-fidelity.json](releases/lakeatlas-v1.0-r2/provenance/source-fidelity.json) (supporting_files)\n- [source-inspection.json](releases/lakeatlas-v1.0-r2/provenance/source-inspection.json) (supporting_files)\n- [spatial-order-polygons-clean.json](releases/lakeatlas-v1.0-r2/provenance/spatial-order-polygons-clean.json) (supporting_files)\n- [spatial-order-polygons-primary.json](releases/lakeatlas-v1.0-r2/provenance/spatial-order-polygons-primary.json) (supporting_files)\n- [spatial-order-pour-points-clean.json](releases/lakeatlas-v1.0-r2/provenance/spatial-order-pour-points-clean.json) (supporting_files)\n- [spatial-order-pour-points-primary.json](releases/lakeatlas-v1.0-r2/provenance/spatial-order-pour-points-primary.json) (supporting_files)\n- [spatial-pruning-polygons-clean.json](releases/lakeatlas-v1.0-r2/provenance/spatial-pruning-polygons-clean.json) (supporting_files)\n- [spatial-pruning-polygons-primary.json](releases/lakeatlas-v1.0-r2/provenance/spatial-pruning-polygons-primary.json) (supporting_files)\n- [spatial-pruning-pour-points-clean.json](releases/lakeatlas-v1.0-r2/provenance/spatial-pruning-pour-points-clean.json) (supporting_files)\n- [spatial-pruning-pour-points-primary.json](releases/lakeatlas-v1.0-r2/provenance/spatial-pruning-pour-points-primary.json) (supporting_files)\n- [ATTRIBUTION.md](releases/lakeatlas-v1.0-r2/source/ATTRIBUTION.md) (supporting_files)\n- [HydroATLAS_TechDoc_v10_1.pdf](releases/lakeatlas-v1.0-r2/source/HydroATLAS_TechDoc_v10_1.pdf) (supporting_files)\n- [LakeATLAS_Catalog_v10.pdf](releases/lakeatlas-v1.0-r2/source/LakeATLAS_Catalog_v10.pdf) (supporting_files)\n- [attribution.json](releases/lakeatlas-v1.0-r2/source/attribution.json) (source_attribution)\n- [field-semantics.json](metadata/field-semantics-v1/field-semantics.json) (supplement)\n- [README.md](metadata/field-semantics-v1/README.md) (supplement)\n- [build_semantics.py](metadata/field-semantics-v1/build_semantics.py) (supplement)\n\n## Display package\n\nDisplay release: `display-v1`. The manifest is pinned at SHA-256 `ed70989525111682a294b6aadf1118a1ebfaefff863d645c6c805c5e8eafb70f`.\nDisplay assets are separate immutable derivatives bound to this analytical release.\n- [Display manifest](display/display-v1/manifest.json)\n- [Lakeatlas Polygons PMTiles](display/display-v1/assets/lakeatlas-polygons.pmtiles) (1190009288 bytes; SHA-256 `394594baa10516b5bdea3841cdbbd7f8603412475059f846f5704386a72f71be`)\n  - [Map style](display/display-v1/styles/lakeatlas-polygons.json)\n- [Lakeatlas Pour Points PMTiles](display/display-v1/assets/lakeatlas-pour-points.pmtiles) (409205238 bytes; SHA-256 `68c28ecb4585378e0e729a5c72902214e935fa7645a6bef68372f0ec61bc4ffb`)\n  - [Map style](display/display-v1/styles/lakeatlas-pour-points.json)\n\n## Limitations\n\n- Polygons and pour points are distinct producer layers, each retained separately.\n- Attribute codes, scaling, spatial extent and aggregation rules must be interpreted using the versioned field-semantics supplement and producer documentation.\n- The metadata supplement is separate from the unchanged immutable r2 analytical package.\n- Live GEE counts and 522 sampled IDs per layer match. Both layers have numeric differences including integral GEE GDP values; the polygon layer also has three narrow source spikes absent spatially from GEE. Strict parity fails. No exhaustive GEE or independent scientific-accuracy claim.\n\nPublic hosting checks are bound in the canonical report. Scientific validation retains its documented scope.\n",
+  "objects_updated_at": "2026-11-12T22:30:17+00:00",
+  "readme": "## README.md\n# LakeATLAS v1.0 \u2014 global lake attributes and pour points\n\nLakeATLAS lake polygons and pour points with hydro-environmental attributes in separate spatially ordered GeoParquet files, with a versioned field-semantics supplement. Separately versioned PMTiles provide map display for both layers and source-ID attribute lookup.\n\nObservation and model-input dates vary by contributing attribute; use the producer catalog and field supplement for interpretation.\n\n## Files\n\nUse GeoParquet for analysis and PMTiles for maps. Field dictionaries describe columns and units.\n\n| File | Size |\n| --- | ---: |\n| [lakeatlas-polygons-v1.0.parquet](https://data.source.coop/nthh/lakeatlas/lakeatlas-polygons-v1.0.parquet) | 1.14 GB |\n| [lakeatlas-polygons-v1.0.fields.json](https://data.source.coop/nthh/lakeatlas/lakeatlas-polygons-v1.0.fields.json) | 19.7 kB |\n| [lakeatlas-pour-points-v1.0.parquet](https://data.source.coop/nthh/lakeatlas/lakeatlas-pour-points-v1.0.parquet) | 283.78 MB |\n| [lakeatlas-pour-points-v1.0.fields.json](https://data.source.coop/nthh/lakeatlas/lakeatlas-pour-points-v1.0.fields.json) | 19.5 kB |\n| [lakeatlas-polygons-v1.0.pmtiles](https://data.source.coop/nthh/lakeatlas/lakeatlas-polygons-v1.0.pmtiles) | 1.19 GB |\n| [lakeatlas-pour-points-v1.0.pmtiles](https://data.source.coop/nthh/lakeatlas/lakeatlas-pour-points-v1.0.pmtiles) | 409.21 MB |\n| [LICENSE.txt](https://data.source.coop/nthh/lakeatlas/LICENSE.txt) | 0.4 kB |\n| [manifest-20261111.json](https://data.source.coop/nthh/lakeatlas/manifest-20261111.json) | 3.3 kB |\n| [lakeatlas-polygons-v1.0-presentation-v2.style.json](https://data.source.coop/nthh/lakeatlas/lakeatlas-polygons-v1.0-presentation-v2.style.json) | 2.0 kB |\n| [lakeatlas-pour-points-v1.0-presentation-v2.style.json](https://data.source.coop/nthh/lakeatlas/lakeatlas-pour-points-v1.0-presentation-v2.style.json) | 2.8 kB |\n| [lakeatlas-preview-v2.png](https://data.source.coop/nthh/lakeatlas/lakeatlas-preview-v2.png) | 118.7 kB |\n| [HydroATLAS_TechDoc_v10_1.pdf](https://data.source.coop/nthh/lakeatlas/HydroATLAS_TechDoc_v10_1.pdf) | 3.66 MB |\n| [LakeATLAS_Catalog_v10.pdf](https://data.source.coop/nthh/lakeatlas/LakeATLAS_Catalog_v10.pdf) | 54.06 MB |\n\n## Supporting documentation\n\n- [field-semantics.json](https://raw.githubusercontent.com/nthh/data-publications/c0ad1cc5c18d69d3915f01bda478cb300d13b12f/datasets/lakeatlas/metadata-enhancements/v1/field-semantics.json)\n- [README.md](https://github.com/nthh/data-publications/blob/c0ad1cc5c18d69d3915f01bda478cb300d13b12f/datasets/lakeatlas/metadata-enhancements/v1/README.md)\n\n## Schema\n\n[Column definitions in the catalog](https://nthh.github.io/data-publications/lakeatlas/collection.json) include names, storage types and descriptions. Use the field dictionaries and producer documentation above for units, coded values and limitations.\n\n\n## Read with DuckDB\n\nQuery the remote GeoParquet directly:\n\n```sql\nSELECT count(*) AS feature_count FROM read_parquet('https://data.source.coop/nthh/lakeatlas/lakeatlas-polygons-v1.0.parquet');\nSELECT * FROM read_parquet('https://data.source.coop/nthh/lakeatlas/lakeatlas-polygons-v1.0.parquet') LIMIT 5;\n```\n\nThe `.style.json` files show the PMTiles in a MapLibre viewer with the PMTiles protocol installed. Preview images are generalized displays; they are not analytical geometry.\n\n## Attribution and license\n\nHydroSHEDS / HydroATLAS authors; Lehner, Messager, Korver and Linke (2022), DOI 10.1038/s41597-022-01425-z.\n\nMixed field-level terms: the producer catalog identifies CC BY 4.0 and ODbL 1.0 attributes. Retain the catalog, source attribution and original-source notices; do not describe the entire attribute table as uniformly CC BY 4.0.\n\nIndependently maintained by [nthh](https://source.coop/nthh).\n\n- [License terms](https://creativecommons.org/licenses/by/4.0/)\n- [Research paper](https://doi.org/10.1038/s41597-022-01425-z)\n- [Dataset release](https://doi.org/10.6084/m9.figshare.19312001.v1)\n- [Producer technical documentation](https://ndownloader.figshare.com/files/35959532)\n- [Producer attribute catalogue](https://ndownloader.figshare.com/files/35959535)\n- [Original download](https://ndownloader.figshare.com/files/35959544)\n- [Processor: nthh](https://source.coop/nthh/lakeatlas)\n- [Producer: HydroSHEDS / HydroATLAS authors](https://www.hydrosheds.org/products/hydroatlas)\n\n## Limitations\n\n- Polygons and pour points are distinct producer layers, each retained separately.\n- Attribute codes, scaling, spatial extent and aggregation rules must be interpreted using the versioned field-semantics supplement and producer documentation.\n- The metadata supplement is separate from the unchanged immutable r2 analytical package.\n- Live GEE counts and 522 sampled IDs per layer match. Both layers have numeric differences including integral GEE GDP values; the polygon layer also has three narrow source spikes absent spatially from GEE. Strict parity fails. No exhaustive GEE or independent scientific-accuracy claim.\n\n[Conversion scripts and validation](https://github.com/nthh/data-publications/tree/main/datasets/lakeatlas) \u00b7 [Portolan map](https://browser.portolan-sdi.org/#/external/nthh.github.io/data-publications/lakeatlas/collection.json)\n\nVersioned filenames and checksum manifests identify the published data.\n\n\n## Query lakeatlas-pour-points-v1.0.parquet\n\n```sql\nSELECT count(*) AS feature_count FROM read_parquet('https://data.source.coop/nthh/lakeatlas/lakeatlas-pour-points-v1.0.parquet');\nSELECT * FROM read_parquet('https://data.source.coop/nthh/lakeatlas/lakeatlas-pour-points-v1.0.parquet') LIMIT 5;\n```\n",
   "_review": [
-    "license: AI returned 'unknown' (README does not state a license). Verify with publisher before flipping to _state: reviewed.",
-    "providers: role [producer, licensor] for 'HydroSHEDS / HydroATLAS authors (Lehner, Messager, Korver, Linke)' is an AI guess \u2014 Named as producer in the README; licensor role assumed because the producer catalog sets the CC BY 4.0 and ODbL 1.0 terms.. Verify before flipping to _state: reviewed.",
-    "providers: role [processor, host] for 'Folia' is an AI guess \u2014 README credits Folia as converter/host; processor and host roles inferred from the 'Folia converter/host' link and the retained conversion attribution.. Verify before flipping to _state: reviewed."
+    "license: AI returned 'unknown' (README does not state a license). Verify with publisher before flipping to _state: reviewed."
   ],
   "_state": "drafted",
-  "cataloged_at": "2026-11-09T10:47:22+00:00",
-  "_source_format": "stac",
+  "cataloged_at": "2026-11-29T09:33:21+00:00",
   "store_format": null
 }
