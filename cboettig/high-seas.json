@@ -7,7 +7,7 @@
   ],
   "id": "cboettig/high-seas",
   "title": "Global Fishing Watch Annual Fishing Effort v3 (2012\u20132024)",
-  "description": "GEBCO 2025 is a global terrain model for ocean and land at 15 arc-second resolution (~450 m at the equator), providing elevation values in metres relative to mean sea level (negative for ocean depth, positive for land elevation). This sub-ice topography variant includes bathymetry beneath the Greenland and Antarctic ice sheets. Data are distributed as a Cloud-Optimized GeoTIFF and as H3 resolution-8 hexagonal Parquet tiles.",
+  "description": "GEBCO 2025 global terrain model combining ocean bathymetry and land elevation at 15 arc-second resolution (~450 m), sub-ice topography variant with bathymetry beneath the Greenland and Antarctic ice sheets. Distributed as a Cloud-Optimized GeoTIFF and H3 resolution-8 hexagonal Parquet, alongside related ocean-governance and seafloor layers (e.g. EEZ/IHO boundaries, EBSAs, hydrothermal vents, ship density).",
   "keywords": [
     "oceanography",
     "digital-elevation-model",
@@ -38,30 +38,512 @@
     "spatial": {
       "bbox": [
         [
-          null,
-          null,
-          null,
-          null
+          -180.0253,
+          -89.9000005,
+          180.0191,
+          90.0027
+        ],
+        [
+          -180.0,
+          -78.80833,
+          180.0,
+          89.57251
+        ],
+        [
+          -179.95,
+          -78.4833,
+          178.908,
+          81.56314
+        ],
+        [
+          -180.0,
+          -64.0320607,
+          180.0,
+          90.0
+        ],
+        [
+          -180.0,
+          -62.7883422,
+          180.0,
+          86.9937257
+        ],
+        [
+          -180.0,
+          -78.5001565,
+          180.0,
+          90.0000019
+        ],
+        [
+          -180.0,
+          -75.0,
+          180.0,
+          84.0
+        ],
+        [
+          -180.0,
+          -89.9000005,
+          180.0,
+          86.9193963
+        ],
+        [
+          -180.0253,
+          -88.0,
+          180.0191,
+          90.0027
         ]
       ]
     },
     "temporal": {
       "interval": [
         [
-          null,
-          null
+          "1958-01-01T00:00:00Z",
+          "2024-12-31T23:59:59Z"
         ]
       ]
     }
   },
   "summaries": {
-    "item_count": 5964689
+    "item_count": 34588806
   },
   "assets": {
-    ".": {
-      "href": "https://data.source.coop/cboettig/high-seas/ebsa.parquet",
+    "bathymetric-features": {
+      "href": "https://data.source.coop/cboettig/high-seas/bathymetric-features/contours.parquet",
       "type": "application/x-parquet",
-      "title": "ebsa.parquet",
+      "title": "contours.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "contour name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "feature_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "peak_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "nested_on_feature_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "peak_longitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Peak longitude (paired with peak_latitude)"
+        },
+        {
+          "name": "peak_latitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Peak latitude (paired with peak_longitude)"
+        },
+        {
+          "name": "peak_depth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "peak_prominence",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "contour_depth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "prominence_percentage",
+          "type": "BIGINT"
+        },
+        {
+          "name": "area_sq_km",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "circularity_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bbox_orientation_deg",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bbox_length_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bbox_width_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mean_slope_deg",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "min_slope_deg",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "max_slope_deg",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "centroid_lon",
+          "type": "DOUBLE",
+          "description": "[latlon] Feature centroid longitude (paired with centroid_lat)"
+        },
+        {
+          "name": "centroid_lat",
+          "type": "DOUBLE",
+          "description": "[latlon] Feature centroid latitude (paired with centroid_lon)"
+        },
+        {
+          "name": "window_size_used",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geom",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Feature geometry in EPSG:4326"
+        }
+      ],
+      "table:row_count": 627471,
+      "bbox": [
+        -180.0,
+        -78.80833,
+        180.0,
+        89.57251
+      ],
+      "item_count": 1727136
+    },
+    "bathymetric-features/contours/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/bathymetric-features/contours/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "bathymetric-features/contours/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "contour name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "feature_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "peak_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "nested_on_feature_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "peak_longitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "peak_latitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "peak_depth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "peak_prominence",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "contour_depth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "prominence_percentage",
+          "type": "BIGINT"
+        },
+        {
+          "name": "area_sq_km",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "circularity_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bbox_orientation_deg",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bbox_length_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bbox_width_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mean_slope_deg",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "min_slope_deg",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "max_slope_deg",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "centroid_lon",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "centroid_lat",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "window_size_used",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "bathymetric-features/peaks/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/bathymetric-features/peaks/hex/h0=580647692581994495/",
+      "type": "application/x-parquet",
+      "title": "bathymetric-features/peaks/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "peak_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "latitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "longitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "depth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "key_saddle_latitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "key_saddle_longitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "prominence",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "original_lon",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "original_lat",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "original_depth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "error_with_contours",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "error_no_contours",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    "deep-submergence-dives": {
+      "href": "https://data.source.coop/cboettig/high-seas/deep-submergence-dives/_hex_plan.parquet",
+      "type": "application/x-parquet",
+      "title": "_hex_plan.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "chunk_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_offset",
+          "type": "BIGINT"
+        },
+        {
+          "name": "row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "est_cells",
+          "type": "DOUBLE"
+        }
+      ],
+      "table:row_count": 44,
+      "bbox": [
+        -179.95,
+        -78.4833,
+        178.908,
+        81.56314
+      ],
+      "item_count": 377
+    },
+    "deep-submergence-dives/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/deep-submergence-dives/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "deep-submergence-dives/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OBJECTID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Latitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Dive latitude (paired with Longitude)"
+        },
+        {
+          "name": "Longitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Dive longitude (paired with Latitude)"
+        },
+        {
+          "name": "Institution",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Platform",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Country",
+          "type": "VARCHAR",
+          "description": "[placename] Country of the operating institution"
+        },
+        {
+          "name": "Year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Depth",
+          "type": "INTEGER"
+        },
+        {
+          "name": "DepthZone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Decade",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Geomorphology_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Jurisdiction",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Sovereign",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GeoArea",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Basin",
+          "type": "VARCHAR",
+          "description": "[placename] Ocean basin of the dive"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "5 files sampled for this table"
+    },
+    "ebsa-2023/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/ebsa-2023/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "ebsa-2023/hex",
       "roles": [
         "data"
       ],
@@ -87,48 +569,36 @@
           "type": "INTEGER"
         },
         {
+          "name": "AREA_MW_KM",
+          "type": "DOUBLE"
+        },
+        {
           "name": "GLOBAL_ID",
           "type": "VARCHAR"
         },
         {
-          "name": "Area_sqKm_EBSA",
-          "type": "DOUBLE"
+          "name": "h8",
+          "type": "UBIGINT"
         },
         {
-          "name": "Crit_Uniqueness",
-          "type": "VARCHAR"
+          "name": "h0",
+          "type": "UBIGINT"
         },
         {
-          "name": "Crit_LifeHistory",
-          "type": "VARCHAR"
+          "name": "h5",
+          "type": "UBIGINT"
         },
         {
-          "name": "Crit_Threatened",
-          "type": "VARCHAR"
+          "name": "h6",
+          "type": "UBIGINT"
         },
         {
-          "name": "Crit_Fragility",
-          "type": "VARCHAR"
-        },
-        {
-          "name": "Crit_Productivity",
-          "type": "VARCHAR"
-        },
-        {
-          "name": "Crit_Diversity",
-          "type": "VARCHAR"
-        },
-        {
-          "name": "Crit_Naturalness",
-          "type": "VARCHAR"
-        },
-        {
-          "name": "geom",
-          "type": "GEOMETRY('EPSG:4326')",
-          "description": "[geometry] Polygon boundary geometry in EPSG:4326"
+          "name": "h7",
+          "type": "UBIGINT"
         }
       ],
-      "table:row_count": 203
+      "description": "6 files sampled for this table",
+      "item_count": 5360950
     },
     "ebsa/hex": {
       "href": "https://data.source.coop/cboettig/high-seas/ebsa/hex/h0=576495936675512319/",
@@ -196,34 +666,1783 @@
         },
         {
           "name": "h8",
-          "type": "UBIGINT",
-          "description": "[spatial_index] H3 resolution-8 cell index"
+          "type": "UBIGINT"
         },
         {
           "name": "h0",
-          "type": "BIGINT",
-          "description": "[spatial_index] H3 resolution-0 base cell index"
+          "type": "UBIGINT"
         },
         {
           "name": "h5",
-          "type": "UBIGINT",
-          "description": "[spatial_index] H3 resolution-5 cell index"
+          "type": "UBIGINT"
         },
         {
           "name": "h6",
-          "type": "UBIGINT",
-          "description": "[spatial_index] H3 resolution-6 cell index"
+          "type": "UBIGINT"
         },
         {
           "name": "h7",
-          "type": "UBIGINT",
-          "description": "[spatial_index] H3 resolution-7 cell index"
+          "type": "UBIGINT"
         }
       ],
-      "description": "4 files sampled for this table"
+      "description": "6 files sampled for this table",
+      "item_count": 5316256
+    },
+    "ecs": {
+      "href": "https://data.source.coop/cboettig/high-seas/ecs/ecs.parquet",
+      "type": "application/x-parquet",
+      "title": "ecs.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "GEONAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "POL_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TERRITORY1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER1",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO territory code"
+        },
+        {
+          "name": "UN_TER1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV1",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO sovereign code"
+        },
+        {
+          "name": "UN_SOV1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER4",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER4",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV4",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV4",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER5",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER5",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV5",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV5",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER6",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER6",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV6",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV6",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER7",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER7",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV7",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV7",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY8",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER8",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER8",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER8",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN8",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV8",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV8",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV8",
+          "type": "BIGINT"
+        },
+        {
+          "name": "X_1",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Y_1",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "AREA_KM2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "MRGID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "MRGID_ECS",
+          "type": "BIGINT"
+        },
+        {
+          "name": "geom",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Extended continental shelf polygon geometry"
+        }
+      ],
+      "table:row_count": 147,
+      "bbox": [
+        -180.0,
+        -64.0320607,
+        180.0,
+        90.0
+      ],
+      "item_count": 2237422
+    },
+    "ecs/ecs/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/ecs/ecs/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "ecs/ecs/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "GEONAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "POL_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TERRITORY1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER4",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER4",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV4",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV4",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER5",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER5",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV5",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV5",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER6",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER6",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV6",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV6",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER7",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER7",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV7",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV7",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY8",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER8",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_TER8",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_TER8",
+          "type": "BIGINT"
+        },
+        {
+          "name": "SOVEREIGN8",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV8",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV8",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV8",
+          "type": "BIGINT"
+        },
+        {
+          "name": "X_1",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Y_1",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "AREA_KM2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "MRGID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "MRGID_ECS",
+          "type": "BIGINT"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h7",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "5 files sampled for this table"
+    },
+    "gebco-2025/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/gebco-2025/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "gebco-2025/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "elevation",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT",
+          "description": "[spatial_index] H3 resolution-8 cell index for mean elevation"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT",
+          "description": "[spatial_index] H3 resolution-0 partition cell"
+        },
+        {
+          "name": "h5",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h7",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "item_count": 34588806
+    },
+    "hydrothermal-vents/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/hydrothermal-vents/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "hydrothermal-vents/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_alias",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "activity",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "max_temperature_c",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "max_temperature_category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ocean",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR",
+          "description": "[placename] Region of hydrothermal vent field"
+        },
+        {
+          "name": "national_jurisdiction",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "max_depth_m",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "min_depth_m",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tectonic_setting",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "spreading_rate_mm_a",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "h10",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT",
+          "description": "[spatial_index] H3 resolution-8 cell index of vent location"
+        },
+        {
+          "name": "h9",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "item_count": 33
+    },
+    "iho": {
+      "href": "https://data.source.coop/cboettig/high-seas/iho/eez.parquet",
+      "type": "application/x-parquet",
+      "title": "eez.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "MRGID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "GEONAME",
+          "type": "VARCHAR",
+          "description": "[placename] Name of sea area or EEZ"
+        },
+        {
+          "name": "MRGID_TER1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "POL_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ISO_TER1",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO territory code"
+        },
+        {
+          "name": "SOVEREIGN1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "MRGID_SOV2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ISO_TER2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SOVEREIGN2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "MRGID_SOV3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ISO_TER3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SOVEREIGN3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "X_1",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Y_1",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "MRGID_EEZ",
+          "type": "BIGINT"
+        },
+        {
+          "name": "AREA_KM2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV1",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO sovereign code"
+        },
+        {
+          "name": "ISO_SOV2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ISO_SOV3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "UN_SOV2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "UN_SOV3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "UN_TER1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "UN_TER2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "UN_TER3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "geom",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] IHO sea area / EEZ polygon geometry"
+        }
+      ],
+      "table:row_count": 285,
+      "bbox": [
+        -180.0,
+        -62.7883422,
+        180.0,
+        86.9937257
+      ],
+      "item_count": 7076150
+    },
+    "iho/eez/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/iho/eez/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "iho/eez/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "MRGID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "GEONAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "POL_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_SOV1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ISO_TER1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SOVEREIGN1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "MRGID_SOV2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ISO_TER2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SOVEREIGN2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MRGID_TER3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "MRGID_SOV3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "TERRITORY3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ISO_TER3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SOVEREIGN3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "X_1",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Y_1",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "MRGID_EEZ",
+          "type": "BIGINT"
+        },
+        {
+          "name": "AREA_KM2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ISO_SOV1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ISO_SOV2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ISO_SOV3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UN_SOV1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "UN_SOV2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "UN_SOV3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "UN_TER1",
+          "type": "BIGINT"
+        },
+        {
+          "name": "UN_TER2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "UN_TER3",
+          "type": "BIGINT"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h7",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "iho/high-seas/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/iho/high-seas/hex/h0=580682876954083327/",
+      "type": "application/x-parquet",
+      "title": "iho/high-seas/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mrgid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "area_km2",
+          "type": "BIGINT"
+        },
+        {
+          "name": "h4",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h3",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h2",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h1",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    "longhurst": {
+      "href": "https://data.source.coop/cboettig/high-seas/longhurst/provinces.parquet",
+      "type": "application/x-parquet",
+      "title": "provinces.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ProvCode",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ProvDescr",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geom",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Longhurst biogeochemical province polygons"
+        }
+      ],
+      "table:row_count": 54,
+      "bbox": [
+        -180.0,
+        -78.5001565,
+        180.0,
+        90.0000019
+      ],
+      "item_count": 5633772
+    },
+    "longhurst/provinces/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/longhurst/provinces/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "longhurst/provinces/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ProvCode",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ProvDescr",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h7",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "5 files sampled for this table"
+    },
+    "megamove": {
+      "href": "https://data.source.coop/cboettig/high-seas/megamove/corridors.parquet",
+      "type": "application/x-parquet",
+      "title": "corridors.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Taxon",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "area_km2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "time_frac",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geom",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Megafauna movement corridor polygons"
+        }
+      ],
+      "table:row_count": 8,
+      "bbox": [
+        -180.0,
+        -75.0,
+        180.0,
+        84.0
+      ],
+      "item_count": 1254
+    },
+    "megamove/corridors/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/megamove/corridors/hex/h0=576531121047601151/",
+      "type": "application/x-parquet",
+      "title": "megamove/corridors/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Taxon",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "area_km2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "time_frac",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "h4",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "BIGINT|UBIGINT"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "megamove/tracked-individuals/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/megamove/tracked-individuals/hex/h0=580682876954083327/",
+      "type": "application/x-parquet",
+      "title": "megamove/tracked-individuals/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "species",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "scientific_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "class",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "family",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "taxon",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nind",
+          "type": "INTEGER"
+        },
+        {
+          "name": "h4",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    "meow": {
+      "href": "https://data.source.coop/cboettig/high-seas/meow/ecoregions.parquet",
+      "type": "application/x-parquet",
+      "title": "ecoregions.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ECO_CODE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ECOREGION",
+          "type": "VARCHAR",
+          "description": "[placename] Marine ecoregion name"
+        },
+        {
+          "name": "PROV_CODE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "PROVINCE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "RLM_CODE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "REALM",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ALT_CODE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ECO_CODE_X",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Lat_Zone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geom",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Marine ecoregion polygons"
+        }
+      ],
+      "table:row_count": 232,
+      "bbox": [
+        -180.0,
+        -89.9000005,
+        180.0,
+        86.9193963
+      ],
+      "item_count": 11977254
+    },
+    "meow/ecoregions/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/meow/ecoregions/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "meow/ecoregions/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ECO_CODE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ECOREGION",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "PROV_CODE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "PROVINCE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "RLM_CODE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "REALM",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ALT_CODE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ECO_CODE_X",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Lat_Zone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h7",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "5 files sampled for this table"
+    },
+    "rfmo": {
+      "href": "https://data.source.coop/cboettig/high-seas/rfmo/",
+      "type": "application/x-parquet",
+      "title": "rfmo",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "OBJECTID",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "AREATYPE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "DEFRULE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "DISPORDER",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "FILL",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "STROKE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "RFB",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SHAPE_LENG",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "SHAPE_AREA",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ANCFEATURE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geom",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Regional fisheries management area polygons"
+        }
+      ],
+      "description": "2 files sampled for this table",
+      "bbox": [
+        -180.0253,
+        -88.0,
+        180.0191,
+        90.0027
+      ],
+      "item_count": 30920259
+    },
+    "rfmo/rfb/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/rfmo/rfb/hex/h0=576495936675512319/data_0.parquet",
+      "type": "application/x-parquet",
+      "title": "data_0.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "OBJECTID",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "AREATYPE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "DEFRULE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "DISPORDER",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "FILL",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "STROKE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "RFB",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SHAPE_LENG",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "SHAPE_AREA",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ANCFEATURE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h7",
+          "type": "UBIGINT"
+        }
+      ],
+      "table:row_count": 30916087
+    },
+    "rfmo/vme/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/rfmo/vme/hex/h0=580612508209905663/",
+      "type": "application/x-parquet",
+      "title": "rfmo/vme/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "VME_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LOCAL_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "VME_AREA_T",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "YEAR",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "END_YEAR",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "OWNER",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REG_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REG_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SURFACE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h7",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    "seafloor-carbon-flux/avg/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/seafloor-carbon-flux/avg/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "seafloor-carbon-flux/avg/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "flux_avg",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h5",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    "seafloor-carbon-flux/min/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/seafloor-carbon-flux/min/hex/h0=580682876954083327/",
+      "type": "application/x-parquet",
+      "title": "seafloor-carbon-flux/min/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "flux_min",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h5",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "3 files sampled for this table"
     },
     "seafloor-geomorphology/hex": {
-      "href": "https://data.source.coop/cboettig/high-seas/seafloor-geomorphology/hex/h0=580612508209905663/",
+      "href": "https://data.source.coop/cboettig/high-seas/seafloor-geomorphology/hex/h0=576495936675512319/",
       "type": "application/x-parquet",
       "title": "seafloor-geomorphology/hex",
       "roles": [
@@ -253,21 +2472,352 @@
         {
           "name": "h6",
           "type": "UBIGINT",
-          "description": "[spatial_index] H3 resolution-6 cell index"
+          "description": "[spatial_index] H3 resolution-6 cell index of geomorphic feature"
         },
         {
           "name": "h0",
-          "type": "BIGINT",
-          "description": "[spatial_index] H3 resolution-0 base cell index"
+          "type": "BIGINT"
         },
         {
           "name": "h5",
-          "type": "UBIGINT",
-          "description": "[spatial_index] H3 resolution-5 cell index"
+          "type": "UBIGINT"
         },
         {
           "name": "_cng_fid",
           "type": "BIGINT"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "item_count": 988972
+    },
+    "ship-density/commercial/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/ship-density/commercial/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "ship-density/commercial/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "ais_positions",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT",
+          "description": "[spatial_index] H3 resolution-8 cell index of AIS positions"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h5",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h7",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    "ship-density/passenger/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/ship-density/passenger/hex/h0=580682876954083327/",
+      "type": "application/x-parquet",
+      "title": "ship-density/passenger/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "ais_positions",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "h8",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h5",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h6",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h7",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    "woa23/aou-0m/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/woa23/aou-0m/hex/h0=576495936675512319/",
+      "type": "application/x-parquet",
+      "title": "woa23/aou-0m/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "aou",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "h3",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    "woa23/temperature-200m/hex": {
+      "href": "https://data.source.coop/cboettig/high-seas/woa23/temperature-200m/hex/h0=580682876954083327/",
+      "type": "application/x-parquet",
+      "title": "woa23/temperature-200m/hex",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "temperature",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "h3",
+          "type": "UBIGINT"
+        },
+        {
+          "name": "h0",
+          "type": "UBIGINT"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    ".": {
+      "href": "https://data.source.coop/cboettig/high-seas/",
+      "type": "application/x-parquet",
+      "title": ".",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "_cng_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OGC_FID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "OBJECTID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Latitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Longitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Institution",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Platform",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Country",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Depth",
+          "type": "INTEGER"
+        },
+        {
+          "name": "DepthZone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Decade",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Geomorphology_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Jurisdiction",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Sovereign",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GeoArea",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Basin",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geom",
+          "type": "GEOMETRY('EPSG:4326')|GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Workshop",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "EBSA_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "AREA_MW_KM",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "GLOBAL_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_sqKm_EBSA",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Crit_Uniqueness",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Crit_LifeHistory",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Crit_Threatened",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Crit_Fragility",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Crit_Productivity",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Crit_Diversity",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Crit_Naturalness",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_alias",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "activity",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "max_temperature_c",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "max_temperature_category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ocean",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "national_jurisdiction",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "max_depth_m",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "min_depth_m",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tectonic_setting",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "spreading_rate_mm_a",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Geomorphic",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "area_km2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "feature_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "_ogr_geometry__bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
         }
       ],
       "description": "5 files sampled for this table"
@@ -283,12 +2833,40 @@
       "rel": "via",
       "href": "https://source.coop/cboettig/high-seas",
       "title": "Source Cooperative product page"
-    },
-    {
-      "rel": "cite-as",
-      "href": "https://doi.org/10.5285/8896b933-5744-4bdf-862b-43a76c3f91a8"
     }
   ],
+  "objects_updated_at": "2026-11-15T08:36:45+00:00",
+  "updated_at": "2026-06-17T03:25:35.611Z",
+  "visibility": "public",
+  "object_count": 5990,
+  "ext_bytes": {
+    "parquet": 55252468846,
+    "pmtiles": 5894476508,
+    "tif": 5300944863,
+    "png": 2457114,
+    "json": 536796,
+    "md": 52706,
+    "csv": 4396
+  },
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
+  "featured": 0,
+  "data_mode": "open",
+  "created_at": "2026-06-17T03:25:35.611Z",
+  "product_id": "high-seas",
+  "disabled": false,
+  "total_bytes": 66450941229,
+  "exts": {
+    "parquet": 5805,
+    "json": 70,
+    "png": 44,
+    "tif": 34,
+    "pmtiles": 22,
+    "md": 13,
+    "csv": 2
+  },
   "mirrors": {
     "aws-opendata-us-west-2": {
       "storage_type": "s3",
@@ -301,43 +2879,13 @@
       "prefix": "cboettig/high-seas/"
     }
   },
-  "visibility": "public",
-  "updated_at": "2026-06-17T03:25:35.611Z",
-  "created_at": "2026-06-17T03:25:35.611Z",
-  "data_mode": "open",
-  "featured": 0,
-  "disabled": false,
-  "exts": {
-    "parquet": 5805,
-    "json": 48,
-    "tif": 34,
-    "pmtiles": 22,
-    "md": 13,
-    "csv": 2
-  },
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "total_bytes": 66448473927,
   "account_id": "cboettig",
-  "object_count": 5924,
-  "product_id": "high-seas",
   "readme": "## README.md\n# GEBCO 2025 Global Seafloor Bathymetry\n\nGlobal terrain model for ocean and land at 15 arc-second intervals (~450m at equator). Sub-ice topography variant \u2014 includes bathymetry beneath the Greenland and Antarctic ice sheets. Values are in metres relative to mean sea level; negative = ocean depth, positive = land elevation.\n\n**Source:** [GEBCO 2025 Gridded Bathymetry Data](https://www.gebco.net/data-products/gridded-bathymetry-data/)  \n**License:** [GEBCO Data Licence](https://www.gebco.net/data-products/gridded-bathymetry-data/#licence) \u2014 free to use with attribution  \n**Citation:** GEBCO Compilation Group (2025) GEBCO 2025 Grid (doi:10.5285/8896b933-5744-4bdf-862b-43a76c3f91a8)\n\n## Files\n\n| File | Description |\n|------|-------------|\n| `gebco-2025-cog.tif` | Cloud-optimized GeoTIFF, 15 arc-sec, EPSG:4326, ~3.3 GB |\n| `gebco-2025/hex/h0=*/data_0.parquet` | H3 resolution 8 hex parquet, mean elevation per cell |\n\n## DuckDB Example\n\n```sql\nINSTALL httpfs; LOAD httpfs;\n\n-- Sample bathymetry near the Mariana Trench (h0 cell covering NW Pacific)\nSELECT\n  h8,\n  elevation as depth_m,\n  h3_cell_to_lat(h8) as lat,\n  h3_cell_to_lng(h8) as lng\nFROM read_parquet('https://s3-west.nrp-nautilus.io/public-high-seas/gebco-2025/hex/h0=*/data_0.parquet')\nWHERE elevation < -8000\nORDER BY elevation\nLIMIT 10;\n\n-- Depth distribution in the high seas (< -200m)\nSELECT\n  FLOOR(elevation / 1000) * 1000 as depth_bin,\n  COUNT(*) as n_cells\nFROM read_parquet('https://s3-west.nrp-nautilus.io/public-high-seas/gebco-2025/hex/h0=*/data_0.parquet')\nWHERE elevation < -200\nGROUP BY depth_bin\nORDER BY depth_bin;\n```\n\n## TiTiler / MapLibre Example\n\nThe COG can be visualized via TiTiler:\n\n```\nhttps://titiler.xyz/cog/tiles/{z}/{x}/{y}.png\n  ?url=https://s3-west.nrp-nautilus.io/public-high-seas/gebco-2025-cog.tif\n  &colormap_name=blues_r\n  &rescale=-6000,0\n```\n\n```javascript\nmap.addSource('gebco', {\n  type: 'raster',\n  tiles: [\n    'https://titiler.xyz/cog/tiles/{z}/{x}/{y}.png' +\n    '?url=https://s3-west.nrp-nautilus.io/public-high-seas/gebco-2025-cog.tif' +\n    '&colormap_name=blues_r&rescale=-6000,0'\n  ],\n  tileSize: 256\n});\nmap.addLayer({\n  id: 'gebco-bathymetry',\n  type: 'raster',\n  source: 'gebco'\n});\n```\n",
   "_review": [
     "license: AI returned 'unknown' (README does not state a license). Verify with publisher before flipping to _state: reviewed.",
-    "extent.spatial.bbox: omitted; spatial reference is categorical via [..geom (geometry), ebsa/hex.h8 (spatial_index), ebsa/hex.h7 (spatial_index), ebsa/hex.h6 (spatial_index), ebsa/hex.h5 (spatial_index), ebsa/hex.h0 (spatial_index), seafloor-geomorphology/hex.h6 (spatial_index), seafloor-geomorphology/hex.h5 (spatial_index), seafloor-geomorphology/hex.h0 (spatial_index)]. Add bbox once the placename \u2192 bbox gazetteer covers it."
+    "summaries.item_count: parts overlap, so this is max(part), not the sum \u2014 bathymetric-features/ 1727136, deep-submergence-dives/ 377, ebsa-2023/hex/ 5360950, ebsa/hex/ 5316256, ecs/ 2237422, gebco-2025/hex/ 34588806, hydrothermal-vents/hex/ 33, iho/ 7076150, longhurst/ 5633772, megamove/ 1254, meow/ 11977254, rfmo/ 30920259, seafloor-carbon-flux/ 360444, seafloor-geomorphology/hex/ 988972, ship-density/ 34588806, woa23/ 1148. Sum them only once the parts are known to be disjoint."
   ],
   "_state": "drafted",
-  "cataloged_at": "2026-10-16T09:04:58+00:00",
-  "store_format": null,
-  "ext_bytes": {
-    "parquet": 55252468846,
-    "pmtiles": 5894476508,
-    "tif": 5300944863,
-    "json": 526608,
-    "md": 52706,
-    "csv": 4396
-  },
-  "objects_updated_at": "2026-11-15T08:36:45+00:00"
+  "cataloged_at": "2026-11-29T09:37:14+00:00",
+  "store_format": null
 }
