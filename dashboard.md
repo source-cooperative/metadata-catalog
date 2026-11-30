@@ -1,59 +1,36 @@
 # Source Cooperative catalog — status
 
-_Updated 2026-11-29 09:37 UTC by the nightly pipeline._
+> ❌ **Last run failure (2026-11-30).** [Latest run](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/46393723760).
 
-**491 datasets cataloged**  ·  **51 queued for next run**  ·  last run handled **10**
+_Updated 2026-11-30 10:21 UTC by the nightly pipeline._
 
-## Last run
+**491 datasets cataloged**  ·  _queue not ranked_  ·  last run handled **0**
 
-<details><summary>✅ drafted — 9 datasets</summary>
-
-| repo                                                                                           |
-| ---------------------------------------------------------------------------------------------- |
-| [cboettig/connectivity](https://source.coop/cboettig/connectivity)                             |
-| [cboettig/high-seas](https://source.coop/cboettig/high-seas)                                   |
-| [cboettig/rivers](https://source.coop/cboettig/rivers)                                         |
-| [dynamical/asos-parquet](https://source.coop/dynamical/asos-parquet)                           |
-| [englacial/ismip6](https://source.coop/englacial/ismip6)                                       |
-| [harvard-lil/smithsonian-open-access](https://source.coop/harvard-lil/smithsonian-open-access) |
-| [nthh/lakeatlas](https://source.coop/nthh/lakeatlas)                                           |
-| [portolan-mirrors/firms-catalog](https://source.coop/portolan-mirrors/firms-catalog)           |
-| [smartmaps/foil4gr1](https://source.coop/smartmaps/foil4gr1)                                   |
-
-</details>
-
-<details><summary>⏭️ incomplete (gap) — 1 dataset</summary>
-
-| repo                                                                           | why           |
-| ------------------------------------------------------------------------------ | ------------- |
-| [earthgenome/storm-events-db](https://source.coop/earthgenome/storm-events-db) | no_probe .zip |
-
-</details>
-
+_No datasets processed in the last run (no new work since the previous snapshot)._
 
 ## Recent runs
 
 | run                                                                                                    | outcome | drafted | redraft | resets | failed | queued | cataloged |
 | ------------------------------------------------------------------------------------------------------ | ------- | ------: | ------: | -----: | -----: | -----: | --------: |
+| [2026-11-30](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/46393723760) | ❌       |         |         |        |        |        |       491 |
 | [2026-11-29](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/46246101872) | ✅       |         |       9 |        |        |     41 |       491 |
 | [2026-11-28](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/46129231362) | ✅       |         |      10 |        |        |     51 |       491 |
 | [2026-11-27](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/45974426228) | ✅       |         |      10 |        |        |     61 |       491 |
 | [2026-11-26](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/45792915001) | ✅       |         |      10 |        |        |     71 |       491 |
 | [2026-11-25](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/45587055480) | ✅       |         |      10 |        |        |     81 |       491 |
 | [2026-11-24](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/45365958572) | ✅       |         |       9 |        |        |     91 |       491 |
-| [2026-11-23](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/45149486781) | ✅       |       7 |       2 |        |        |    101 |       491 |
 
 ## Persistent failures
 
-**3 datasets failing**  ·  3 open issues  ·  oldest **67d**  ·  **1** ≥30d  ·  [all open issues](https://github.com/source-cooperative/metadata-catalog/issues?q=is%3Aissue+is%3Aopen+label%3Aprobe-failure)
+**3 datasets failing**  ·  3 open issues  ·  oldest **68d**  ·  **1** ≥30d  ·  [all open issues](https://github.com/source-cooperative/metadata-catalog/issues?q=is%3Aissue+is%3Aopen+label%3Aprobe-failure)
 
 <details><summary>the 3 open issues, oldest first</summary>
 
 | repo                                                                         | age (d) |                                                                     issue |
 | ---------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------------: |
-| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                   |      67 | [#166](https://github.com/source-cooperative/metadata-catalog/issues/166) |
-| [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline) |      24 | [#169](https://github.com/source-cooperative/metadata-catalog/issues/169) |
-| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                 |       8 | [#172](https://github.com/source-cooperative/metadata-catalog/issues/172) |
+| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                   |      68 | [#166](https://github.com/source-cooperative/metadata-catalog/issues/166) |
+| [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline) |      25 | [#169](https://github.com/source-cooperative/metadata-catalog/issues/169) |
+| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                 |       9 | [#172](https://github.com/source-cooperative/metadata-catalog/issues/172) |
 
 </details>
 
@@ -171,19 +148,19 @@ _Each bucket links to its datasets under [Datasets per category](#datasets-per-c
 
 | group                       | agg count | agg bytes | count |    bytes |
 | --------------------------- | --------: | --------: | ----: | -------: |
-| [CATALOGED](#cataloged)     |       438 |    5.9 PB |       |          |
-|   drafted                   |           |           |   438 |   5.9 PB |
-| [BACKLOG](#backlog)         |         7 |  370.0 TB |       |          |
-|   in s3, not yet seeded     |           |           |     6 | 370.0 TB |
+| [CATALOGED](#cataloged)     |       438 |    6.0 PB |       |          |
+|   drafted                   |           |           |   438 |   6.0 PB |
+| [BACKLOG](#backlog)         |        17 |  372.2 TB |       |          |
+|   in s3, not yet seeded     |           |           |    16 | 372.2 TB |
 |   no_probe .hdf             |           |           |     1 |  71.4 MB |
-| [SKIPPED](#skipped)         |       304 |    5.9 PB |       |          |
-|   unlisted                  |           |           |   200 |   5.8 PB |
+| [SKIPPED](#skipped)         |       304 |    6.0 PB |       |          |
+|   unlisted                  |           |           |   200 |   5.9 PB |
 |   no_prober                 |           |           |    19 |  23.9 TB |
 |   test_repo                 |           |           |     7 |   2.0 TB |
-|   tiny                      |           |           |    78 |  49.7 KB |
+|   tiny                      |           |           |    78 |  51.3 KB |
 | [UNREGISTERED](#mismatches) |        40 |  573.6 TB |       |          |
 |   stowaways                 |           |           |    40 | 573.6 TB |
-| S3 total                    |       789 |   12.4 PB |       |          |
+| S3 total                    |       799 |   12.6 PB |       |          |
 
 ## Datasets per category
 
@@ -191,52 +168,52 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 
 ### CATALOGED
 
-<details><summary>drafted — 438 datasets (5.9 PB)</summary>
+<details><summary>drafted — 438 datasets (6.0 PB)</summary>
 
 | repo                                                                                                                                                 |    bytes |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------: |
-| [harvard-lil/smithsonian-open-access](https://source.coop/harvard-lil/smithsonian-open-access)                                                       | 851.4 TB |
-| [bkr/icon](https://source.coop/bkr/icon)                                                                                                             | 620.0 TB |
+| [harvard-lil/smithsonian-open-access](https://source.coop/harvard-lil/smithsonian-open-access)                                                       | 852.0 TB |
+| [bkr/icon](https://source.coop/bkr/icon)                                                                                                             | 643.2 TB |
 | [tge-labs/aef](https://source.coop/tge-labs/aef)                                                                                                     | 576.6 TB |
 | [tge-labs/aef-mosaic](https://source.coop/tge-labs/aef-mosaic)                                                                                       | 552.9 TB |
-| [bkr/geo](https://source.coop/bkr/geo)                                                                                                               | 536.7 TB |
+| [bkr/geo](https://source.coop/bkr/geo)                                                                                                               | 546.1 TB |
 | [ftw/global-data](https://source.coop/ftw/global-data)                                                                                               | 369.0 TB |
 | [geoai-ucph/gvsm](https://source.coop/geoai-ucph/gvsm)                                                                                               | 339.2 TB |
-| [dynamical/ecmwf-ifs-grib](https://source.coop/dynamical/ecmwf-ifs-grib)                                                                             | 319.8 TB |
-| [dynamical/noaa-gefs-forecast-35-day](https://source.coop/dynamical/noaa-gefs-forecast-35-day)                                                       | 219.0 TB |
+| [dynamical/ecmwf-ifs-grib](https://source.coop/dynamical/ecmwf-ifs-grib)                                                                             | 329.9 TB |
+| [dynamical/noaa-gefs-forecast-35-day](https://source.coop/dynamical/noaa-gefs-forecast-35-day)                                                       | 219.6 TB |
 | [earthgenome/earthindeximagery](https://source.coop/earthgenome/earthindeximagery)                                                                   | 171.2 TB |
-| [bkr/polar](https://source.coop/bkr/polar)                                                                                                           | 149.8 TB |
-| [bkr/ifs](https://source.coop/bkr/ifs)                                                                                                               | 142.2 TB |
+| [bkr/polar](https://source.coop/bkr/polar)                                                                                                           | 160.2 TB |
+| [bkr/ifs](https://source.coop/bkr/ifs)                                                                                                               | 151.3 TB |
 | [govscape/eota-pdf-archive](https://source.coop/govscape/eota-pdf-archive)                                                                           | 107.3 TB |
-| [bkr/dmi](https://source.coop/bkr/dmi)                                                                                                               |  96.9 TB |
-| [bkr/metoffice](https://source.coop/bkr/metoffice)                                                                                                   |  85.2 TB |
+| [bkr/dmi](https://source.coop/bkr/dmi)                                                                                                               | 104.3 TB |
+| [bkr/metoffice](https://source.coop/bkr/metoffice)                                                                                                   |  86.5 TB |
+| [dynamical/dwd-icon-grib](https://source.coop/dynamical/dwd-icon-grib)                                                                               |  78.6 TB |
 | [earthgenome/sentinel2-temporal-mosaics](https://source.coop/earthgenome/sentinel2-temporal-mosaics)                                                 |  76.3 TB |
-| [dynamical/dwd-icon-grib](https://source.coop/dynamical/dwd-icon-grib)                                                                               |  76.2 TB |
 | [cworthy/dor-efficiency-atlas](https://source.coop/cworthy/dor-efficiency-atlas)                                                                     |  74.1 TB |
+| [clay/lgnd-embeddings](https://source.coop/clay/lgnd-embeddings)                                                                                     |  60.5 TB |
 | [cworthy/oae-efficiency-atlas](https://source.coop/cworthy/oae-efficiency-atlas)                                                                     |  56.6 TB |
-| [dynamical/ecmwf-ifs-ens-forecast-15-day-0-25-degree](https://source.coop/dynamical/ecmwf-ifs-ens-forecast-15-day-0-25-degree)                       |  53.6 TB |
+| [dynamical/ecmwf-ifs-ens-forecast-15-day-0-25-degree](https://source.coop/dynamical/ecmwf-ifs-ens-forecast-15-day-0-25-degree)                       |  53.9 TB |
 | [agentmorris/lila-wildlife](https://source.coop/agentmorris/lila-wildlife)                                                                           |  49.7 TB |
-| [bkr/geos](https://source.coop/bkr/geos)                                                                                                             |  39.4 TB |
+| [bkr/geos](https://source.coop/bkr/geos)                                                                                                             |  39.5 TB |
 | [earthgenome/earthindeximagery-v7](https://source.coop/earthgenome/earthindeximagery-v7)                                                             |  32.8 TB |
-| [dynamical/noaa-gfs-forecast](https://source.coop/dynamical/noaa-gfs-forecast)                                                                       |  30.2 TB |
+| [dynamical/noaa-gfs-forecast](https://source.coop/dynamical/noaa-gfs-forecast)                                                                       |  30.3 TB |
 | [mapterhorn/mapterhorn](https://source.coop/mapterhorn/mapterhorn)                                                                                   |  29.5 TB |
-| [bkr/silam-dust](https://source.coop/bkr/silam-dust)                                                                                                 |  28.9 TB |
+| [bkr/silam-dust](https://source.coop/bkr/silam-dust)                                                                                                 |  29.3 TB |
 | [tge-labs/meta-chm-v2](https://source.coop/tge-labs/meta-chm-v2)                                                                                     |  23.8 TB |
-| [clay/lgnd-embeddings](https://source.coop/clay/lgnd-embeddings)                                                                                     |  22.0 TB |
 | [carbonplan/carbonplan-ocr](https://source.coop/carbonplan/carbonplan-ocr)                                                                           |  18.7 TB |
 | [fused/overture](https://source.coop/fused/overture)                                                                                                 |  13.8 TB |
 | [dynamical/noaa-hrrr-forecast-48-hour](https://source.coop/dynamical/noaa-hrrr-forecast-48-hour)                                                     |  13.4 TB |
 | [bkr/marine](https://source.coop/bkr/marine)                                                                                                         |  12.1 TB |
 | [earthgenome/earthindex-embeddings-v7](https://source.coop/earthgenome/earthindex-embeddings-v7)                                                     |  12.0 TB |
 | [earthgenome/earthindexembeddings](https://source.coop/earthgenome/earthindexembeddings)                                                             |   8.5 TB |
-| [bkr/mrms](https://source.coop/bkr/mrms)                                                                                                             |   7.7 TB |
+| [bkr/mrms](https://source.coop/bkr/mrms)                                                                                                             |   7.8 TB |
 | [bkr/precipradar](https://source.coop/bkr/precipradar)                                                                                               |   7.7 TB |
 | [clay/clay-v1-5-naip-2](https://source.coop/clay/clay-v1-5-naip-2)                                                                                   |   6.6 TB |
 | [major-tom/elliot-pretrain](https://source.coop/major-tom/elliot-pretrain)                                                                           |   6.3 TB |
 | [wherobots/fields-of-the-world](https://source.coop/wherobots/fields-of-the-world)                                                                   |   5.4 TB |
 | [malariaatlas/lst](https://source.coop/malariaatlas/lst)                                                                                             |   5.3 TB |
 | [auspatious/geomad-sids](https://source.coop/auspatious/geomad-sids)                                                                                 |   4.5 TB |
-| [ausantarctic/ghrsst-mur-v2](https://source.coop/ausantarctic/ghrsst-mur-v2)                                                                         |   4.3 TB |
+| [ausantarctic/ghrsst-mur-v2](https://source.coop/ausantarctic/ghrsst-mur-v2)                                                                         |   4.4 TB |
 | [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                                                                                         |   4.3 TB |
 | [bkr/gmgi](https://source.coop/bkr/gmgi)                                                                                                             |   4.1 TB |
 | [bkr/imerg](https://source.coop/bkr/imerg)                                                                                                           |   4.0 TB |
@@ -259,15 +236,15 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [bkr/cams](https://source.coop/bkr/cams)                                                                                                             |   1.0 TB |
 | [wildland-almanac/conus](https://source.coop/wildland-almanac/conus)                                                                                 |   1.0 TB |
 | [portolan-mirrors/forest-data-partnership-catalog](https://source.coop/portolan-mirrors/forest-data-partnership-catalog)                             | 961.1 GB |
-| [cboettig/land-cover](https://source.coop/cboettig/land-cover)                                                                                       | 938.9 GB |
+| [cboettig/land-cover](https://source.coop/cboettig/land-cover)                                                                                       | 940.5 GB |
 | [wildland-almanac/treatment-scenarios](https://source.coop/wildland-almanac/treatment-scenarios)                                                     | 894.7 GB |
-| [walkthru-earth/indices](https://source.coop/walkthru-earth/indices)                                                                                 | 858.1 GB |
+| [walkthru-earth/indices](https://source.coop/walkthru-earth/indices)                                                                                 | 875.1 GB |
 | [taco/3dclouds](https://source.coop/taco/3dclouds)                                                                                                   | 832.5 GB |
 | [walkthru-earth/dem-terrain](https://source.coop/walkthru-earth/dem-terrain)                                                                         | 831.4 GB |
 | [cholmes/overture](https://source.coop/cholmes/overture)                                                                                             | 779.1 GB |
 | [portolan-mirrors/glc-fcs30d](https://source.coop/portolan-mirrors/glc-fcs30d)                                                                       | 754.4 GB |
 | [smartmaps/xing](https://source.coop/smartmaps/xing)                                                                                                 | 748.1 GB |
-| [dynamical/noaa-gfs-analysis](https://source.coop/dynamical/noaa-gfs-analysis)                                                                       | 688.9 GB |
+| [dynamical/noaa-gfs-analysis](https://source.coop/dynamical/noaa-gfs-analysis)                                                                       | 691.3 GB |
 | [bkr/nsrdb](https://source.coop/bkr/nsrdb)                                                                                                           | 641.0 GB |
 | [geospatialml/terrabit](https://source.coop/geospatialml/terrabit)                                                                                   | 626.2 GB |
 | [wildland-almanac/california](https://source.coop/wildland-almanac/california)                                                                       | 550.6 GB |
@@ -282,8 +259,8 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [abry-tudelft/eubucco](https://source.coop/abry-tudelft/eubucco)                                                                                     | 395.2 GB |
 | [smartmaps/japan-geotiff-dem](https://source.coop/smartmaps/japan-geotiff-dem)                                                                       | 376.7 GB |
 | [ftw/harmonized-field-data](https://source.coop/ftw/harmonized-field-data)                                                                           | 368.8 GB |
-| [bkr/aoml](https://source.coop/bkr/aoml)                                                                                                             | 359.5 GB |
-| [planet/disasterdata](https://source.coop/planet/disasterdata)                                                                                       | 341.5 GB |
+| [planet/disasterdata](https://source.coop/planet/disasterdata)                                                                                       | 363.9 GB |
+| [bkr/aoml](https://source.coop/bkr/aoml)                                                                                                             | 359.8 GB |
 | [cboettig/gbif](https://source.coop/cboettig/gbif)                                                                                                   | 339.2 GB |
 | [geovibes/search](https://source.coop/geovibes/search)                                                                                               | 330.6 GB |
 | [eco4cast/neon4cast-forecasts](https://source.coop/eco4cast/neon4cast-forecasts)                                                                     | 330.1 GB |
@@ -291,25 +268,25 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [opsis-oxford/st-lucia-imagery-2022](https://source.coop/opsis-oxford/st-lucia-imagery-2022)                                                         | 304.3 GB |
 | [bkr/err](https://source.coop/bkr/err)                                                                                                               | 288.6 GB |
 | [cboettig/bioclimate](https://source.coop/cboettig/bioclimate)                                                                                       | 288.2 GB |
-| [dynamical/noaa-mrms-conus-analysis-hourly](https://source.coop/dynamical/noaa-mrms-conus-analysis-hourly)                                           | 260.2 GB |
-| [cboettig/coral-reef-watch](https://source.coop/cboettig/coral-reef-watch)                                                                           | 238.9 GB |
+| [dynamical/noaa-mrms-conus-analysis-hourly](https://source.coop/dynamical/noaa-mrms-conus-analysis-hourly)                                           | 260.8 GB |
+| [cboettig/coral-reef-watch](https://source.coop/cboettig/coral-reef-watch)                                                                           | 239.8 GB |
 | [smartmaps/ngs](https://source.coop/smartmaps/ngs)                                                                                                   | 232.0 GB |
 | [tge-labs/globalbuildingatlas-lod1](https://source.coop/tge-labs/globalbuildingatlas-lod1)                                                           | 224.7 GB |
 | [tge-labs/openbuildingmap](https://source.coop/tge-labs/openbuildingmap)                                                                             | 208.3 GB |
 | [smartmaps/gel](https://source.coop/smartmaps/gel)                                                                                                   | 196.0 GB |
-| [cboettig/fire](https://source.coop/cboettig/fire)                                                                                                   | 175.5 GB |
-| [rseg/sentinel1-lfmc](https://source.coop/rseg/sentinel1-lfmc)                                                                                       | 171.4 GB |
+| [henryspatialanalysis/openpois](https://source.coop/henryspatialanalysis/openpois)                                                                   | 181.5 GB |
+| [cboettig/fire](https://source.coop/cboettig/fire)                                                                                                   | 180.9 GB |
+| [rseg/sentinel1-lfmc](https://source.coop/rseg/sentinel1-lfmc)                                                                                       | 171.9 GB |
 | [cboettig/carbon](https://source.coop/cboettig/carbon)                                                                                               | 170.8 GB |
 | [cboettig/invasives](https://source.coop/cboettig/invasives)                                                                                         | 170.5 GB |
 | [pfrost/climacell-monthly](https://source.coop/pfrost/climacell-monthly)                                                                             | 162.4 GB |
-| [henryspatialanalysis/openpois](https://source.coop/henryspatialanalysis/openpois)                                                                   | 161.4 GB |
 | [giswqs/giw](https://source.coop/giswqs/giw)                                                                                                         | 146.6 GB |
 | [cboettig/wetlands](https://source.coop/cboettig/wetlands)                                                                                           | 132.5 GB |
 | [nlebovits/phl-aerial-imagery](https://source.coop/nlebovits/phl-aerial-imagery)                                                                     | 129.6 GB |
 | [hdx/google-open-buildings](https://source.coop/hdx/google-open-buildings)                                                                           | 123.4 GB |
 | [wherobots/usa-structures](https://source.coop/wherobots/usa-structures)                                                                             | 122.5 GB |
 | [kerner-lab/fields-of-the-world](https://source.coop/kerner-lab/fields-of-the-world)                                                                 | 120.8 GB |
-| [cboettig/overturemaps](https://source.coop/cboettig/overturemaps)                                                                                   | 118.2 GB |
+| [cboettig/overturemaps](https://source.coop/cboettig/overturemaps)                                                                                   | 118.1 GB |
 | [cboettig/landfire](https://source.coop/cboettig/landfire)                                                                                           | 117.0 GB |
 | [tge-labs/worldtensor](https://source.coop/tge-labs/worldtensor)                                                                                     | 105.7 GB |
 | [hdx/microsoft-open-buildings](https://source.coop/hdx/microsoft-open-buildings)                                                                     | 105.1 GB |
@@ -329,9 +306,9 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [vizzuality/hfp-100](https://source.coop/vizzuality/hfp-100)                                                                                         |  70.4 GB |
 | [cboettig/high-seas](https://source.coop/cboettig/high-seas)                                                                                         |  66.5 GB |
 | [cholmes/eurocrops](https://source.coop/cholmes/eurocrops)                                                                                           |  65.7 GB |
-| [cboettig/commodities](https://source.coop/cboettig/commodities)                                                                                     |  64.8 GB |
+| [cboettig/commodities](https://source.coop/cboettig/commodities)                                                                                     |  65.5 GB |
 | [pacificspatial/flateau](https://source.coop/pacificspatial/flateau)                                                                                 |  63.3 GB |
-| [tge-labs/s2-stac-geoparquet](https://source.coop/tge-labs/s2-stac-geoparquet)                                                                       |  63.1 GB |
+| [tge-labs/s2-stac-geoparquet](https://source.coop/tge-labs/s2-stac-geoparquet)                                                                       |  63.3 GB |
 | [planet/rapidcrops](https://source.coop/planet/rapidcrops)                                                                                           |  62.6 GB |
 | [csaybar/methaneset](https://source.coop/csaybar/methaneset)                                                                                         |  62.2 GB |
 | [cboettig/obis](https://source.coop/cboettig/obis)                                                                                                   |  61.6 GB |
@@ -348,9 +325,10 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [cboettig/coastwatch](https://source.coop/cboettig/coastwatch)                                                                                       |  44.9 GB |
 | [planet/skyscraper](https://source.coop/planet/skyscraper)                                                                                           |  44.6 GB |
 | [tsnow03/antarctic-landsat8-sea-surface-temp](https://source.coop/tsnow03/antarctic-landsat8-sea-surface-temp)                                       |  39.9 GB |
+| [protovoters/vf-country-us-state-tx-county-travis](https://source.coop/protovoters/vf-country-us-state-tx-county-travis)                             |  37.1 GB |
 | [ftw/ftw-grid](https://source.coop/ftw/ftw-grid)                                                                                                     |  33.0 GB |
 | [cboettig/nci-frontiers](https://source.coop/cboettig/nci-frontiers)                                                                                 |  32.1 GB |
-| [mdsumner/thelist-opendata](https://source.coop/mdsumner/thelist-opendata)                                                                           |  30.6 GB |
+| [mdsumner/thelist-opendata](https://source.coop/mdsumner/thelist-opendata)                                                                           |  31.0 GB |
 | [ganzk/lcms](https://source.coop/ganzk/lcms)                                                                                                         |  28.8 GB |
 | [cboettig/blm](https://source.coop/cboettig/blm)                                                                                                     |  28.7 GB |
 | [giswqs/depressions](https://source.coop/giswqs/depressions)                                                                                         |  27.6 GB |
@@ -359,18 +337,17 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [ybyra-br/secondary-forest](https://source.coop/ybyra-br/secondary-forest)                                                                           |  26.6 GB |
 | [hdx/cod-ab](https://source.coop/hdx/cod-ab)                                                                                                         |  26.2 GB |
 | [portolan-mirrors/us-census-catalog](https://source.coop/portolan-mirrors/us-census-catalog)                                                         |  25.8 GB |
+| [giswqs/opengeos](https://source.coop/giswqs/opengeos)                                                                                               |  25.2 GB |
 | [ismip/ismip7-ais-melt-calibration](https://source.coop/ismip/ismip7-ais-melt-calibration)                                                           |  25.2 GB |
-| [giswqs/opengeos](https://source.coop/giswqs/opengeos)                                                                                               |  25.0 GB |
-| [protovoters/vf-country-us-state-tx-county-travis](https://source.coop/protovoters/vf-country-us-state-tx-county-travis)                             |  24.8 GB |
 | [englacial/ismip7](https://source.coop/englacial/ismip7)                                                                                             |  22.5 GB |
 | [cboettig/population](https://source.coop/cboettig/population)                                                                                       |  21.9 GB |
 | [cboettig/pad-us-3](https://source.coop/cboettig/pad-us-3)                                                                                           |  21.9 GB |
 | [englacial/demogorgn](https://source.coop/englacial/demogorgn)                                                                                       |  21.8 GB |
 | [seerai/hifld](https://source.coop/seerai/hifld)                                                                                                     |  21.6 GB |
+| [cboettig/padus](https://source.coop/cboettig/padus)                                                                                                 |  21.3 GB |
 | [dynamical/asos-parquet](https://source.coop/dynamical/asos-parquet)                                                                                 |  20.4 GB |
 | [cboettig/indigenous](https://source.coop/cboettig/indigenous)                                                                                       |  20.2 GB |
 | [opengeos/geoai](https://source.coop/opengeos/geoai)                                                                                                 |  19.4 GB |
-| [cboettig/padus](https://source.coop/cboettig/padus)                                                                                                 |  19.1 GB |
 | [cboettig/mesic](https://source.coop/cboettig/mesic)                                                                                                 |  19.0 GB |
 | [cboettig/social-vulnerability](https://source.coop/cboettig/social-vulnerability)                                                                   |  19.0 GB |
 | [nlebovits/ghsl](https://source.coop/nlebovits/ghsl)                                                                                                 |  19.0 GB |
@@ -422,6 +399,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [gishub/cog](https://source.coop/gishub/cog)                                                                                                         |   4.3 GB |
 | [cboettig/fishbase](https://source.coop/cboettig/fishbase)                                                                                           |   4.3 GB |
 | [fiboa/es-cl](https://source.coop/fiboa/es-cl)                                                                                                       |   4.2 GB |
+| [cboettig/usfws](https://source.coop/cboettig/usfws)                                                                                                 |   4.2 GB |
 | [caires-tudelft/plateau-tokyo-fcb-2](https://source.coop/caires-tudelft/plateau-tokyo-fcb-2)                                                         |   4.1 GB |
 | [portolan-mirrors/global-drought-hazard](https://source.coop/portolan-mirrors/global-drought-hazard)                                                 |   3.6 GB |
 | [fused/hex](https://source.coop/fused/hex)                                                                                                           |   3.6 GB |
@@ -430,11 +408,11 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [fiboa/at-crop](https://source.coop/fiboa/at-crop)                                                                                                   |   3.4 GB |
 | [fiboa/es-cm](https://source.coop/fiboa/es-cm)                                                                                                       |   3.4 GB |
 | [dynamical/dwd-icon-eu-forecast-5-day](https://source.coop/dynamical/dwd-icon-eu-forecast-5-day)                                                     |   3.3 GB |
-| [nlebovits/tylertoo-brazil-demo](https://source.coop/nlebovits/tylertoo-brazil-demo)                                                                 |   3.3 GB |
 | [jrc-lucas/jrc-lucas-ml](https://source.coop/jrc-lucas/jrc-lucas-ml)                                                                                 |   3.3 GB |
 | [fiboa/es-vc](https://source.coop/fiboa/es-vc)                                                                                                       |   3.2 GB |
 | [nlebovits/eurosat-ms](https://source.coop/nlebovits/eurosat-ms)                                                                                     |   3.2 GB |
 | [englacial/bedmap](https://source.coop/englacial/bedmap)                                                                                             |   3.2 GB |
+| [nlebovits/tylertoo-brazil-demo](https://source.coop/nlebovits/tylertoo-brazil-demo)                                                                 |   3.1 GB |
 | [nthh/lakeatlas](https://source.coop/nthh/lakeatlas)                                                                                                 |   3.1 GB |
 | [avikertesz/001](https://source.coop/avikertesz/001)                                                                                                 |   3.1 GB |
 | [ausantarctic/ibcso](https://source.coop/ausantarctic/ibcso)                                                                                         |   3.0 GB |
@@ -462,11 +440,11 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [nlebovits/ign-argentina](https://source.coop/nlebovits/ign-argentina)                                                                               |   1.8 GB |
 | [alukach/bc-open-data](https://source.coop/alukach/bc-open-data)                                                                                     |   1.8 GB |
 | [walkthru-earth/opensensor-space](https://source.coop/walkthru-earth/opensensor-space)                                                               |   1.7 GB |
+| [nlebovits/phl-housing-demo](https://source.coop/nlebovits/phl-housing-demo)                                                                         |   1.7 GB |
 | [cboettig/gfw](https://source.coop/cboettig/gfw)                                                                                                     |   1.7 GB |
 | [cboettig/cpad](https://source.coop/cboettig/cpad)                                                                                                   |   1.6 GB |
 | [pangeo/example-tiff](https://source.coop/pangeo/example-tiff)                                                                                       |   1.6 GB |
 | [cboettig/epa-water](https://source.coop/cboettig/epa-water)                                                                                         |   1.6 GB |
-| [nlebovits/phl-housing-demo](https://source.coop/nlebovits/phl-housing-demo)                                                                         |   1.6 GB |
 | [alukach/firesmoke](https://source.coop/alukach/firesmoke)                                                                                           |   1.5 GB |
 | [fiboa/estonia-ec](https://source.coop/fiboa/estonia-ec)                                                                                             |   1.4 GB |
 | [cboettig/ca-dac](https://source.coop/cboettig/ca-dac)                                                                                               |   1.4 GB |
@@ -512,18 +490,16 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [portolan-mirrors/geoboundaries-catalog](https://source.coop/portolan-mirrors/geoboundaries-catalog)                                                 | 495.4 MB |
 | [cboettig/wgfd](https://source.coop/cboettig/wgfd)                                                                                                   | 482.2 MB |
 | [fiboa/croatia](https://source.coop/fiboa/croatia)                                                                                                   | 481.2 MB |
-| [cboettig/calenviroscreen](https://source.coop/cboettig/calenviroscreen)                                                                             | 475.9 MB |
 | [fiboa/slovakia](https://source.coop/fiboa/slovakia)                                                                                                 | 468.2 MB |
 | [cboettig/usgs-ungulate-migration](https://source.coop/cboettig/usgs-ungulate-migration)                                                             | 458.7 MB |
 | [fiboa/czech](https://source.coop/fiboa/czech)                                                                                                       | 458.2 MB |
 | [cecil/forest-carbon-boundaries](https://source.coop/cecil/forest-carbon-boundaries)                                                                 | 453.5 MB |
 | [fiboa/switzerland](https://source.coop/fiboa/switzerland)                                                                                           | 445.3 MB |
-| [ausantarctic/bedmap](https://source.coop/ausantarctic/bedmap)                                                                                       | 399.9 MB |
+| [ausantarctic/bedmap](https://source.coop/ausantarctic/bedmap)                                                                                       | 400.0 MB |
 | [fiboa/slovenia-ec](https://source.coop/fiboa/slovenia-ec)                                                                                           | 393.3 MB |
 | [fiboa/es-md](https://source.coop/fiboa/es-md)                                                                                                       | 356.3 MB |
 | [fiboa/slovenia](https://source.coop/fiboa/slovenia)                                                                                                 | 354.6 MB |
 | [earthgenome/storm-events-db](https://source.coop/earthgenome/storm-events-db)                                                                       | 336.6 MB |
-| [cboettig/usfws](https://source.coop/cboettig/usfws)                                                                                                 | 330.3 MB |
 | [cboettig/cgs](https://source.coop/cboettig/cgs)                                                                                                     | 307.7 MB |
 | [addresscloud/epc](https://source.coop/addresscloud/epc)                                                                                             | 302.5 MB |
 | [hackl/euroflood-index](https://source.coop/hackl/euroflood-index)                                                                                   | 300.6 MB |
@@ -538,6 +514,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [fiboa/es-pv](https://source.coop/fiboa/es-pv)                                                                                                       | 203.7 MB |
 | [mdsumner/tas-transport-web](https://source.coop/mdsumner/tas-transport-web)                                                                         | 203.5 MB |
 | [fiboa/us-ca-scm](https://source.coop/fiboa/us-ca-scm)                                                                                               | 201.6 MB |
+| [cboettig/calenviroscreen](https://source.coop/cboettig/calenviroscreen)                                                                             | 194.2 MB |
 | [cboettig/caladapt](https://source.coop/cboettig/caladapt)                                                                                           | 192.9 MB |
 | [cboettig/usgs](https://source.coop/cboettig/usgs)                                                                                                   | 192.7 MB |
 | [nthh/snotel](https://source.coop/nthh/snotel)                                                                                                       | 183.1 MB |
@@ -627,7 +604,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [fish-pace/coastwatch](https://source.coop/fish-pace/coastwatch)                                                                                     |   1.6 MB |
 | [kerner-lab/fields-of-the-world-brazil](https://source.coop/kerner-lab/fields-of-the-world-brazil)                                                   |   1.6 MB |
 | [portolan-mirrors/wb-fwi](https://source.coop/portolan-mirrors/wb-fwi)                                                                               |   1.2 MB |
-| [source/metadata-catalog](https://source.coop/source/metadata-catalog)                                                                               | 959.9 KB |
+| [source/metadata-catalog](https://source.coop/source/metadata-catalog)                                                                               | 975.2 KB |
 | [000123/000001](https://source.coop/000123/000001)                                                                                                   | 773.3 KB |
 | [ftw/ftw-inference-input](https://source.coop/ftw/ftw-inference-input)                                                                               | 342.9 KB |
 | [ftw/rwanda-ml](https://source.coop/ftw/rwanda-ml)                                                                                                   | 158.0 KB |
@@ -638,15 +615,25 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 
 ### BACKLOG
 
-<details><summary>in s3, not yet seeded — 6 datasets (370.0 TB)</summary>
+<details><summary>in s3, not yet seeded — 16 datasets (372.2 TB)</summary>
 
 | repo                                                                                                                                       |    bytes |
 | ------------------------------------------------------------------------------------------------------------------------------------------ | -------: |
 | [tge-labs/ftw-global-data](https://source.coop/tge-labs/ftw-global-data)                                                                   | 369.0 TB |
+| [portolan-mirrors/copernicus-dem](https://source.coop/portolan-mirrors/copernicus-dem)                                                     |   1.3 TB |
+| [mvrl/lost](https://source.coop/mvrl/lost)                                                                                                 | 638.8 GB |
 | [google-research-open-buildings/fgb-s2](https://source.coop/google-research-open-buildings/fgb-s2)                                         | 487.0 GB |
 | [google-research-open-buildings/v2](https://source.coop/google-research-open-buildings/v2)                                                 | 240.6 GB |
 | [google-research-open-buildings/geoparquet-by-country](https://source.coop/google-research-open-buildings/geoparquet-by-country)           | 161.1 GB |
 | [google-research-open-buildings/geoparquet-s2-more-columns](https://source.coop/google-research-open-buildings/geoparquet-s2-more-columns) | 150.2 GB |
+| [opengeos/wetland-atlas](https://source.coop/opengeos/wetland-atlas)                                                                       | 143.8 GB |
+| [portolan-mirrors/global-surface-water](https://source.coop/portolan-mirrors/global-surface-water)                                         |  41.1 GB |
+| [portolan-mirrors/unosat](https://source.coop/portolan-mirrors/unosat)                                                                     |  36.5 GB |
+| [henryspatialanalysis/census-viewer](https://source.coop/henryspatialanalysis/census-viewer)                                               |  26.4 GB |
+| [ausantarctic/bedmachine](https://source.coop/ausantarctic/bedmachine)                                                                     |   2.3 GB |
+| [nlebovits/tylertoo-benchmarks](https://source.coop/nlebovits/tylertoo-benchmarks)                                                         |   1.3 GB |
+| [developmentseed/california-dwr-aem-geozarr](https://source.coop/developmentseed/california-dwr-aem-geozarr)                               | 212.7 MB |
+| [portolan-mirrors/agea-it-aerial-ortho](https://source.coop/portolan-mirrors/agea-it-aerial-ortho)                                         | 243.3 KB |
 | [major-tom/Core-S2L1C](https://source.coop/major-tom/Core-S2L1C)                                                                           |    3.0 B |
 
 </details>
@@ -661,22 +648,22 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 
 ### SKIPPED
 
-<details><summary>unlisted — 200 datasets (5.8 PB)</summary>
+<details><summary>unlisted — 200 datasets (5.9 PB)</summary>
 
 | repo                                                                                                                                     |    bytes |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | -------: |
 | [tessera/tessera](https://source.coop/tessera/tessera)                                                                                   |   3.0 PB |
 | [olmoearth/olmoearth-v1-3-embeddings](https://source.coop/olmoearth/olmoearth-v1-3-embeddings)                                           |   1.4 PB |
 | [tge-labs/sentinel-2-quarterly-cloudless-mosaics](https://source.coop/tge-labs/sentinel-2-quarterly-cloudless-mosaics)                   | 643.9 TB |
-| [e4drr-project/forecasts](https://source.coop/e4drr-project/forecasts)                                                                   | 157.6 TB |
-| [dynamical/eccc-hrdps-grib](https://source.coop/dynamical/eccc-hrdps-grib)                                                               | 130.1 TB |
+| [e4drr-project/forecasts](https://source.coop/e4drr-project/forecasts)                                                                   | 158.0 TB |
+| [bkr/haziel](https://source.coop/bkr/haziel)                                                                                             | 147.9 TB |
+| [dynamical/eccc-hrdps-grib](https://source.coop/dynamical/eccc-hrdps-grib)                                                               | 131.1 TB |
 | [fused/era5-hex](https://source.coop/fused/era5-hex)                                                                                     | 128.4 TB |
 | [mvrl/amos-v1](https://source.coop/mvrl/amos-v1)                                                                                         |  69.6 TB |
 | [firststreet/aef-zarr](https://source.coop/firststreet/aef-zarr)                                                                         |  54.7 TB |
 | [mvrl/amos](https://source.coop/mvrl/amos)                                                                                               |  53.5 TB |
 | [ftw/global-data-2e](https://source.coop/ftw/global-data-2e)                                                                             |  47.8 TB |
-| [bkr/haziel](https://source.coop/bkr/haziel)                                                                                             |  46.7 TB |
-| [bkr/obs](https://source.coop/bkr/obs)                                                                                                   |  21.1 TB |
+| [bkr/obs](https://source.coop/bkr/obs)                                                                                                   |  24.5 TB |
 | [carbonplan/srm-downscaling](https://source.coop/carbonplan/srm-downscaling)                                                             |  15.5 TB |
 | [epoch/forest-typology-2020](https://source.coop/epoch/forest-typology-2020)                                                             |  13.1 TB |
 | [govscape/eota-ocr](https://source.coop/govscape/eota-ocr)                                                                               |  12.8 TB |
@@ -713,14 +700,15 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [fused/gridmet-hex](https://source.coop/fused/gridmet-hex)                                                                               | 114.3 GB |
 | [portolan-mirrors/sentinel-2-catalog](https://source.coop/portolan-mirrors/sentinel-2-catalog)                                           | 106.3 GB |
 | [cboettig/us-rivers](https://source.coop/cboettig/us-rivers)                                                                             |  99.3 GB |
-| [opengeos/us-buildings](https://source.coop/opengeos/us-buildings)                                                                       |  60.1 GB |
+| [opengeos/us-buildings](https://source.coop/opengeos/us-buildings)                                                                       |  63.7 GB |
+| [govscape/eota-derivative-data](https://source.coop/govscape/eota-derivative-data)                                                       |  62.1 GB |
 | [wri-data-lab/trazofields](https://source.coop/wri-data-lab/trazofields)                                                                 |  59.1 GB |
 | [kerner-lab/fields-of-the-world-archive](https://source.coop/kerner-lab/fields-of-the-world-archive)                                     |  56.8 GB |
 | [giswqs/biomass](https://source.coop/giswqs/biomass)                                                                                     |  47.0 GB |
 | [clay/california-naip-clay-v1](https://source.coop/clay/california-naip-clay-v1)                                                         |  46.8 GB |
+| [developmentseed/stac-geoparquet](https://source.coop/developmentseed/stac-geoparquet)                                                   |  42.1 GB |
 | [ftw/ftw-inference-output](https://source.coop/ftw/ftw-inference-output)                                                                 |  40.7 GB |
-| [developmentseed/stac-geoparquet](https://source.coop/developmentseed/stac-geoparquet)                                                   |  38.2 GB |
-| [ausantarctic/ausantarctic-scratch](https://source.coop/ausantarctic/ausantarctic-scratch)                                               |  30.5 GB |
+| [ausantarctic/ausantarctic-scratch](https://source.coop/ausantarctic/ausantarctic-scratch)                                               |  30.4 GB |
 | [geospatialml/fmow](https://source.coop/geospatialml/fmow)                                                                               |  30.1 GB |
 | [tristangruppwri/trazofields](https://source.coop/tristangruppwri/trazofields)                                                           |  29.2 GB |
 | [ondata/cadastral-italy-geospatial-data](https://source.coop/ondata/cadastral-italy-geospatial-data)                                     |  28.8 GB |
@@ -752,7 +740,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [planet/heritage-hackathon-2026](https://source.coop/planet/heritage-hackathon-2026)                                                     |   5.7 GB |
 | [globalfiremapping/globalfirerisk](https://source.coop/globalfiremapping/globalfirerisk)                                                 |   5.3 GB |
 | [rsignell/esip2025](https://source.coop/rsignell/esip2025)                                                                               |   5.3 GB |
-| [root-geospatial/flight-counts](https://source.coop/root-geospatial/flight-counts)                                                       |   5.1 GB |
+| [root-geospatial/flight-counts](https://source.coop/root-geospatial/flight-counts)                                                       |   5.2 GB |
 | [cholmes/aois](https://source.coop/cholmes/aois)                                                                                         |   5.1 GB |
 | [portolan-mirrors/cn-gazetteer-overture](https://source.coop/portolan-mirrors/cn-gazetteer-overture)                                     |   5.0 GB |
 | [cboettig/ca30x30](https://source.coop/cboettig/ca30x30)                                                                                 |   4.6 GB |
@@ -768,9 +756,9 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [tyler/gadm](https://source.coop/tyler/gadm)                                                                                             |   2.0 GB |
 | [tristangruppwri/trazotraining](https://source.coop/tristangruppwri/trazotraining)                                                       |   1.9 GB |
 | [calebrob6/spokane-wildfires-august-2026](https://source.coop/calebrob6/spokane-wildfires-august-2026)                                   |   1.9 GB |
+| [lqgentner/rgi](https://source.coop/lqgentner/rgi)                                                                                       |   1.9 GB |
 | [wri-data-lab/trazoannotations](https://source.coop/wri-data-lab/trazoannotations)                                                       |   1.9 GB |
 | [vdavez/usaspending-data](https://source.coop/vdavez/usaspending-data)                                                                   |   1.9 GB |
-| [lqgentner/rgi](https://source.coop/lqgentner/rgi)                                                                                       |   1.8 GB |
 | [harvard-lil/data-gov-metadata](https://source.coop/harvard-lil/data-gov-metadata)                                                       |   1.3 GB |
 | [alukach/pcds](https://source.coop/alukach/pcds)                                                                                         |   1.3 GB |
 | [youssef-harby/cloud-native-geocoding](https://source.coop/youssef-harby/cloud-native-geocoding)                                         |   1.1 GB |
@@ -797,7 +785,6 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [smartmaps/rw-wip-2024-05-31](https://source.coop/smartmaps/rw-wip-2024-05-31)                                                           | 226.5 MB |
 | [roorda-tudelft/public-trees-in-nl](https://source.coop/roorda-tudelft/public-trees-in-nl)                                               | 220.9 MB |
 | [smartmaps/tmet](https://source.coop/smartmaps/tmet)                                                                                     | 193.1 MB |
-| [govscape/eota-derivative-data](https://source.coop/govscape/eota-derivative-data)                                                       | 165.0 MB |
 | [mtravis/open-rivers](https://source.coop/mtravis/open-rivers)                                                                           | 163.4 MB |
 | [zarr/geozarr-tests](https://source.coop/zarr/geozarr-tests)                                                                             | 156.6 MB |
 | [nthh/us-census-places](https://source.coop/nthh/us-census-places)                                                                       | 139.7 MB |
@@ -836,7 +823,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [tyler/iucn-get-vocabularies](https://source.coop/tyler/iucn-get-vocabularies)                                                           |   5.4 MB |
 | [cholmes/gur-shadow-fleet](https://source.coop/cholmes/gur-shadow-fleet)                                                                 |   3.7 MB |
 | [tyler/maxar-opendata-v1-1](https://source.coop/tyler/maxar-opendata-v1-1)                                                               |   3.6 MB |
-| [source/source-stats](https://source.coop/source/source-stats)                                                                           |   3.2 MB |
+| [source/source-stats](https://source.coop/source/source-stats)                                                                           |   3.3 MB |
 | [mcgeo/testing-diligence](https://source.coop/mcgeo/testing-diligence)                                                                   |   3.2 MB |
 | [kerner-lab/fieldscapes-portugal](https://source.coop/kerner-lab/fieldscapes-portugal)                                                   |   3.0 MB |
 | [kerner-lab/fieldscapes](https://source.coop/kerner-lab/fieldscapes)                                                                     |   2.9 MB |
@@ -908,7 +895,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 
 </details>
 
-<details><summary>tiny — 78 datasets (49.7 KB)</summary>
+<details><summary>tiny — 78 datasets (51.3 KB)</summary>
 
 | repo                                                                                                                         |   bytes |
 | ---------------------------------------------------------------------------------------------------------------------------- | ------: |
@@ -916,12 +903,12 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [tabaqat/riyadh-places-geoparquet](https://source.coop/tabaqat/riyadh-places-geoparquet)                                     |  5.8 KB |
 | [tomr/gri-datapkg](https://source.coop/tomr/gri-datapkg)                                                                     |  5.6 KB |
 | [carbonplan/ccarbonplan-ocr](https://source.coop/carbonplan/ccarbonplan-ocr)                                                 |  5.4 KB |
+| [alukach/alukach-experimentation](https://source.coop/alukach/alukach-experimentation)                                       |  3.9 KB |
 | [opsis-oxford/global-econ-data](https://source.coop/opsis-oxford/global-econ-data)                                           |  3.1 KB |
 | [bkr/nwp](https://source.coop/bkr/nwp)                                                                                       |  2.9 KB |
 | [wherobots/human-modification](https://source.coop/wherobots/human-modification)                                             |  2.6 KB |
 | [iceberg/s3_access_logs](https://source.coop/iceberg/s3_access_logs)                                                         |  2.6 KB |
 | [3500/3500](https://source.coop/3500/3500)                                                                                   |  2.6 KB |
-| [alukach/alukach-experimentation](https://source.coop/alukach/alukach-experimentation)                                       |  2.4 KB |
 | [iceberg/s3_logs_hourly_stats](https://source.coop/iceberg/s3_logs_hourly_stats)                                             |  1.7 KB |
 | [fiboa/spain](https://source.coop/fiboa/spain)                                                                               |  1.5 KB |
 | [nlebovits/philadelphia-aerial-imagery](https://source.coop/nlebovits/philadelphia-aerial-imagery)                           |  1.2 KB |
@@ -1009,9 +996,9 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | nlebovits/landsat-lst-test             | 580.7 GB |
 | nlebovits/landsat-lst                  | 496.1 GB |
 | geovibes/experiments                   | 163.8 GB |
-| harvard-lil/batch-operations           |  60.2 GB |
-| bkr/silam-aerosol                      |  48.4 GB |
-| harvard-lil/inventories                |  33.4 GB |
+| harvard-lil/batch-operations           |  61.4 GB |
+| bkr/silam-aerosol                      |  54.2 GB |
+| harvard-lil/inventories                |  34.1 GB |
 | nlebovits/gpq-tiles-demo               |  31.4 GB |
 | vnp46a1_thermal_anomaly/classification |  23.9 GB |
 | vnp46a1_thermal_anomaly/anomaly_det    |   6.6 GB |
@@ -1121,104 +1108,145 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 
 </details>
 
-<details><summary>stale (catalog bytes ≠ S3; fixed by <code>make process-all</code>) — 55 datasets (36.8 TB)</summary>
+<details><summary>stale (catalog bytes ≠ S3; fixed by <code>make process-all</code>) — 135 datasets (4.6 PB)</summary>
 
-| repo                                                                                     | updated    |        catalog → S3 |
-| ---------------------------------------------------------------------------------------- | ---------- | ------------------: |
-| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                             | 2026-11-22 |     4.0 TB → 4.3 TB |
-| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                               | 2026-11-21 |     1.2 GB → 1.5 GB |
-| [cholmes/portolan-nl](https://source.coop/cholmes/portolan-nl)                           | 2026-11-21 |   83.1 GB → 83.1 GB |
-| [source/metadata-catalog](https://source.coop/source/metadata-catalog)                   | 2026-11-21 | 825.3 KB → 959.9 KB |
-| [ocean-icechunks/hycom](https://source.coop/ocean-icechunks/hycom)                       | 2026-11-21 | 180.1 MB → 180.1 MB |
-| [cholmes/trimet](https://source.coop/cholmes/trimet)                                     | 2026-11-20 |     7.6 MB → 7.3 MB |
-| [cboettig/wgfd](https://source.coop/cboettig/wgfd)                                       | 2026-11-15 | 482.2 MB → 482.2 MB |
-| [cboettig/wetlands](https://source.coop/cboettig/wetlands)                               | 2026-11-15 | 132.5 GB → 132.5 GB |
-| [cboettig/utah](https://source.coop/cboettig/utah)                                       | 2026-11-15 |   26.1 MB → 26.1 MB |
-| [cboettig/usgs-wbd](https://source.coop/cboettig/usgs-wbd)                               | 2026-11-15 |   12.1 GB → 12.1 GB |
-| [cboettig/usgs-ungulate-migration](https://source.coop/cboettig/usgs-ungulate-migration) | 2026-11-15 | 458.7 MB → 458.7 MB |
-| [cboettig/usgs-sagebrush](https://source.coop/cboettig/usgs-sagebrush)                   | 2026-11-15 |     2.8 GB → 2.8 GB |
-| [cboettig/usgs](https://source.coop/cboettig/usgs)                                       | 2026-11-15 | 192.7 MB → 192.7 MB |
-| [cboettig/usfws](https://source.coop/cboettig/usfws)                                     | 2026-11-15 | 330.2 MB → 330.3 MB |
-| [cboettig/usfs](https://source.coop/cboettig/usfs)                                       | 2026-11-15 |   80.3 GB → 80.3 GB |
-| [cboettig/trails](https://source.coop/cboettig/trails)                                   | 2026-11-15 | 542.2 MB → 542.3 MB |
-| [cboettig/swap](https://source.coop/cboettig/swap)                                       | 2026-11-15 |     1.2 GB → 1.2 GB |
-| [cboettig/rap](https://source.coop/cboettig/rap)                                         | 2026-11-15 |   74.2 GB → 74.2 GB |
-| [cboettig/pesticides](https://source.coop/cboettig/pesticides)                           | 2026-11-15 |   34.3 MB → 34.3 MB |
-| [cboettig/parks](https://source.coop/cboettig/parks)                                     | 2026-11-15 | 504.3 MB → 504.3 MB |
-| [cboettig/overturemaps](https://source.coop/cboettig/overturemaps)                       | 2026-11-15 | 118.2 GB → 118.2 GB |
-| [cboettig/mobi](https://source.coop/cboettig/mobi)                                       | 2026-11-15 | 283.4 MB → 283.4 MB |
-| [cboettig/mesic](https://source.coop/cboettig/mesic)                                     | 2026-11-15 |   19.0 GB → 19.0 GB |
-| [cboettig/mappinginequality](https://source.coop/cboettig/mappinginequality)             | 2026-11-15 |   28.2 MB → 28.2 MB |
-| [cboettig/land-cover](https://source.coop/cboettig/land-cover)                           | 2026-11-15 | 938.9 GB → 938.9 GB |
-| [cboettig/indigenous](https://source.coop/cboettig/indigenous)                           | 2026-11-15 |   20.2 GB → 20.2 GB |
-| [cboettig/inat](https://source.coop/cboettig/inat)                                       | 2026-11-15 |     5.8 GB → 5.8 GB |
-| [cboettig/hawaii](https://source.coop/cboettig/hawaii)                                   | 2026-11-15 |   10.1 GB → 10.1 GB |
-| [cboettig/globio](https://source.coop/cboettig/globio)                                   | 2026-11-15 |   52.8 GB → 52.8 GB |
-| [cboettig/gfw](https://source.coop/cboettig/gfw)                                         | 2026-11-15 |     1.7 GB → 1.7 GB |
-| [cboettig/gbif](https://source.coop/cboettig/gbif)                                       | 2026-11-15 | 339.2 GB → 339.2 GB |
-| [cboettig/fire](https://source.coop/cboettig/fire)                                       | 2026-11-15 | 175.5 GB → 175.5 GB |
-| [cboettig/facts](https://source.coop/cboettig/facts)                                     | 2026-11-15 |   15.1 GB → 15.1 GB |
-| [cboettig/epa-water](https://source.coop/cboettig/epa-water)                             | 2026-11-15 |     1.6 GB → 1.6 GB |
-| [cboettig/ecoregion](https://source.coop/cboettig/ecoregion)                             | 2026-11-15 |     9.1 GB → 9.1 GB |
-| [cboettig/cpad](https://source.coop/cboettig/cpad)                                       | 2026-11-15 |     1.6 GB → 1.6 GB |
-| [cboettig/commodities](https://source.coop/cboettig/commodities)                         | 2026-11-15 |   64.8 GB → 64.8 GB |
-| [cboettig/coastwatch](https://source.coop/cboettig/coastwatch)                           | 2026-11-15 |   44.9 GB → 44.9 GB |
-| [cboettig/coastal](https://source.coop/cboettig/coastal)                                 | 2026-11-15 |   74.1 GB → 74.1 GB |
-| [cboettig/cgs](https://source.coop/cboettig/cgs)                                         | 2026-11-15 | 307.6 MB → 307.7 MB |
-| [cboettig/census](https://source.coop/cboettig/census)                                   | 2026-11-15 |   52.3 GB → 52.3 GB |
-| [cboettig/cdfw](https://source.coop/cboettig/cdfw)                                       | 2026-11-15 | 295.1 MB → 295.1 MB |
-| [cboettig/carbon](https://source.coop/cboettig/carbon)                                   | 2026-11-15 | 170.8 GB → 170.8 GB |
-| [cboettig/calenviroscreen](https://source.coop/cboettig/calenviroscreen)                 | 2026-11-15 | 475.9 MB → 475.9 MB |
-| [cboettig/caladapt](https://source.coop/cboettig/caladapt)                               | 2026-11-15 | 192.9 MB → 192.9 MB |
-| [cboettig/ca-dac](https://source.coop/cboettig/ca-dac)                                   | 2026-11-15 |     1.4 GB → 1.4 GB |
-| [cboettig/blm](https://source.coop/cboettig/blm)                                         | 2026-11-15 |   28.7 GB → 28.7 GB |
-| [cboettig/bioclimate](https://source.coop/cboettig/bioclimate)                           | 2026-11-15 | 288.2 GB → 288.2 GB |
-| [cboettig/bio-oracle](https://source.coop/cboettig/bio-oracle)                           | 2026-11-15 |     2.7 GB → 2.7 GB |
-| [nthh/river-plastic-inputs](https://source.coop/nthh/river-plastic-inputs)               | 2026-11-12 |   10.3 MB → 10.3 MB |
-| [nthh/hydrolakes](https://source.coop/nthh/hydrolakes)                                   | 2026-11-12 |     2.1 GB → 2.1 GB |
-| [nthh/free-flowing-rivers](https://source.coop/nthh/free-flowing-rivers)                 | 2026-11-12 |     4.5 GB → 4.5 GB |
-| [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline)             | 2026-11-12 |   19.8 MB → 39.5 MB |
-| [tge-labs/worldtensor](https://source.coop/tge-labs/worldtensor)                         | 2026-11-08 | 105.7 GB → 105.7 GB |
-| [mapterhorn/mapterhorn](https://source.coop/mapterhorn/mapterhorn)                       | 2026-10-28 |   30.4 TB → 29.5 TB |
+| repo                                                                                                                           | updated    |        catalog → S3 |
+| ------------------------------------------------------------------------------------------------------------------------------ | ---------- | ------------------: |
+| [bkr/geo](https://source.coop/bkr/geo)                                                                                         | 2026-11-29 | 536.7 TB → 546.1 TB |
+| [bkr/icon](https://source.coop/bkr/icon)                                                                                       | 2026-11-29 | 620.0 TB → 643.2 TB |
+| [clay/lgnd-embeddings](https://source.coop/clay/lgnd-embeddings)                                                               | 2026-11-29 |   22.0 TB → 60.5 TB |
+| [ausantarctic/ausantarctic-scratch](https://source.coop/ausantarctic/ausantarctic-scratch)                                     | 2026-11-29 |   30.5 GB → 30.4 GB |
+| [bkr/dmi](https://source.coop/bkr/dmi)                                                                                         | 2026-11-29 |  96.9 TB → 104.3 TB |
+| [alukach/alukach-experimentation](https://source.coop/alukach/alukach-experimentation)                                         | 2026-11-29 |     2.4 KB → 3.9 KB |
+| [bkr/geos](https://source.coop/bkr/geos)                                                                                       | 2026-11-29 |   39.4 TB → 39.5 TB |
+| [e4drr-project/forecasts](https://source.coop/e4drr-project/forecasts)                                                         | 2026-11-29 | 157.6 TB → 158.0 TB |
+| [bkr/obs](https://source.coop/bkr/obs)                                                                                         | 2026-11-29 |   21.1 TB → 24.5 TB |
+| [dynamical/asos-parquet](https://source.coop/dynamical/asos-parquet)                                                           | 2026-11-29 |   20.4 GB → 20.4 GB |
+| [bkr/gmgi](https://source.coop/bkr/gmgi)                                                                                       | 2026-11-29 |     4.1 TB → 4.1 TB |
+| [bkr/ifs](https://source.coop/bkr/ifs)                                                                                         | 2026-11-29 | 142.2 TB → 151.3 TB |
+| [bkr/precipradar](https://source.coop/bkr/precipradar)                                                                         | 2026-11-29 |     7.7 TB → 7.7 TB |
+| [bkr/polar](https://source.coop/bkr/polar)                                                                                     | 2026-11-29 | 149.8 TB → 160.2 TB |
+| [dynamical/noaa-mrms-conus-analysis-hourly](https://source.coop/dynamical/noaa-mrms-conus-analysis-hourly)                     | 2026-11-29 | 260.2 GB → 260.8 GB |
+| [protovoters/vf-country-us-state-tx-county-travis](https://source.coop/protovoters/vf-country-us-state-tx-county-travis)       | 2026-11-29 |   24.8 GB → 37.1 GB |
+| [dynamical/ecmwf-ifs-grib](https://source.coop/dynamical/ecmwf-ifs-grib)                                                       | 2026-11-29 | 319.8 TB → 329.9 TB |
+| [dynamical/noaa-hrrr-forecast-48-hour](https://source.coop/dynamical/noaa-hrrr-forecast-48-hour)                               | 2026-11-29 |   13.4 TB → 13.4 TB |
+| [ocean-icechunks/pacioos](https://source.coop/ocean-icechunks/pacioos)                                                         | 2026-11-29 |     3.4 TB → 3.4 TB |
+| [ausantarctic/ghrsst-mur-v2](https://source.coop/ausantarctic/ghrsst-mur-v2)                                                   | 2026-11-29 |     4.3 TB → 4.4 TB |
+| [bkr/haziel](https://source.coop/bkr/haziel)                                                                                   | 2026-11-29 |  46.7 TB → 147.9 TB |
+| [bkr/metoffice](https://source.coop/bkr/metoffice)                                                                             | 2026-11-29 |   85.2 TB → 86.5 TB |
+| [bkr/mrms](https://source.coop/bkr/mrms)                                                                                       | 2026-11-29 |     7.7 TB → 7.8 TB |
+| [ausantarctic/gebco](https://source.coop/ausantarctic/gebco)                                                                   | 2026-11-29 |   11.2 GB → 11.2 GB |
+| [bkr/aoml](https://source.coop/bkr/aoml)                                                                                       | 2026-11-29 | 359.5 GB → 359.8 GB |
+| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                                                                     | 2026-11-28 |     1.2 GB → 1.5 GB |
+| [dynamical/noaa-gfs-forecast](https://source.coop/dynamical/noaa-gfs-forecast)                                                 | 2026-11-28 |   30.2 TB → 30.3 TB |
+| [dynamical/ecmwf-aifs-single-forecast](https://source.coop/dynamical/ecmwf-aifs-single-forecast)                               | 2026-11-28 |     2.2 TB → 2.2 TB |
+| [dynamical/dwd-icon-grib](https://source.coop/dynamical/dwd-icon-grib)                                                         | 2026-11-28 |   76.2 TB → 78.6 TB |
+| [dynamical/noaa-gefs-analysis](https://source.coop/dynamical/noaa-gefs-analysis)                                               | 2026-11-28 |     1.1 TB → 1.1 TB |
+| [dynamical/eccc-hrdps-grib](https://source.coop/dynamical/eccc-hrdps-grib)                                                     | 2026-11-28 | 130.1 TB → 131.1 TB |
+| [dynamical/noaa-gfs-analysis](https://source.coop/dynamical/noaa-gfs-analysis)                                                 | 2026-11-28 | 688.9 GB → 691.3 GB |
+| [walkthru-earth/indices](https://source.coop/walkthru-earth/indices)                                                           | 2026-11-28 | 858.1 GB → 875.1 GB |
+| [smartmaps/foil4gr1](https://source.coop/smartmaps/foil4gr1)                                                                   | 2026-11-28 |   27.0 GB → 27.0 GB |
+| [root-geospatial/flight-counts](https://source.coop/root-geospatial/flight-counts)                                             | 2026-11-28 |     5.1 GB → 5.2 GB |
+| [root-geospatial/flight-tracks](https://source.coop/root-geospatial/flight-tracks)                                             | 2026-11-28 |     1.7 TB → 1.7 TB |
+| [bkr/silam-dust](https://source.coop/bkr/silam-dust)                                                                           | 2026-11-28 |   28.9 TB → 29.3 TB |
+| [source/metadata-catalog](https://source.coop/source/metadata-catalog)                                                         | 2026-11-28 | 825.3 KB → 975.2 KB |
+| [ausantarctic/ibcso](https://source.coop/ausantarctic/ibcso)                                                                   | 2026-11-28 |     3.0 GB → 3.0 GB |
+| [dynamical/ecmwf-ifs-ens-forecast-15-day-0-25-degree](https://source.coop/dynamical/ecmwf-ifs-ens-forecast-15-day-0-25-degree) | 2026-11-28 |   53.6 TB → 53.9 TB |
+| [ausantarctic/bedmap](https://source.coop/ausantarctic/bedmap)                                                                 | 2026-11-28 | 399.9 MB → 400.0 MB |
+| [dynamical/noaa-gefs-forecast-35-day](https://source.coop/dynamical/noaa-gefs-forecast-35-day)                                 | 2026-11-28 | 219.0 TB → 219.6 TB |
+| [nlebovits/tylertoo-brazil-demo](https://source.coop/nlebovits/tylertoo-brazil-demo)                                           | 2026-11-27 |     3.3 GB → 3.1 GB |
+| [hdx/cod-ab](https://source.coop/hdx/cod-ab)                                                                                   | 2026-11-27 |   26.2 GB → 26.2 GB |
+| [lqgentner/rgi](https://source.coop/lqgentner/rgi)                                                                             | 2026-11-27 |     1.8 GB → 1.9 GB |
+| [harvard-lil/smithsonian-open-access](https://source.coop/harvard-lil/smithsonian-open-access)                                 | 2026-11-27 | 851.4 TB → 852.0 TB |
+| [tge-labs/s2-stac-geoparquet](https://source.coop/tge-labs/s2-stac-geoparquet)                                                 | 2026-11-27 |   63.1 GB → 63.3 GB |
+| [portolan-mirrors/firms-catalog](https://source.coop/portolan-mirrors/firms-catalog)                                           | 2026-11-27 |   27.2 GB → 27.2 GB |
+| [rseg/sentinel1-lfmc](https://source.coop/rseg/sentinel1-lfmc)                                                                 | 2026-11-26 | 171.4 GB → 171.9 GB |
+| [tge-labs/sentinel-2-quarterly-cloudless-mosaics](https://source.coop/tge-labs/sentinel-2-quarterly-cloudless-mosaics)         | 2026-11-26 | 643.9 TB → 643.9 TB |
+| [planet/disasterdata](https://source.coop/planet/disasterdata)                                                                 | 2026-11-26 | 341.5 GB → 363.9 GB |
+| [ftw/harmonized-field-data](https://source.coop/ftw/harmonized-field-data)                                                     | 2026-11-26 | 368.8 GB → 368.8 GB |
+| [henryspatialanalysis/openpois](https://source.coop/henryspatialanalysis/openpois)                                             | 2026-11-26 | 161.4 GB → 181.5 GB |
+| [uos-shiver/antarctica](https://source.coop/uos-shiver/antarctica)                                                             | 2026-11-25 | 700.1 GB → 700.1 GB |
+| [uos-shiver/greenland](https://source.coop/uos-shiver/greenland)                                                               | 2026-11-25 | 659.4 GB → 659.4 GB |
+| [portolan-mirrors/whosonfirst-catalog](https://source.coop/portolan-mirrors/whosonfirst-catalog)                               | 2026-11-25 |     5.6 GB → 5.6 GB |
+| [portolan-mirrors/cn-gazetteer-overture](https://source.coop/portolan-mirrors/cn-gazetteer-overture)                           | 2026-11-25 |     5.0 GB → 5.0 GB |
+| [ftw/global-data-2e](https://source.coop/ftw/global-data-2e)                                                                   | 2026-11-25 |   47.8 TB → 47.8 TB |
+| [govscape/eota-derivative-data](https://source.coop/govscape/eota-derivative-data)                                             | 2026-11-24 |  165.0 MB → 62.1 GB |
+| [nlebovits/phl-housing-demo](https://source.coop/nlebovits/phl-housing-demo)                                                   | 2026-11-24 |     1.6 GB → 1.7 GB |
+| [tge-labs/st-louis-open-data-mirror](https://source.coop/tge-labs/st-louis-open-data-mirror)                                   | 2026-11-24 | 890.8 MB → 890.8 MB |
+| [giswqs/opengeos](https://source.coop/giswqs/opengeos)                                                                         | 2026-11-24 |   25.0 GB → 25.2 GB |
+| [opengeohub/ogh-ghlc10](https://source.coop/opengeohub/ogh-ghlc10)                                                             | 2026-11-24 | 425.9 GB → 425.9 GB |
+| [opengeos/us-buildings](https://source.coop/opengeos/us-buildings)                                                             | 2026-11-24 |   60.1 GB → 63.7 GB |
+| [developmentseed/stac-geoparquet](https://source.coop/developmentseed/stac-geoparquet)                                         | 2026-11-23 |   38.2 GB → 42.1 GB |
+| [carbonplan/carbonplan-ocr](https://source.coop/carbonplan/carbonplan-ocr)                                                     | 2026-11-23 |   18.7 TB → 18.7 TB |
+| [portolan-mirrors/geoboundaries-catalog](https://source.coop/portolan-mirrors/geoboundaries-catalog)                           | 2026-11-23 | 495.4 MB → 495.4 MB |
+| [source/source-stats](https://source.coop/source/source-stats)                                                                 | 2026-11-22 |     3.2 MB → 3.3 MB |
+| [mdsumner/thelist-opendata](https://source.coop/mdsumner/thelist-opendata)                                                     | 2026-11-22 |   30.6 GB → 31.0 GB |
+| [cboettig/wgfd](https://source.coop/cboettig/wgfd)                                                                             | 2026-11-22 | 482.2 MB → 482.2 MB |
+| [cboettig/wetlands](https://source.coop/cboettig/wetlands)                                                                     | 2026-11-22 | 132.5 GB → 132.5 GB |
+| [cboettig/utah](https://source.coop/cboettig/utah)                                                                             | 2026-11-22 |   26.1 MB → 26.1 MB |
+| [cboettig/usgs-wbd](https://source.coop/cboettig/usgs-wbd)                                                                     | 2026-11-22 |   12.1 GB → 12.1 GB |
+| [cboettig/usgs-ungulate-migration](https://source.coop/cboettig/usgs-ungulate-migration)                                       | 2026-11-22 | 458.7 MB → 458.7 MB |
+| [cboettig/usgs-sagebrush](https://source.coop/cboettig/usgs-sagebrush)                                                         | 2026-11-22 |     2.8 GB → 2.8 GB |
+| [cboettig/usgs-nhd](https://source.coop/cboettig/usgs-nhd)                                                                     | 2026-11-22 |   53.3 GB → 53.3 GB |
+| [cboettig/usgs](https://source.coop/cboettig/usgs)                                                                             | 2026-11-22 | 192.7 MB → 192.7 MB |
+| [cboettig/usfws](https://source.coop/cboettig/usfws)                                                                           | 2026-11-22 |   330.2 MB → 4.2 GB |
+| [cboettig/usfs](https://source.coop/cboettig/usfs)                                                                             | 2026-11-22 |   80.3 GB → 80.3 GB |
+| [cboettig/trails](https://source.coop/cboettig/trails)                                                                         | 2026-11-22 | 542.2 MB → 542.3 MB |
+| [cboettig/swap](https://source.coop/cboettig/swap)                                                                             | 2026-11-22 |     1.2 GB → 1.2 GB |
+| [cboettig/storms](https://source.coop/cboettig/storms)                                                                         | 2026-11-22 |     4.4 GB → 4.4 GB |
+| [cboettig/social-vulnerability](https://source.coop/cboettig/social-vulnerability)                                             | 2026-11-22 |   19.0 GB → 19.0 GB |
+| [cboettig/rivers](https://source.coop/cboettig/rivers)                                                                         | 2026-11-22 |     2.7 GB → 2.7 GB |
+| [cboettig/rap](https://source.coop/cboettig/rap)                                                                               | 2026-11-22 |   74.2 GB → 74.2 GB |
+| [cboettig/pesticides](https://source.coop/cboettig/pesticides)                                                                 | 2026-11-22 |   34.3 MB → 34.3 MB |
+| [cboettig/parks](https://source.coop/cboettig/parks)                                                                           | 2026-11-22 | 504.3 MB → 504.3 MB |
+| [cboettig/padus](https://source.coop/cboettig/padus)                                                                           | 2026-11-22 |   19.1 GB → 21.3 GB |
+| [cboettig/overturemaps](https://source.coop/cboettig/overturemaps)                                                             | 2026-11-22 | 118.2 GB → 118.1 GB |
+| [cboettig/ncp](https://source.coop/cboettig/ncp)                                                                               | 2026-11-22 | 954.0 MB → 954.0 MB |
+| [cboettig/nci-frontiers](https://source.coop/cboettig/nci-frontiers)                                                           | 2026-11-22 |   32.1 GB → 32.1 GB |
+| [cboettig/mobi](https://source.coop/cboettig/mobi)                                                                             | 2026-11-22 | 283.4 MB → 283.4 MB |
+| [cboettig/mesic](https://source.coop/cboettig/mesic)                                                                           | 2026-11-22 |   19.0 GB → 19.0 GB |
+| [cboettig/mappinginequality](https://source.coop/cboettig/mappinginequality)                                                   | 2026-11-22 |   28.2 MB → 28.2 MB |
+| [cboettig/land-cover](https://source.coop/cboettig/land-cover)                                                                 | 2026-11-22 | 938.9 GB → 940.5 GB |
+| [cboettig/indigenous](https://source.coop/cboettig/indigenous)                                                                 | 2026-11-22 |   20.2 GB → 20.2 GB |
+| [cboettig/inat](https://source.coop/cboettig/inat)                                                                             | 2026-11-22 |     5.8 GB → 5.8 GB |
+| [cboettig/high-seas](https://source.coop/cboettig/high-seas)                                                                   | 2026-11-22 |   66.5 GB → 66.5 GB |
+| [cboettig/hazard](https://source.coop/cboettig/hazard)                                                                         | 2026-11-22 |     9.9 GB → 9.9 GB |
+| [cboettig/hawaii](https://source.coop/cboettig/hawaii)                                                                         | 2026-11-22 |   10.1 GB → 10.1 GB |
+| [cboettig/globio](https://source.coop/cboettig/globio)                                                                         | 2026-11-22 |   52.8 GB → 52.8 GB |
+| [cboettig/gfw](https://source.coop/cboettig/gfw)                                                                               | 2026-11-22 |     1.7 GB → 1.7 GB |
+| [cboettig/gbif](https://source.coop/cboettig/gbif)                                                                             | 2026-11-22 | 339.2 GB → 339.2 GB |
+| [cboettig/fire](https://source.coop/cboettig/fire)                                                                             | 2026-11-22 | 175.5 GB → 180.9 GB |
+| [cboettig/facts](https://source.coop/cboettig/facts)                                                                           | 2026-11-22 |   15.1 GB → 15.1 GB |
+| [cboettig/epa-water](https://source.coop/cboettig/epa-water)                                                                   | 2026-11-22 |     1.6 GB → 1.6 GB |
+| [cboettig/ecoregion](https://source.coop/cboettig/ecoregion)                                                                   | 2026-11-22 |     9.1 GB → 9.1 GB |
+| [cboettig/cpad](https://source.coop/cboettig/cpad)                                                                             | 2026-11-22 |     1.6 GB → 1.6 GB |
+| [cboettig/coral-reef-watch](https://source.coop/cboettig/coral-reef-watch)                                                     | 2026-11-22 | 238.9 GB → 239.8 GB |
+| [cboettig/connectivity](https://source.coop/cboettig/connectivity)                                                             | 2026-11-22 |     8.5 GB → 8.5 GB |
+| [cboettig/commodities](https://source.coop/cboettig/commodities)                                                               | 2026-11-22 |   64.8 GB → 65.5 GB |
+| [cboettig/coastwatch](https://source.coop/cboettig/coastwatch)                                                                 | 2026-11-22 |   44.9 GB → 44.9 GB |
+| [cboettig/coastal](https://source.coop/cboettig/coastal)                                                                       | 2026-11-22 |   74.1 GB → 74.1 GB |
+| [cboettig/cgs](https://source.coop/cboettig/cgs)                                                                               | 2026-11-22 | 307.6 MB → 307.7 MB |
+| [cboettig/census](https://source.coop/cboettig/census)                                                                         | 2026-11-22 |   52.3 GB → 52.3 GB |
+| [cboettig/cdfw](https://source.coop/cboettig/cdfw)                                                                             | 2026-11-22 | 295.1 MB → 295.1 MB |
+| [cboettig/carbon](https://source.coop/cboettig/carbon)                                                                         | 2026-11-22 | 170.8 GB → 170.8 GB |
+| [cboettig/calenviroscreen](https://source.coop/cboettig/calenviroscreen)                                                       | 2026-11-22 | 475.9 MB → 194.2 MB |
+| [cboettig/caladapt](https://source.coop/cboettig/caladapt)                                                                     | 2026-11-22 | 192.9 MB → 192.9 MB |
+| [cboettig/ca30x30](https://source.coop/cboettig/ca30x30)                                                                       | 2026-11-22 |     4.6 GB → 4.6 GB |
+| [cboettig/ca-dac](https://source.coop/cboettig/ca-dac)                                                                         | 2026-11-22 |     1.4 GB → 1.4 GB |
+| [cboettig/blm](https://source.coop/cboettig/blm)                                                                               | 2026-11-22 |   28.7 GB → 28.7 GB |
+| [cboettig/bioclimate](https://source.coop/cboettig/bioclimate)                                                                 | 2026-11-22 | 288.2 GB → 288.2 GB |
+| [cboettig/bio-oracle](https://source.coop/cboettig/bio-oracle)                                                                 | 2026-11-22 |     2.7 GB → 2.7 GB |
+| [cboettig/barred-owl](https://source.coop/cboettig/barred-owl)                                                                 | 2026-11-22 |   72.3 MB → 72.3 MB |
+| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                                                                   | 2026-11-22 |     4.0 TB → 4.3 TB |
+| [cholmes/portolan-nl](https://source.coop/cholmes/portolan-nl)                                                                 | 2026-11-21 |   83.1 GB → 83.1 GB |
+| [ocean-icechunks/hycom](https://source.coop/ocean-icechunks/hycom)                                                             | 2026-11-21 | 180.1 MB → 180.1 MB |
+| [cholmes/trimet](https://source.coop/cholmes/trimet)                                                                           | 2026-11-20 |     7.6 MB → 7.3 MB |
+| [nthh/river-plastic-inputs](https://source.coop/nthh/river-plastic-inputs)                                                     | 2026-11-12 |   10.3 MB → 10.3 MB |
+| [nthh/hydrolakes](https://source.coop/nthh/hydrolakes)                                                                         | 2026-11-12 |     2.1 GB → 2.1 GB |
+| [nthh/free-flowing-rivers](https://source.coop/nthh/free-flowing-rivers)                                                       | 2026-11-12 |     4.5 GB → 4.5 GB |
+| [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline)                                                   | 2026-11-12 |   19.8 MB → 39.5 MB |
+| [tge-labs/worldtensor](https://source.coop/tge-labs/worldtensor)                                                               | 2026-11-08 | 105.7 GB → 105.7 GB |
+| [mapterhorn/mapterhorn](https://source.coop/mapterhorn/mapterhorn)                                                             | 2026-10-28 |   30.4 TB → 29.5 TB |
 
 </details>
-
-## Upload activity
-
-_Live objects by upload date, from the 2026-11-22 inventory snapshot (`make activity` refreshes)._
-
-### Top uploaders (30 days, 2026-10-24 to 2026-11-22)
-| account                                            | uploaded |       files | repos | % of bytes |
-| -------------------------------------------------- | -------: | ----------: | ----: | ---------: |
-| [bkr](https://source.coop/bkr)                     | 575.3 TB | 306,473,657 |    24 |      32.5% |
-| [olmoearth](https://source.coop/olmoearth)         | 512.8 TB |   1,590,912 |     1 |      29.0% |
-| [geoai-ucph](https://source.coop/geoai-ucph)       | 258.8 TB |   3,975,808 |     1 |      14.6% |
-| [dynamical](https://source.coop/dynamical)         | 180.0 TB |  15,477,438 |    13 |      10.2% |
-| [e4drr-project](https://source.coop/e4drr-project) | 137.8 TB |  27,579,590 |     2 |       7.8% |
-| [ftw](https://source.coop/ftw)                     |  46.2 TB |  58,556,912 |     5 |       2.6% |
-| [epoch](https://source.coop/epoch)                 |  12.8 TB |   1,219,913 |     1 |       0.7% |
-| [nthh](https://source.coop/nthh)                   |  12.6 TB |     247,617 |     8 |       0.7% |
-| [clay](https://source.coop/clay)                   |  12.4 TB |     712,462 |     1 |       0.7% |
-| [mapterhorn](https://source.coop/mapterhorn)       |   7.2 TB |         401 |     1 |       0.4% |
-| **top 10 total**                                   |   1.8 PB | 415,834,710 |    57 |      99.3% |
-| **other 47 accounts**                              |  13.2 TB |   6,709,529 |   151 |       0.7% |
-| **all 57 accounts**                                |   1.8 PB | 422,544,239 |   208 |     100.0% |
-
-_208 repos — 72 new (22.7 TB), 136 updated (1.7 PB)_
-
-### By month (last 12)
-| month   | accounts | repos | new repos | uploaded | into new repos |
-| ------- | -------: | ----: | --------: | -------: | -------------: |
-| 2026-11 |       52 |   188 |        66 |   1.1 PB |        22.7 TB |
-| 2026-10 |       58 |   191 |        49 |   2.8 PB |         1.3 PB |
-| 2026-09 |       43 |    95 |        34 |   2.3 PB |       719.3 TB |
-| 2026-08 |       41 |   109 |        30 | 658.2 TB |        85.5 TB |
-| 2026-07 |       39 |   104 |        37 | 761.3 TB |        27.1 TB |
-| 2026-06 |       45 |   106 |        58 | 460.4 TB |       305.7 TB |
-| 2026-05 |       42 |    72 |        23 | 249.0 TB |        57.6 TB |
-| 2026-04 |       35 |    68 |        24 | 252.3 TB |       204.1 TB |
-| 2026-03 |       20 |    57 |        22 | 893.6 TB |       678.6 TB |
-| 2026-02 |       26 |    51 |        19 | 580.2 TB |       435.9 TB |
-| 2026-01 |       23 |    47 |        16 | 136.0 TB |        16.4 TB |
-| 2025-12 |       21 |    33 |         9 | 144.7 TB |        85.2 GB |
 
