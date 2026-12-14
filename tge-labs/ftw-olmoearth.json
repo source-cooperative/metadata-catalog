@@ -1,33 +1,331 @@
 {
   "schema_version": 1,
-  "account_id": "tge-labs",
-  "product_id": "ftw-olmoearth",
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "tge-labs/ftw-olmoearth",
   "title": "FTW OlmoEarth",
-  "description": "Global FTW 2nd Edition field boundaries with per-field OlmoEarth v1.3 embeddings",
-  "keywords": [],
-  "created_at": "2026-12-13T00:43:33.600Z",
-  "updated_at": "2026-12-13T00:43:33.600Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "tge-labs/ftw-olmoearth/"
+  "description": "A global table of Fields of The World 2nd edition field boundaries for 2025, with one row per field (about 224 million). Each row carries an OlmoEarth v1.3 embedding, crop-group and irrigation predictions, and training labels where available, along with the released CatBoost crop and irrigation models.",
+  "keywords": [
+    "embeddings",
+    "machine-learning",
+    "field-boundaries",
+    "crop-classification",
+    "global-coverage",
+    "geoparquet",
+    "pmtiles",
+    "agriculture",
+    "irrigation"
+  ],
+  "providers": [
+    {
+      "name": "Fields of The World",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "OlmoEarth",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Isaac Corley",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/tge-labs/ftw-olmoearth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -176.6606421,
+          -55.1634276,
+          176.1833866,
+          80.1225428
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
     }
   },
-  "object_count": 71,
-  "objects_updated_at": "2026-12-13T03:45:52+00:00",
-  "total_bytes": 274779004646,
-  "exts": {
-    "parquet": 63,
-    "pmtiles": 2,
-    "md": 2,
-    "cbm": 2,
-    "json": 2
+  "summaries": {
+    "item_count": 224282670
   },
+  "assets": {
+    "2025": {
+      "href": "https://data.source.coop/tge-labs/ftw-olmoearth/2025/",
+      "type": "application/x-parquet",
+      "title": "2025",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Field polygon geometry in EPSG:4326"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box struct (xmin, ymin, xmax, ymax) of each field"
+        },
+        {
+          "name": "metrics:area",
+          "type": "FLOAT"
+        },
+        {
+          "name": "metrics:perimeter",
+          "type": "FLOAT"
+        },
+        {
+          "name": "score",
+          "type": "UTINYINT"
+        },
+        {
+          "name": "determination:datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "determination:method",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "olmoearth_embedding",
+          "type": "FLOAT[]"
+        },
+        {
+          "name": "olmoearth_year",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "olmoearth_utm_zone",
+          "type": "TINYINT",
+          "description": "[admin_code] UTM zone number the field falls in; also used to partition files"
+        },
+        {
+          "name": "olmoearth_pixel_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "olmoearth_valid_pixel_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "olmoearth_valid_fraction",
+          "type": "FLOAT"
+        },
+        {
+          "name": "olmoearth_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "crop_group",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "crop_confidence",
+          "type": "FLOAT"
+        },
+        {
+          "name": "crop_margin",
+          "type": "FLOAT"
+        },
+        {
+          "name": "crop_second",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "crop_proba",
+          "type": "FLOAT[]"
+        },
+        {
+          "name": "crop_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "crop_label_source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "crop_split",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "adm1_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Admin-1 (state/province) region code"
+        },
+        {
+          "name": "adm0_a3",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO 3-letter country code"
+        },
+        {
+          "name": "irrigation_probability",
+          "type": "FLOAT"
+        },
+        {
+          "name": "irrigation_raw",
+          "type": "FLOAT"
+        },
+        {
+          "name": "irrigation_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "irrigation_label_region",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "irrigation_split",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "60 files sampled for this table"
+    },
+    "index": {
+      "href": "https://data.source.coop/tge-labs/ftw-olmoearth/index/manifest.parquet",
+      "type": "application/x-parquet",
+      "title": "manifest.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "relative_path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "zone",
+          "type": "BIGINT"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "approx_rows",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 60
+    },
+    "model/crop": {
+      "href": "https://data.source.coop/tge-labs/ftw-olmoearth/model/crop/holdout.parquet",
+      "type": "application/x-parquet",
+      "title": "holdout.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 1146867
+    },
+    "model/irrigation": {
+      "href": "https://data.source.coop/tge-labs/ftw-olmoearth/model/irrigation/labels.parquet",
+      "type": "application/x-parquet",
+      "title": "labels.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "irrigation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "split",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 969213
+    },
+    "reference": {
+      "href": "https://data.source.coop/tge-labs/ftw-olmoearth/reference/irrigation_units.parquet",
+      "type": "application/x-parquet",
+      "title": "irrigation_units.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "unit",
+          "type": "INTEGER"
+        },
+        {
+          "name": "adm1_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "adm0_a3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "aei_ha",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lgrip_cropland_ha",
+          "type": "DOUBLE"
+        }
+      ],
+      "table:row_count": 4596
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/tge-labs/ftw-olmoearth/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/tge-labs/ftw-olmoearth",
+      "title": "Source Cooperative product page"
+    }
+  ],
+  "account_id": "tge-labs",
   "ext_bytes": {
     "parquet": 227496107566,
     "pmtiles": 46815323512,
@@ -35,11 +333,42 @@
     "md": 8199,
     "json": 3297
   },
-  "store_format": null,
-  "_state": "seed",
+  "data_mode": null,
+  "product_id": "ftw-olmoearth",
+  "created_at": "2026-12-13T00:43:33.600Z",
+  "object_count": 71,
+  "updated_at": "2026-12-13T00:43:33.600Z",
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "tge-labs/ftw-olmoearth/"
+    }
+  },
+  "objects_updated_at": "2026-12-13T03:45:52+00:00",
+  "featured": 0,
+  "exts": {
+    "parquet": 63,
+    "pmtiles": 2,
+    "md": 2,
+    "cbm": 2,
+    "json": 2
+  },
+  "disabled": false,
+  "visibility": "public",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-14T00:57:52+00:00"
+  "total_bytes": 274779004646,
+  "readme": "## README.md\n# FTW \u00d7 OlmoEarth v1.3, 2025\n\nOne row per **Fields of The World 2nd edition** field, 2025: its OlmoEarth v1.3\nembedding, a crop-group and irrigation prediction, and, where one exists, the\ntraining label and its source. Standalone: everything needed to retrain a\nclassifier or rescore a field is in this repository, as plain Parquet and two\nCatBoost model files. No access to the pipeline that built it is required.\n\nBuilt from the public [FTW 2nd edition](https://source.coop/ftw/global-data-2e)\nand [OlmoEarth v1.3 embeddings](https://source.coop/olmoearth/olmoearth-v1-3-embeddings).\nPipeline source: [github.com/isaaccorley/ftw-olmoearth](https://github.com/isaaccorley/ftw-olmoearth).\n\n## Layout\n\n```\nREADME.md\nAGENTS.md                        schema and caveats, read this first\nindex/manifest.parquet           every zone file's path, zone, year, row count\n2025/utmNN.parquet               the field table, one file per UTM zone (see AGENTS.md)\n2025/pmtiles/emb-cells-2025.pmtiles    global overview, colored by embedding (A5 hexagons)\n2025/pmtiles/emb-fields-2025.pmtiles   field polygons, z9-13, same attributes as the parquet\nmodel/crop/{model.cbm,model.json,holdout.parquet}\nmodel/irrigation/{model.cbm,model.json,labels.parquet}\nreference/irrigation_units.parquet    admin-1 units used to anchor irrigation\n```\n\nA new year adds a new `<year>/` folder in the same shape; `index/manifest.parquet`\ncovers every year present, so list it once instead of a bucket LIST.\n\n## Quick start\n\n```python\nimport pyarrow.parquet as pq\n\nmanifest = pq.read_table('index/manifest.parquet').to_pandas()\nzone = pq.read_table(manifest.relative_path[0])\nlabelled = zone.filter(zone['crop_split'] != 'unlabelled')\n```\n\nTo retrain: every row has `olmoearth_embedding` (float16, 256 dims \u2014 see\nAGENTS.md for layout); `crop_label`/`crop_label_source` give the ground truth\nand its origin for labelled rows, null elsewhere; `crop_split` says whether\na row was in `train`, `holdout`, or unused (`unlabelled`), so the original\nsplit is exactly reproducible. The same pattern holds for irrigation\n(`irrigation_label`, `irrigation_split`).\n\nTo rescore with the released model:\n\n```python\nfrom catboost import CatBoostClassifier\nimport json\n\nclf = CatBoostClassifier()\nclf.load_model('model/crop/model.cbm')\nclasses = json.loads(open('model/crop/model.json').read())['classes']\n```\n\n## License\n\nFTW 2nd edition is CC-BY-4.0. OlmoEarth v1.3 embeddings carry their own\nArtifact License. This table is derived from both; comply with both upstream\nterms when reusing it.\n",
+  "_review": [
+    "license: AI returned 'unknown' (README does not state a license). Verify with publisher before flipping to _state: reviewed.",
+    "providers: role [producer, licensor] for 'Fields of The World' is an AI guess \u2014 Upstream FTW 2nd edition field boundaries are CC-BY-4.0; assumed producer/licensor of the source boundaries.. Verify before flipping to _state: reviewed.",
+    "providers: role [producer, licensor] for 'OlmoEarth' is an AI guess \u2014 Embeddings are from OlmoEarth v1.3 under its own Artifact License; assumed producer/licensor of the embeddings.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor] for 'Isaac Corley' is an AI guess \u2014 Pipeline source is hosted at github.com/isaaccorley/ftw-olmoearth; assumed to have built this derived table.. Verify before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-14T10:43:46+00:00",
+  "store_format": null
 }
