@@ -1,16 +1,3201 @@
 {
   "schema_version": 1,
-  "account_id": "mdsumner",
-  "product_id": "banksia",
-  "title": "Australian Open Spatial Data ",
-  "description": "Openly licensed spatial data from Australia's state and territory custodians, harvested from their public services into cloud-native formats you can read in place with DuckDB, GDAL, R or Python. Where the states publish the same kind of data, it is joined into one national dataset.  The first is the land-parcel cadastre: about 12 million parcels for VIC, NSW, QLD, ACT and TAS, as GeoParquet in GDA2020. More datasets are added as candidates are identified, each keeping its custodian's licence.\r\n",
-  "keywords": [],
-  "created_at": "2026-11-30T07:07:22.475Z",
-  "updated_at": "2026-11-30T07:07:22.475Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "mdsumner/banksia",
+  "title": "Australian Open Spatial Data (banksia)",
+  "description": "A collection of openly licensed Australian spatial datasets harvested from state, territory and Commonwealth custodians into cloud-native GeoParquet. It covers land parcels, roads, G-NAF addresses, localities, local government areas, protected areas, ABS statistical areas (mesh blocks to GCCSAs) and planning zones, with similar state data joined into national datasets in GDA2020.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "land-parcels",
+    "administrative-boundaries",
+    "geoparquet",
+    "pmtiles",
+    "census",
+    "demographics",
+    "points-of-interest",
+    "land-use",
+    "global-coverage"
+  ],
+  "providers": [
+    {
+      "name": "Geoscape Australia",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Australian Bureau of Statistics",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Department of Climate Change, Energy, the Environment and Water (DCCEEW)",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Australian state and territory land and spatial data custodians",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Michael Sumner (banksia)",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/mdsumner/banksia"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          60.87931,
+          -72.949991,
+          170.366671,
+          -8.473395
+        ],
+        [
+          113.3691165,
+          -43.5829981,
+          159.0804037,
+          -11.1409831
+        ],
+        [
+          137.5026837,
+          -43.8611405,
+          159.0845724,
+          -8.4750468
+        ],
+        [
+          112.9211245,
+          -43.7404966,
+          159.1092238,
+          -10.9059041
+        ],
+        [
+          96.8152405,
+          -43.8611405,
+          159.2816426,
+          -10.4123772
+        ],
+        [
+          112.920891,
+          -43.6433382,
+          159.1054351,
+          -10.9151161
+        ],
+        [
+          112.9211245,
+          -43.7404966,
+          159.1092238,
+          -10.9059041
+        ],
+        [
+          60.8793101,
+          -72.9499907,
+          170.3666706,
+          -8.4733953
+        ],
+        [
+          96.818338,
+          -43.6571165,
+          159.0979114,
+          -10.413092
+        ],
+        [
+          112.9211245,
+          -43.7404966,
+          159.1092238,
+          -10.9059041
+        ],
+        [
+          112.9211245,
+          -43.7404966,
+          159.1092238,
+          -10.9059041
+        ],
+        [
+          112.9211245,
+          -43.7404966,
+          159.1092238,
+          -10.9059041
+        ],
+        [
+          112.9211245,
+          -43.7404966,
+          159.1092238,
+          -10.9059041
+        ],
+        [
+          129.0018471,
+          -43.8611406,
+          159.3405815,
+          -25.996378
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-30T05:52:06",
+          "2026-12-05T04:38:32Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "item_count": 12001379
+  },
+  "assets": {
+    "addresses": {
+      "href": "https://data.source.coop/mdsumner/banksia/addresses/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "addresses",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "ADDRESS_DETAIL_PID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STREET_LOCALITY_PID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LOCALITY_PID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "BUILDING_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LOT_NUMBER_PREFIX",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LOT_NUMBER",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LOT_NUMBER_SUFFIX",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "FLAT_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "FLAT_NUMBER_PREFIX",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "FLAT_NUMBER",
+          "type": "INTEGER"
+        },
+        {
+          "name": "FLAT_NUMBER_SUFFIX",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LEVEL_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LEVEL_NUMBER_PREFIX",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LEVEL_NUMBER",
+          "type": "INTEGER"
+        },
+        {
+          "name": "LEVEL_NUMBER_SUFFIX",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NUMBER_FIRST_PREFIX",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NUMBER_FIRST",
+          "type": "INTEGER"
+        },
+        {
+          "name": "NUMBER_FIRST_SUFFIX",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NUMBER_LAST_PREFIX",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NUMBER_LAST",
+          "type": "INTEGER"
+        },
+        {
+          "name": "NUMBER_LAST_SUFFIX",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STREET_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STREET_CLASS_CODE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STREET_CLASS_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STREET_TYPE_CODE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STREET_SUFFIX_CODE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STREET_SUFFIX_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LOCALITY_NAME",
+          "type": "VARCHAR",
+          "description": "[placename] Locality (suburb) name"
+        },
+        {
+          "name": "STATE_ABBREVIATION",
+          "type": "VARCHAR",
+          "description": "[admin_code] State or territory abbreviation"
+        },
+        {
+          "name": "POSTCODE",
+          "type": "VARCHAR",
+          "description": "[zipcode] Australian postcode"
+        },
+        {
+          "name": "LATITUDE",
+          "type": "DOUBLE",
+          "description": "[latlon] G-NAF address latitude"
+        },
+        {
+          "name": "LONGITUDE",
+          "type": "DOUBLE",
+          "description": "[latlon] G-NAF address longitude"
+        },
+        {
+          "name": "GEOCODE_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CONFIDENCE",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ALIAS_PRINCIPAL",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "PRIMARY_SECONDARY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LEGAL_PARCEL_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DATE_CREATED",
+          "type": "DATE"
+        },
+        {
+          "name": "MB_CODE_2026",
+          "type": "VARCHAR",
+          "description": "[admin_code] ABS 2026 mesh block code"
+        },
+        {
+          "name": "MB_MATCH_CODE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] Address point geometry in EPSG:7844"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        113.3691165,
+        -43.5829981,
+        159.0804037,
+        -11.1409831
+      ],
+      "item_count": 11477668
+    },
+    "cadastre": {
+      "href": "https://data.source.coop/mdsumner/banksia/cadastre/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "cadastre",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ID",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "BLOCK_DERIVED_AREA",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "BLOCK_LEASED_AREA",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "BLOCK_KEY",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "BLOCK_NUMBER",
+          "type": "INTEGER"
+        },
+        {
+          "name": "SECTION_NUMBER",
+          "type": "INTEGER"
+        },
+        {
+          "name": "CURRENT_LIFECYCLE_STAGE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ADDRESSES",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "PLAN_NUMBERS",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "VOLUME_FOLIO",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LAND_USE_POLICY_ZONES",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "OVERLAY_PROVISION_ZONES",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NEW_TERRITORY_PLAN",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "WATER_FLAG",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STRATUM_DATUM_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DIVISION_CODE",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "DIVISION_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DIVISION_SHORT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DISTRICT_CODE",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "DISTRICT_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DISTRICT_SHORT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LAST_UPDATE",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "GROUND_LEVEL",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "STRATUM_LOWEST_LEVEL",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "STRATUM_HIGHEST_LEVEL",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "BLOCK_TYPE_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SENSITIVE_FLAG",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TRANSITION_FLAG",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "BLOCK_SECTION",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AP_NUMBER",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DEPOSITED_PLAN_NO",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GlobalID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Shape__Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Shape__Length",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] Land parcel polygons in EPSG:7844"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        },
+        {
+          "name": "cadid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "createdate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "modifieddate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "controllingauthorityoid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "planoid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "plannumber",
+          "type": "INTEGER"
+        },
+        {
+          "name": "planlabel",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "itstitlestatus",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "itslotid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "stratumlevel",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "hasstratum",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "classsubtype",
+          "type": "INTEGER"
+        },
+        {
+          "name": "lotnumber",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sectionnumber",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "planlotarea",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "planlotareaunits",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "startdate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "enddate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "lastupdate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "msoid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "centroidid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "shapeuuid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "changetype",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "processstate",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "urbanity",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lotidstring",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lot",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "plan",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lotplan",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tenure",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tenure_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "statedarea",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "statedareaunit",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "excl_area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lot_volume",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "feat_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "alias_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cms_no",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "acc_code_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "acc_method",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "acc_value",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "surv_ind",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_base",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_multi",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_volumetric",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "locality",
+          "type": "VARCHAR",
+          "description": "[placename] Locality name of the parcel"
+        },
+        {
+          "name": "locality_code",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lga",
+          "type": "VARCHAR",
+          "description": "[placename] Local government area name"
+        },
+        {
+          "name": "lga_code",
+          "type": "DOUBLE",
+          "description": "[admin_code] Local government area code"
+        },
+        {
+          "name": "strata_typ",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_cp",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "totalstrata",
+          "type": "INTEGER"
+        },
+        {
+          "name": "horzstrata",
+          "type": "INTEGER"
+        },
+        {
+          "name": "vertstrata",
+          "type": "INTEGER"
+        },
+        {
+          "name": "uniqueid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "last_edited_date",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "objectid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "CID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "VOLUME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "FOLIO",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "PID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "POT_PID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "LPI",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CAD_TYPE1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CAD_TYPE2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TENURE_TY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "FEAT_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STRATA_LEV",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "COMP_AREA",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "MEAS_AREA",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "UFI",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "FMP",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CREATED_ON",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LIST_GUID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SHAPE_Length",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "SHAPE_Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_pfi",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_spi",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_spi_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "parcel_desc_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_multi",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_road",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_lga_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_plan_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_lot_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_accessory_lot",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_allotment",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_sec",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_block",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_portion",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_subdivision",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_crown_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_parish_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_township_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_p_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_further_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_part",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_crefno",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_reg_date",
+          "type": "DATE"
+        },
+        {
+          "name": "parcel_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parcel_pfi_created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "parcel_ufi",
+          "type": "INTEGER"
+        },
+        {
+          "name": "parcel_ufi_created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "parcel_ufi_old",
+          "type": "INTEGER"
+        },
+        {
+          "name": "parcel_task_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "parv_pfi",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parv_centroid_pfi",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parv_z_level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parv_horiz_pos_uncertainty",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "parv_pfi_created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "parv_ufi",
+          "type": "INTEGER"
+        },
+        {
+          "name": "parv_ufi_created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "parv_ufi_old",
+          "type": "INTEGER"
+        },
+        {
+          "name": "parv_task_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "vdpid",
+          "type": "INTEGER"
+        }
+      ],
+      "description": "5 files sampled for this table",
+      "bbox": [
+        137.5026837,
+        -43.8611405,
+        159.0845724,
+        -8.4750468
+      ],
+      "item_count": 12001379
+    },
+    "gccsa": {
+      "href": "https://data.source.coop/mdsumner/banksia/gccsa/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "gccsa",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "VARCHAR",
+          "description": "[admin_code] ABS GCCSA code"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "VARCHAR",
+          "description": "[placename] State or territory name"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] Greater Capital City Statistical Area polygons"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        112.9211245,
+        -43.7404966,
+        159.1092238,
+        -10.9059041
+      ],
+      "item_count": 23
+    },
+    "lgas": {
+      "href": "https://data.source.coop/mdsumner/banksia/lgas/state=NSW/",
+      "type": "application/x-parquet",
+      "title": "lgas",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "LG_PLY_PID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LGA_PID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DT_CREATE",
+          "type": "DATE"
+        },
+        {
+          "name": "LGA_NAME",
+          "type": "VARCHAR",
+          "description": "[placename] Local government area name"
+        },
+        {
+          "name": "ABB_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE",
+          "type": "VARCHAR",
+          "description": "[admin_code] State or territory"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] Local government area polygons"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        96.8152405,
+        -43.8611405,
+        159.2816426,
+        -10.4123772
+      ],
+      "item_count": 1827
+    },
+    "localities": {
+      "href": "https://data.source.coop/mdsumner/banksia/localities/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "localities",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "LC_PLY_PID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LOC_PID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DT_CREATE",
+          "type": "DATE"
+        },
+        {
+          "name": "LOC_NAME",
+          "type": "VARCHAR",
+          "description": "[placename] Locality name"
+        },
+        {
+          "name": "LOC_CLASS",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE",
+          "type": "VARCHAR",
+          "description": "[admin_code] State or territory"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] Locality polygons"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        112.920891,
+        -43.6433382,
+        159.1054351,
+        -10.9151161
+      ],
+      "item_count": 10574
+    },
+    "meshblocks": {
+      "href": "https://data.source.coop/mdsumner/banksia/meshblocks/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "meshblocks",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "MB_CODE_2026",
+          "type": "VARCHAR",
+          "description": "[admin_code] ABS mesh block code"
+        },
+        {
+          "name": "MB_CATEGORY_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA1_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA2_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA2_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA3_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA3_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA4_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] Mesh block polygons"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        112.9211245,
+        -43.7404966,
+        159.1092238,
+        -10.9059041
+      ],
+      "item_count": 272951
+    },
+    "protected": {
+      "href": "https://data.source.coop/mdsumner/banksia/protected/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "protected",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "PA_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "PA_PID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TYPE_ABBR",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "IUCN",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NRS_PA",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NRS_MPA",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GAZ_AREA",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "GIS_AREA",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "GAZ_DATE",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "LATEST_GAZ",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "STATE",
+          "type": "VARCHAR",
+          "description": "[admin_code] State or territory"
+        },
+        {
+          "name": "AUTHORITY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DATASOURCE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GOVERNANCE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "COMMENTS",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ENVIRON",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "OVERLAP",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MGT_PLAN",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "RES_NUMBER",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ZONE_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "EPBC",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LONGITUDE",
+          "type": "DOUBLE",
+          "description": "[latlon] Protected area longitude"
+        },
+        {
+          "name": "LATITUDE",
+          "type": "DOUBLE",
+          "description": "[latlon] Protected area latitude"
+        },
+        {
+          "name": "PA_SYSTEM",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SHAPE_Length",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "SHAPE_Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] Protected area polygons"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        60.8793101,
+        -72.9499907,
+        170.3666706,
+        -8.4733953
+      ],
+      "item_count": 11842
+    },
+    "roads": {
+      "href": "https://data.source.coop/mdsumner/banksia/roads/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "roads",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ROAD_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ROAD_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "HIERARCHY_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "HIERARCHY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DIVISION_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DIVISION_CODE",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "DIVISION_SHORT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DISTRICT_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DISTRICT_CODE",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "DISTRICT_SHORT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NAME_CURRENT_LIFECYCLE_STAGE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ROAD_LIFECYCLE_STAGE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CL_LIFECYLE_STAGE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GlobalID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Shape__Length",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] Road segment line geometry"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        },
+        {
+          "name": "topoid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "createdate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "objectmoddate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "featuremoddate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "classsubtype",
+          "type": "INTEGER"
+        },
+        {
+          "name": "featurereliabilitydate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "attributereliabilitydate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "capturesourcecode",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "capturemethodcode",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "planimetricaccuracy",
+          "type": "FLOAT"
+        },
+        {
+          "name": "verticalaccuracy",
+          "type": "FLOAT"
+        },
+        {
+          "name": "operationalstatus",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "roadnameoid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "roadnamebase",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "roadnametype",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "roadnamesuffix",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "functionhierarchy",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "roadontype",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "surface",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "lanecount",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "roadnameextentoid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "relevance",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "startdate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "enddate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "lastupdate",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "msoid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "centroidid",
+          "type": "INTEGER"
+        },
+        {
+          "name": "shapeuuid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "changetype",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "processstate",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "urbanity",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "FID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ROAD_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CATEGORY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "EXCLUDED",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "RIMS_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DIRECTION",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LANES_LEFT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LANES_RGHT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SRFCE_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DIVIDED",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATUS",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NAT_RTE_NM",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ST_RTE_NM",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ROAD_LABEL",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TRANSEG_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "TRANS_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TSEG_FEAT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TRAFF_DIR",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TRAN_CLASS",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "USER_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TOUR_CLASS",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SURFACE_TY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "PRI_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "PRI_NOMREG",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SEC_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SEC_NOMREG",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "BRIDGE_TUNNEL_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "BRIDGE_TUNNEL_NOMREG",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUTHORITY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "FOREIGN_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "COMP_LEN",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "UFI",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "FMP",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CREATED_ON",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LIST_GUID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TC_NOMREG",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "QTR_NOMREG",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "QTR_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SHAPE_Length",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lga",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ufi",
+          "type": "INTEGER"
+        },
+        {
+          "name": "pfi",
+          "type": "INTEGER"
+        },
+        {
+          "name": "feature_type_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "named_feature_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ezi_road_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ezi_road_name_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_suffix",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_use",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_type_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_suffix_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_use_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_type_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_suffix_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_use_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_type_3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_suffix_3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_use_3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_type_4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_suffix_4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_use_4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_type_5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_suffix_5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_use_5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_type_6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_suffix_6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_use_6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_type_7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_suffix_7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_use_7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "left_locality",
+          "type": "VARCHAR",
+          "description": "[placename] Locality on the left of the road"
+        },
+        {
+          "name": "right_locality",
+          "type": "VARCHAR",
+          "description": "[placename] Locality on the right of the road"
+        },
+        {
+          "name": "class_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "direction_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "route_no",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "structure_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "height_limit",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "restrictions",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "physical_condition",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "construction_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_seal",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "div_rd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vehicular_access",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seasonal_open_date",
+          "type": "DATE"
+        },
+        {
+          "name": "seasonal_close_date",
+          "type": "DATE"
+        },
+        {
+          "name": "load_limit",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "load_limit_assess_date",
+          "type": "DATE"
+        },
+        {
+          "name": "construction_material",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "length_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "width_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "deck_area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "responsible_auth_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "responsible_auth_code_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "coordinating_auth_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "coordinating_auth_code_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "urban",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nre_route",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "from_ufi",
+          "type": "INTEGER"
+        },
+        {
+          "name": "to_ufi",
+          "type": "INTEGER"
+        },
+        {
+          "name": "feature_quality_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "task_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "create_date_pfi",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "superceded_pfi",
+          "type": "INTEGER"
+        },
+        {
+          "name": "create_date_ufi",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "ROAD",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "COMMON_USAGE_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "START_SLK",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "END_SLK",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "CWY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "START_TRUE_DIST",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "END_TRUE_DIST",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "NETWORK_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "RA_NO",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "RA_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LG_NO",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LG_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "START_NODE_NO",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "START_NODE_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "END_NODE_NO",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "END_NODE_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DATUM_NE_ID",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "NM_BEGIN_MP",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "NM_END_MP",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "NETWORK_ELEMENT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ROUTE_NE_ID",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "GEOLOC.STLength()",
+          "type": "DOUBLE"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        96.818338,
+        -43.6571165,
+        159.0979114,
+        -10.413092
+      ],
+      "item_count": 3178313
+    },
+    "sa1": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa1/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "sa1",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "SA1_CODE_2026",
+          "type": "VARCHAR",
+          "description": "[admin_code] ABS SA1 code"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA2_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA2_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA3_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA3_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA4_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] SA1 polygons"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        112.9211245,
+        -43.7404966,
+        159.1092238,
+        -10.9059041
+      ],
+      "item_count": 46226
+    },
+    "sa2": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa2/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "sa2",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "SA2_CODE_2026",
+          "type": "VARCHAR",
+          "description": "[admin_code] ABS SA2 code"
+        },
+        {
+          "name": "SA2_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA3_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA3_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA4_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] SA2 polygons"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        112.9211245,
+        -43.7404966,
+        159.1092238,
+        -10.9059041
+      ],
+      "item_count": 1821
+    },
+    "sa3": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa3/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "sa3",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "SA3_CODE_2026",
+          "type": "VARCHAR",
+          "description": "[admin_code] ABS SA3 code"
+        },
+        {
+          "name": "SA3_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA4_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] SA3 polygons"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        112.9211245,
+        -43.7404966,
+        159.1092238,
+        -10.9059041
+      ],
+      "item_count": 245
+    },
+    "sa4": {
+      "href": "https://data.source.coop/mdsumner/banksia/sa4/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "sa4",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "SA4_CODE_2026",
+          "type": "VARCHAR",
+          "description": "[admin_code] ABS SA4 code"
+        },
+        {
+          "name": "SA4_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_FLAG_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CHANGE_LABEL_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GCCSA_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GCCSA_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "STATE_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_CODE_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AUS_NAME_2026",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AREA_ALBERS_SQKM",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] SA4 polygons"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        112.9211245,
+        -43.7404966,
+        159.1092238,
+        -10.9059041
+      ],
+      "item_count": 74
+    },
+    "zones": {
+      "href": "https://data.source.coop/mdsumner/banksia/zones/state=ACT/",
+      "type": "application/x-parquet",
+      "title": "zones",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "OBJECTID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "VARIATION_NUMBER_CREATED_BY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "VARIATION_YEAR",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GAZETTAL_NUMBER",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GAZETTAL_DATE",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "DESCRIPTION",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LAND_USE_ZONE_CODE_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LAND_USE_POLICY_DESC",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CURRENT_LIFECYCLE_STAGE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DEGAZETTAL_NUMBER",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DIVISION_SHORT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DIVISION_CODE",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "DIVISION_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DISTRICT_SHORT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DISTRICT_CODE",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "DISTRICT_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Shape__Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Shape__Length",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:7844')",
+          "description": "[geometry] Planning zone polygons"
+        },
+        {
+          "name": "geometry_bbox",
+          "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)"
+        },
+        {
+          "name": "EPI_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LGA_NAME",
+          "type": "VARCHAR",
+          "description": "[placename] Local government area name"
+        },
+        {
+          "name": "PUBLISHED_DATE",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "COMMENCED_DATE",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "CURRENCY_DATE",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "AMENDMENT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MAP_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MAP_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LAY_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LAY_CLASS",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SYM_CODE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "PURPOSE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LEGIS_REF_AREA",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LEGIS_REF_CLAUSE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LEGIS_REF_VALUE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "PCO_REF_KEY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "EPI_TYPE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LGA_CODE",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "NP",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NP_PREC",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ZONE_PREC",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LVL1_ZONE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LVL2_ZONE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LOT_PLAN",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GAZ_DATE",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "AMD_DATE",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "CAD_VER",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "PAR_SPLIT",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "ZONE_CODE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ZONE_PREC_NO",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "ZONE_PREC_DESC",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "descriptio",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "legalstart",
+          "type": "DATE"
+        },
+        {
+          "name": "legalendda",
+          "type": "DATE"
+        },
+        {
+          "name": "systemstar",
+          "type": "DATE"
+        },
+        {
+          "name": "systemendd",
+          "type": "DATE"
+        },
+        {
+          "name": "status",
+          "type": "INTEGER"
+        },
+        {
+          "name": "shape_Leng",
+          "type": "DECIMAL(23,15)"
+        },
+        {
+          "name": "shape_Area",
+          "type": "DECIMAL(23,15)"
+        },
+        {
+          "name": "source_layer",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LPS_NO",
+          "type": "INTEGER"
+        },
+        {
+          "name": "LPS",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ZONE_NO",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ZONE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ZONE_SUBNO",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ZONESUBGRP",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ZONE_ABB",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LPSDATE",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "AMEND_REF",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NOTES",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CREATED_ON",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ZONECODE",
+          "type": "INTEGER"
+        },
+        {
+          "name": "SCHEMECODE",
+          "type": "INTEGER"
+        },
+        {
+          "name": "PLANSCHEME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SCHEMEDATE",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "COMMENTS",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "DISCLAIMER",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "LIST_GUID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CRC_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "SHAPE_Length",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "SHAPE_Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pfi",
+          "type": "INTEGER"
+        },
+        {
+          "name": "scheme_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lga_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lga",
+          "type": "VARCHAR",
+          "description": "[placename] Local government area name"
+        },
+        {
+          "name": "zone_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "zone_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "zone_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "zone_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gaz_begin_date",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "pfi_created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "ufi",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ufi_created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        }
+      ],
+      "description": "6 files sampled for this table",
+      "bbox": [
+        129.0018471,
+        -43.8611406,
+        159.3405815,
+        -25.996378
+      ],
+      "item_count": 173042
+    },
+    "stac/addresses": {
+      "href": "https://data.source.coop/mdsumner/banksia/stac/addresses/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 9
+    },
+    "stac/cadastre": {
+      "href": "https://data.source.coop/mdsumner/banksia/stac/cadastre/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 5
+    },
+    "stac": {
+      "href": "https://data.source.coop/mdsumner/banksia/stac/collections.parquet",
+      "type": "application/x-parquet",
+      "title": "collections.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "asset",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "asset_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "roles",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "media_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "href",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj_bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "proj_shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "column_names",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "file_size",
+          "type": "BIGINT"
+        },
+        {
+          "name": "file_checksum",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "keywords",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "collection_href",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        }
+      ],
+      "table:row_count": 517
+    },
+    "stac/sa3": {
+      "href": "https://data.source.coop/mdsumner/banksia/stac/sa3/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 9
+    },
+    "stac/sa4": {
+      "href": "https://data.source.coop/mdsumner/banksia/stac/sa4/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 9
+    },
+    "stac/zones": {
+      "href": "https://data.source.coop/mdsumner/banksia/stac/zones/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 13
+    }
+  },
+  "table:columns": [
+    {
+      "name": "type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "stac_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "stac_extensions",
+      "type": "VARCHAR[]"
+    },
+    {
+      "name": "id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('EPSG:4326')"
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    },
+    {
+      "name": "links",
+      "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR, title VARCHAR, \"pmtiles:layers\" VARCHAR[])[]"
+    },
+    {
+      "name": "assets",
+      "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"proj:code\" VARCHAR, \"proj:bbox\" DOUBLE[], \"table:row_count\" BIGINT, \"table:columns\" STRUCT(\"name\" VARCHAR, \"type\" VARCHAR, description VARCHAR)[], \"table:primary_geometry\" VARCHAR), thumbnail STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), tiles STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+    },
+    {
+      "name": "collection",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "datetime",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "updated",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "license",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "table:primary_geometry",
+      "type": "VARCHAR"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/mdsumner/banksia/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/mdsumner/banksia",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "About this catalogue"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Guidance for agents"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/mdsumner/banksia/stac/catalog.json",
+      "type": "application/json",
+      "title": "This catalogue in the store (the published copy)"
+    },
+    {
+      "rel": "alternate",
+      "href": "./collections.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Every asset of every collection and item as one GeoParquet table (R/stac_index.R)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://mdsumner.github.io/banksia/",
+      "type": "text/html",
+      "title": "Listing with read-in-place examples"
+    }
+  ],
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
   "data_mode": null,
+  "product_id": "banksia",
+  "objects_updated_at": "2026-12-05T05:18:39+00:00",
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -19,8 +3204,6 @@
     }
   },
   "object_count": 588,
-  "objects_updated_at": "2026-12-05T05:18:39+00:00",
-  "total_bytes": 9497722995,
   "exts": {
     "json": 157,
     "parquet": 131,
@@ -30,6 +3213,10 @@
     "sql": 14,
     "csv": 4
   },
+  "updated_at": "2026-11-30T07:07:22.475Z",
+  "created_at": "2026-11-30T07:07:22.475Z",
+  "featured": 0,
+  "disabled": false,
   "ext_bytes": {
     "parquet": 4999969123,
     "pmtiles": 4492934354,
@@ -39,11 +3226,18 @@
     "md": 278728,
     "sql": 49347
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "cataloged_at": "2026-12-14T00:57:11+00:00"
+  "visibility": "public",
+  "total_bytes": 9497722995,
+  "account_id": "mdsumner",
+  "readme": "## README.md\n# Australian Open Spatial Data (banksia)\n\nOpenly licensed spatial data from Australia's state and territory custodians,\nharvested from their public services into cloud-native formats you can read\nin place with DuckDB, GDAL, R or Python, and national open data built on\ntheirs: Geoscape's G-NAF (the national address file) and Administrative\nBoundaries (localities and local government areas), the Commonwealth's\nCAPAD (protected areas), and the Australian Bureau of Statistics' statistical\nareas (the ASGS, mesh blocks to Greater Capital City Statistical Areas).\nWhere the states publish the same kind of data, it is joined into one\nnational dataset. Datasets are added one at a time as candidates are\nidentified; each has its own folder and README.\n\nCode that built this: https://github.com/mdsumner/banksia (MIT). The data\nbelongs to its custodians and keeps their licences; each dataset's README\nlists them and the attribution they ask for.\n\n## Datasets\n\n| Folder | Dataset | Coverage | Licence |\n|---|---|---|---|\n| [`cadastre/`](cadastre/README.md) | Land parcels | VIC, NSW, QLD, ACT, TAS: about 12 million parcels (WA, SA and NT are not openly licensed) | CC BY 4.0; TAS CC BY 3.0 AU |\n| [`roads/`](roads/README.md) | Road networks | VIC, NSW, QLD, SA, WA, TAS, ACT, and the NT Government's own roads: about 4.2 million segments | CC BY 4.0; TAS CC BY 3.0 AU; NT CC BY |\n| [`addresses/`](addresses/README.md) | Addresses (G-NAF) | Every state and territory: about 16.0 million addresses, linked to land parcels by the parcel identifier G-NAF records, and to the ABS's 2026 mesh blocks by G-NAF's own allocation | Open G-NAF EULA: CC BY 4.0 with a use restriction on mailing |\n| [`localities/`](localities/README.md) | Suburbs and localities | Every state and territory: 15,669 localities (Geoscape Administrative Boundaries), each with G-NAF's locality id | CC BY 4.0 (Geoscape Australia, licensed by the Commonwealth) |\n| [`lgas/`](lgas/README.md) | Local government areas | Every state and territory but the ACT (no LGAs): 564 LGAs and the unincorporated areas, with the LGA-locality links (Geoscape Administrative Boundaries) | CC BY 4.0 (Geoscape Australia, licensed by the Commonwealth) |\n| [`protected/`](protected/README.md) | Protected areas | Every state and territory, Commonwealth waters and the external territories: 11,567 protected areas on land and at sea, from national parks to private covenants and marine parks (CAPAD 2024, compiled by DCCEEW from the state and territory agencies) | CC BY 4.0 (Commonwealth of Australia, DCCEEW) |\n| [`meshblocks/`](meshblocks/README.md) | Mesh Blocks (ABS ASGS 2026) | Every state and territory: 374,916 mesh blocks, the smallest statistical areas, each with a land use category and the codes of every larger area it lies in | CC BY 4.0 (Commonwealth of Australia, ABS) |\n| [`sa1/`](sa1/README.md) | Statistical Areas Level 1 (ABS ASGS 2026) | Every state and territory: 63,484 SA1s | CC BY 4.0 (Commonwealth of Australia, ABS) |\n| [`sa2/`](sa2/README.md) | Statistical Areas Level 2 (ABS ASGS 2026) | Every state and territory: 2,570 SA2s | CC BY 4.0 (Commonwealth of Australia, ABS) |\n| [`sa3/`](sa3/README.md) | Statistical Areas Level 3 (ABS ASGS 2026) | Every state and territory: 366 SA3s | CC BY 4.0 (Commonwealth of Australia, ABS) |\n| [`sa4/`](sa4/README.md) | Statistical Areas Level 4 (ABS ASGS 2026) | Every state and territory: 107 SA4s | CC BY 4.0 (Commonwealth of Australia, ABS) |\n| [`gccsa/`](gccsa/README.md) | Greater Capital City Statistical Areas (ABS ASGS 2026) | Every state and territory: 34 GCCSAs (each capital, and the rest of its state) | CC BY 4.0 (Commonwealth of Australia, ABS) |\n| [`zones/`](zones/README.md) | Planning zones | VIC, NSW, ACT, TAS, SA, and eight Queensland councils (QLD has no statewide zoning): about 515,000 zone polygons, each with a common zone group (WA and NT are not openly licensed) | CC BY 4.0; TAS, and the Logan and Sunshine Coast councils, CC BY 3.0 AU |\n\n    <dataset>/README.md      what it is, where it came from, how to read it, licences\n    <dataset>/...            the data, laid out as that README describes\n    manifest/harvest.csv     one row per harvest of every source: when, from which\n                             service, the service's own count, rows written,\n                             distinct keys, CRS handling, file size\n    pmtiles/<dataset>/<id>.pmtiles\n                             map tiles of each state file (the core view's columns),\n                             for MapLibre and the Portolan Browser\n    stac/catalog.json        a STAC catalogue (Portolan profile): one collection per\n                             dataset, one item per state file, with sizes, checksums,\n                             columns, thumbnails and map styles;\n                             stac/collections.parquet lists every asset in one table\n\nA listing with copy-ready examples for every file: https://mdsumner.github.io/banksia/.\nOn a map: https://browser.portolan-sdi.org/#/external/data.source.coop/mdsumner/banksia/stac/catalog.json\n\n## Conventions\n\n- Straight from the custodian: each source is read from its public service or\n  bulk file by GDAL, with the custodian's own field names and types. What a\n  harvest does beyond that is written in the dataset's README.\n- A national dataset has one CRS, GDA2020 (EPSG:7844 for vector data). Every\n  GDA94 to GDA2020 step uses a named transformation, not a library default.\n- Vector data is GeoParquet 1.1 with rows sorted by bounding box and a bbox\n  covering column, so spatial filters read only the row groups they need.\n- Every harvest is logged against the service's own count in\n  `manifest/harvest.csv`.\n- There is no object versioning: a refresh overwrites in place, and the log\n  dates every file.\n\n## Reading\n\n    https://data.source.coop/mdsumner/banksia/<path>                (HTTPS, CORS open, range requests)\n    s3://us-west-2.opendata.source.coop/mdsumner/banksia/<path>     (anonymous S3)\n\n- GDAL: `/vsicurl/https://...`, or `/vsis3/us-west-2.opendata.source.coop/...`\n  with `AWS_NO_SIGN_REQUEST=YES`.\n- DuckDB over S3: first `SET s3_region = 'us-west-2'; SET s3_url_style = 'path';`.\n  The dots in the bucket name break virtual-host style TLS.\n\nExamples for each tool are in each dataset's README.\n\nNo custodian endorses this collection or any use of it.\n",
+  "_review": [
+    "license: Each dataset keeps its custodian's licence: mostly CC BY 4.0, with Tasmanian data (and some Queensland council zoning) under CC BY 3.0 AU, NT roads under CC BY, and G-NAF addresses under the Open G-NAF EULA (CC BY 4.0 with a restriction on mailing use). Licences are stated per dataset, not for the collection as a whole.",
+    "providers: role [producer, licensor] for 'Australian state and territory land and spatial data custodians' is an AI guess \u2014 README names VIC, NSW, QLD, SA, WA, TAS, ACT and NT custodians generally; individual agencies are not named and licensor role is assumed from the stated open licences.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor, host] for 'Michael Sumner (banksia)' is an AI guess \u2014 README links the banksia code repository under the mdsumner namespace as the build code; the author's name and roles are inferred from the repository and hosting path.. Verify before flipping to _state: reviewed.",
+    "summaries.item_count: parts overlap, so this is max(part), not the sum \u2014 addresses/ 11477668, cadastre/ 12001379, gccsa/ 23, lgas/ 1827, localities/ 10574, meshblocks/ 272951, protected/ 11842, roads/ 3178313, sa1/ 46226, sa2/ 1821, sa3/ 245, sa4/ 74, zones/ 173042. Sum them only once the parts are known to be disjoint."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-14T10:47:11+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
