@@ -1,18 +1,3257 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "osint-catalog",
-  "title": "OSINT (Open Source Intelligence) Portolan Catalog",
-  "description": "Open source intelligence geospatial for conflict and political violence, converted to cloud-native GeoParquet and PMTiles. Conflict and political-violence events (UCDP, GDELT), the Russian shadow fleet with the OFAC and UK sanctions lists, UNOSAT satellite damage assessments, OSINT investigations, and fire detections in conflict zones. Every layer shares a geometry and an event core, so a reported event joins to the damage, the fires and the ship movements near it.",
-  "keywords": [
-    "geoparquet",
-    "pmtiles"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
   ],
-  "created_at": "2026-12-11T15:59:58.457Z",
-  "updated_at": "2026-12-11T16:03:29.624Z",
-  "visibility": "public",
-  "disabled": false,
+  "id": "portolan-mirrors/osint-catalog",
+  "title": "OSINT catalog",
+  "description": "A catalog of open-source-intelligence geodata on conflict and political violence, converted to GeoParquet, PMTiles and Cloud-Optimized GeoTIFF. It covers conflict events (UCDP, GDELT, Crowd Counting Consortium, VIEWS forecasts), Russian shadow-fleet and sanctions lists (GUR, OFAC, UK), UNOSAT and Copernicus EMS damage assessments, OSINT investigations, and conflict-zone fire detections and air-raid alerts.",
+  "keywords": [
+    "conflict-events",
+    "political-violence",
+    "sanctions",
+    "shadow-fleet",
+    "damage-assessment",
+    "geoparquet",
+    "pmtiles",
+    "open-source-intelligence"
+  ],
+  "providers": [
+    {
+      "name": "Uppsala Conflict Data Program (UCDP)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "GDELT Project",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Crowd Counting Consortium",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Ukraine Main Intelligence Directorate (GUR)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "US Treasury Office of Foreign Assets Control (OFAC)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "UK Foreign, Commonwealth & Development Office (FCDO)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "UNOSAT",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Bellingcat",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Centre for Information Resilience (CIR)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "International Consortium of Investigative Journalists (ICIJ)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "NASA FIRMS",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ],
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ],
+        [
+          14.4626919,
+          4.3682602,
+          0.0,
+          51.5510822
+        ],
+        [
+          -179.1118796,
+          -53.783333,
+          177.5239512,
+          80.7739237
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1965-01-01T00:00:00Z",
+          "2027-12-31T23:59:59Z"
+        ],
+        [
+          "1989-01-01T00:00:00Z",
+          "2026-12-31T23:59:59Z"
+        ],
+        [
+          "1965-01-01T00:00:00Z",
+          "2027-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "item_count": 1216122
+  },
+  "assets": {
+    "conflict-events/crowd-counting-consortium": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/crowd-counting-consortium/crowd-counting-consortium.parquet",
+      "type": "application/x-parquet",
+      "title": "crowd-counting-consortium.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "date",
+          "type": "DATE"
+        },
+        {
+          "name": "locality",
+          "type": "VARCHAR",
+          "description": "[placename] Locality where the event took place"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] US state of the event"
+        },
+        {
+          "name": "resolved_locality",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "resolved_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "resolved_county",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fips_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] County FIPS code"
+        },
+        {
+          "name": "lat",
+          "type": "DOUBLE",
+          "description": "[latlon] Latitude of protest event"
+        },
+        {
+          "name": "lon",
+          "type": "DOUBLE",
+          "description": "[latlon] Longitude of protest event"
+        },
+        {
+          "name": "location",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "organizations",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "participants",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "notables",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "targets",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "claims_summary",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "claims_verbatim",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "issue_tags_summary",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "issue_tags_verbatim",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "issues",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "valence",
+          "type": "BIGINT"
+        },
+        {
+          "name": "conf",
+          "type": "BIGINT"
+        },
+        {
+          "name": "macroevent",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "online",
+          "type": "BIGINT"
+        },
+        {
+          "name": "size_text",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size_low",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "size_high",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "size_mean",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "size_cat",
+          "type": "BIGINT"
+        },
+        {
+          "name": "participant_measures",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "police_measures",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "participant_injuries",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "police_injuries",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arrests",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "property_damage",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arrests_any",
+          "type": "BIGINT"
+        },
+        {
+          "name": "participant_casualties_any",
+          "type": "BIGINT"
+        },
+        {
+          "name": "police_casualties_any",
+          "type": "BIGINT"
+        },
+        {
+          "name": "property_damage_any",
+          "type": "BIGINT"
+        },
+        {
+          "name": "participant_deaths",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "police_deaths",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "repeater",
+          "type": "BIGINT"
+        },
+        {
+          "name": "notes",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source6",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source7",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source8",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source9",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source10",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source11",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source12",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source13",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source14",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source15",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source16",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source17",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source18",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source19",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source20",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source21",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source22",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source23",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source24",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source25",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source26",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source27",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source28",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source29",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source30",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_date",
+          "type": "DATE"
+        },
+        {
+          "name": "iso3",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO 3166-1 alpha-3 country code"
+        },
+        {
+          "name": "geo_precision",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fatalities",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "valence_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size_cat_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Event point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 63147
+    },
+    "conflict-events/priogrid-cells": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/priogrid-cells/priogrid-cells.parquet",
+      "type": "application/x-parquet",
+      "title": "priogrid-cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "gid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "col",
+          "type": "BIGINT"
+        },
+        {
+          "name": "row",
+          "type": "BIGINT"
+        },
+        {
+          "name": "xcoord",
+          "type": "DOUBLE",
+          "description": "[latlon] Cell centroid longitude"
+        },
+        {
+          "name": "ycoord",
+          "type": "DOUBLE",
+          "description": "[latlon] Cell centroid latitude"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] PRIO-GRID cell polygon"
+        },
+        {
+          "name": "parity",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 259200
+    },
+    "conflict-events/ucdp-candidate": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/ucdp-candidate.parquet",
+      "type": "application/x-parquet",
+      "title": "ucdp-candidate.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "relid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "active_year",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "code_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_of_violence",
+          "type": "BIGINT"
+        },
+        {
+          "name": "conflict_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "conflict_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "conflict_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dyad_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dyad_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "dyad_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_a_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_a_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "side_a",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_b_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_b_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "side_b",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "number_of_sources",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_article",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_office",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_headline",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_original",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "where_prec",
+          "type": "BIGINT"
+        },
+        {
+          "name": "where_coordinates",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "where_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "adm_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "adm_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "latitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Event latitude"
+        },
+        {
+          "name": "longitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Event longitude"
+        },
+        {
+          "name": "geom_wkt",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "priogrid_gid",
+          "type": "BIGINT",
+          "description": "[spatial_index] PRIO-GRID cell identifier"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[placename] Country of the event"
+        },
+        {
+          "name": "country_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_clarity",
+          "type": "BIGINT"
+        },
+        {
+          "name": "date_prec",
+          "type": "BIGINT"
+        },
+        {
+          "name": "date_start",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "date_end",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "deaths_a",
+          "type": "BIGINT"
+        },
+        {
+          "name": "deaths_b",
+          "type": "BIGINT"
+        },
+        {
+          "name": "deaths_civilians",
+          "type": "BIGINT"
+        },
+        {
+          "name": "deaths_unknown",
+          "type": "BIGINT"
+        },
+        {
+          "name": "best",
+          "type": "BIGINT"
+        },
+        {
+          "name": "high",
+          "type": "BIGINT"
+        },
+        {
+          "name": "low",
+          "type": "BIGINT"
+        },
+        {
+          "name": "gwnoa",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gwnob",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_date",
+          "type": "DATE"
+        },
+        {
+          "name": "iso3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geo_precision",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "where_prec_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_of_violence_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_clarity_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "date_prec_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fatalities",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ucdp_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Event point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 2418
+    },
+    "conflict-events/ucdp-ged": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.parquet",
+      "type": "application/x-parquet",
+      "title": "ucdp-ged.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "relid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "active_year",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "code_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_of_violence",
+          "type": "BIGINT"
+        },
+        {
+          "name": "conflict_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "conflict_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "conflict_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dyad_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dyad_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "dyad_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_a_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_a_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "side_a",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_b_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_b_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "side_b",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "number_of_sources",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_article",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_office",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_headline",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_original",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "where_prec",
+          "type": "BIGINT"
+        },
+        {
+          "name": "where_coordinates",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "where_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "adm_1",
+          "type": "VARCHAR",
+          "description": "[placename] First-level administrative unit"
+        },
+        {
+          "name": "adm_2",
+          "type": "VARCHAR",
+          "description": "[placename] Second-level administrative unit"
+        },
+        {
+          "name": "latitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Event latitude"
+        },
+        {
+          "name": "longitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Event longitude"
+        },
+        {
+          "name": "geom_wkt",
+          "type": "VARCHAR",
+          "description": "[geometry] WKT point geometry"
+        },
+        {
+          "name": "priogrid_gid",
+          "type": "BIGINT",
+          "description": "[spatial_index] PRIO-GRID cell identifier"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[placename] Country of the event"
+        },
+        {
+          "name": "country_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_clarity",
+          "type": "BIGINT"
+        },
+        {
+          "name": "date_prec",
+          "type": "BIGINT"
+        },
+        {
+          "name": "date_start",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "date_end",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "deaths_a",
+          "type": "BIGINT"
+        },
+        {
+          "name": "deaths_b",
+          "type": "BIGINT"
+        },
+        {
+          "name": "deaths_civilians",
+          "type": "BIGINT"
+        },
+        {
+          "name": "deaths_unknown",
+          "type": "BIGINT"
+        },
+        {
+          "name": "best",
+          "type": "BIGINT"
+        },
+        {
+          "name": "high",
+          "type": "BIGINT"
+        },
+        {
+          "name": "low",
+          "type": "BIGINT"
+        },
+        {
+          "name": "gwnoa",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gwnob",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_date",
+          "type": "DATE"
+        },
+        {
+          "name": "iso3",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO 3166-1 alpha-3 country code"
+        },
+        {
+          "name": "geo_precision",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "where_prec_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_of_violence_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_clarity_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "date_prec_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fatalities",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ucdp_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Event point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 417968
+    },
+    "conflict-events/ucdp-violent-political-protest": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-violent-political-protest/ucdp-violent-political-protest.parquet",
+      "type": "application/x-parquet",
+      "title": "ucdp-violent-political-protest.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "relid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "active_year",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "code_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_of_violence",
+          "type": "BIGINT"
+        },
+        {
+          "name": "conflict_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "conflict_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "conflict_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dyad_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dyad_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "dyad_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_a_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_a_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "side_a",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_b_dset_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "side_b_new_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "side_b",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "number_of_sources",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_article",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_office",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_headline",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_original",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "where_prec",
+          "type": "BIGINT"
+        },
+        {
+          "name": "where_coordinates",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "where_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "adm_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "adm_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "latitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Event latitude"
+        },
+        {
+          "name": "longitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Event longitude"
+        },
+        {
+          "name": "geom_wkt",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "priogrid_gid",
+          "type": "BIGINT",
+          "description": "[spatial_index] PRIO-GRID cell identifier"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[placename] Country of the event"
+        },
+        {
+          "name": "country_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_clarity",
+          "type": "BIGINT"
+        },
+        {
+          "name": "date_prec",
+          "type": "BIGINT"
+        },
+        {
+          "name": "date_start",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "date_end",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "deaths_a",
+          "type": "BIGINT"
+        },
+        {
+          "name": "deaths_b",
+          "type": "BIGINT"
+        },
+        {
+          "name": "deaths_civilians",
+          "type": "BIGINT"
+        },
+        {
+          "name": "deaths_unknown",
+          "type": "BIGINT"
+        },
+        {
+          "name": "best",
+          "type": "BIGINT"
+        },
+        {
+          "name": "high",
+          "type": "BIGINT"
+        },
+        {
+          "name": "low",
+          "type": "BIGINT"
+        },
+        {
+          "name": "gwnoa",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gwnob",
+          "type": "INTEGER"
+        },
+        {
+          "name": "event_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_date",
+          "type": "DATE"
+        },
+        {
+          "name": "iso3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geo_precision",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "where_prec_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_of_violence_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_clarity_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "date_prec_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fatalities",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ucdp_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Event point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 1429
+    },
+    "conflict-events/views-forecasts": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/views-forecasts/views-forecasts.parquet",
+      "type": "application/x-parquet",
+      "title": "views-forecasts.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "priogrid_gid",
+          "type": "BIGINT",
+          "description": "[spatial_index] PRIO-GRID cell identifier"
+        },
+        {
+          "name": "month_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "forecast_date",
+          "type": "DATE"
+        },
+        {
+          "name": "main_mean",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "main_mean_ln",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "main_dich",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] PRIO-GRID cell polygon"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 471960
+    },
+    "damage-assessments/copernicus-ems-conflict": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/copernicus-ems-conflict/copernicus-ems-conflict.parquet",
+      "type": "application/x-parquet",
+      "title": "copernicus-ems-conflict.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "event_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "activation_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "activation_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "aoi_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "iso3",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO 3166-1 alpha-3 country code"
+        },
+        {
+          "name": "event_date",
+          "type": "DATE"
+        },
+        {
+          "name": "source_damage_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_damage_field",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "damage_class",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "settlement_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Damage polygon geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 46160
+    },
+    "damage-assessments/unosat-gaza-damage": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/unosat-gaza-damage.parquet",
+      "type": "application/x-parquet",
+      "title": "unosat-gaza-damage.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 804562
+    },
+    "damage-assessments/unosat-sudan-damage": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-sudan-damage/unosat-sudan-damage.parquet",
+      "type": "application/x-parquet",
+      "title": "unosat-sudan-damage.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "latitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Damage site latitude"
+        },
+        {
+          "name": "longitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Damage site longitude"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Damage site geometry"
+        },
+        {
+          "name": "source_layer",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_file",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "date",
+          "type": "DATE"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 23646
+    },
+    "damage-assessments/unosat-syria-damage": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-syria-damage/unosat-syria-damage.parquet",
+      "type": "application/x-parquet",
+      "title": "unosat-syria-damage.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 315025
+    },
+    "damage-assessments/unosat-ukraine-damage": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/unosat-ukraine-damage.parquet",
+      "type": "application/x-parquet",
+      "title": "unosat-ukraine-damage.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 15754
+    },
+    "shadow-fleet-sanctions/gur-companies": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-companies/gur-companies.parquet",
+      "type": "application/x-parquet",
+      "title": "gur-companies.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "company_imo",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[placename] Country of the company"
+        },
+        {
+          "name": "roles",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vessel_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "vessel_imos",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 1529
+    },
+    "shadow-fleet-sanctions/gur-masters": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-masters/gur-masters.parquet",
+      "type": "application/x-parquet",
+      "title": "gur-masters.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "citizenship",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vessel_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vessel_gur_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 545
+    },
+    "shadow-fleet-sanctions/gur-port-visits": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/gur-port-visits.parquet",
+      "type": "application/x-parquet",
+      "title": "gur-port-visits.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "imo",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vessel_gur_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vessel_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "port_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "port_name",
+          "type": "VARCHAR",
+          "description": "[placename] Port name"
+        },
+        {
+          "name": "port_country",
+          "type": "VARCHAR",
+          "description": "[placename] Port country"
+        },
+        {
+          "name": "is_russian",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "lat",
+          "type": "DOUBLE",
+          "description": "[latlon] Port latitude"
+        },
+        {
+          "name": "lng",
+          "type": "DOUBLE",
+          "description": "[latlon] Port longitude"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Port point geometry"
+        },
+        {
+          "name": "vessel_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vessel_ais_shutdown",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "vessel_sanctioned_by",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vessel_build_year",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "port_visit_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 20987
+    },
+    "shadow-fleet-sanctions/gur-ports": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/gur-ports.parquet",
+      "type": "application/x-parquet",
+      "title": "gur-ports.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "port_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR",
+          "description": "[placename] Port name"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[placename] Port country"
+        },
+        {
+          "name": "is_russian",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "lat",
+          "type": "DOUBLE",
+          "description": "[latlon] Port latitude"
+        },
+        {
+          "name": "lng",
+          "type": "DOUBLE",
+          "description": "[latlon] Port longitude"
+        },
+        {
+          "name": "vessel_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "vessel_imos",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Port point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 1286
+    },
+    "shadow-fleet-sanctions/gur-rostec": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-rostec/gur-rostec.parquet",
+      "type": "application/x-parquet",
+      "title": "gur-rostec.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "gur_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "registration_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tin",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sanctions",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "photo_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "scrape_date",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 836
+    },
+    "shadow-fleet-sanctions/gur-unmanned-systems": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-unmanned-systems/gur-unmanned-systems.parquet",
+      "type": "application/x-parquet",
+      "title": "gur-unmanned-systems.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "gur_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tin",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "products",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sanction_jurisdictions",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "photo_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "scrape_date",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 179
+    },
+    "shadow-fleet-sanctions/gur-vessels": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/gur-vessels.parquet",
+      "type": "application/x-parquet",
+      "title": "gur-vessels.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "imo",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gur_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "updated_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "flag_current",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mmsi",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "call_sign",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vessel_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "length_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "gross_tonnage",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dwt",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "build_year",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "builder",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "former_names",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "former_flags",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "p_and_i_club",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sanctioned_by",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sanctions",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sanctions_lifted",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ais_shutdown",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "calling_at_russian_ports",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "visited_ports",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "visited_port_ids",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "false_data",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ship_owner",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "commercial_manager",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "safety_manager",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "web_links",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "photo_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "scrape_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sanctioned_eu",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "sanctioned_us",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "sanctioned_uk",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "sanctioned_ua",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "sanctioned_ch",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "sanctioned_ca",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "shadow_fleet",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Multipoint geometry of ports visited by the vessel"
+        },
+        {
+          "name": "sanctioning_bodies",
+          "type": "BIGINT"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 1488
+    },
+    "shadow-fleet-sanctions/gur-weapon-components": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-weapon-components/gur-weapon-components.parquet",
+      "type": "application/x-parquet",
+      "title": "gur-weapon-components.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "gur_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "registration_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tin",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "weapons",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "photo_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "scrape_date",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 685
+    },
+    "shadow-fleet-sanctions/ofac-sdn-vessels-aircraft": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/ofac-sdn-vessels-aircraft.parquet",
+      "type": "application/x-parquet",
+      "title": "ofac-sdn-vessels-aircraft.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "party_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "subtype",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "aliases",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "imo",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "aircraft_serial_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sanctions_programs",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "list_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "call_sign",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "other_call_sign",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "former_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "other_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "owner",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tonnage",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tonnage_gross",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vessel_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "other_vessel_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year_built",
+          "type": "BIGINT"
+        },
+        {
+          "name": "tail_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "previous_tail_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "construction_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "manufacturer_serial_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "manufacture_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "model",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "operator",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mode_s_code",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 1906
+    },
+    "shadow-fleet-sanctions/sanctioned-vessels": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/sanctioned-vessels/sanctioned-vessels.parquet",
+      "type": "application/x-parquet",
+      "title": "sanctioned-vessels.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "imo",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vessel_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "build_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "named_by_gur",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "named_by_ofac",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "named_by_uk",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "list_count",
+          "type": "INTEGER"
+        },
+        {
+          "name": "list_combo",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gur_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gur_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gur_shadow_fleet",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "gur_sanctioned_by",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ofac_party_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ofac_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ofac_sanctions_programs",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ofac_list_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "uk_unique_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "uk_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "uk_regime_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "uk_date_designated",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Multipoint geometry of vessel port calls"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 2377
+    },
+    "shadow-fleet-sanctions/uk-sanctions-list": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/uk-sanctions-list/uk-sanctions-list.parquet",
+      "type": "application/x-parquet",
+      "title": "uk-sanctions-list.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "unique_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ofsi_group_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "un_reference_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "aliases",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "imo",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "regime_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "designation_source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sanctions_imposed",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "other_information",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "uk_statement_of_reasons",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "date_designated",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "last_updated",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_owner_operator",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "previous_owner_operator",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "previous_flags",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ship_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tonnage",
+          "type": "BIGINT"
+        },
+        {
+          "name": "length_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "year_built",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 694
+    },
+    "all-conflict-events": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/all-conflict-events/all-conflict-events.parquet",
+      "type": "application/x-parquet",
+      "title": "all-conflict-events.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "event_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_date",
+          "type": "DATE"
+        },
+        {
+          "name": "iso3",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO 3166-1 alpha-3 country code"
+        },
+        {
+          "name": "geo_precision",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fatalities",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_class",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_class_detail",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Event point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 952348
+    },
+    "gdelt/gdelt-conflict-events": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/gdelt-conflict-events.parquet",
+      "type": "application/x-parquet",
+      "title": "gdelt-conflict-events.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "event_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "event_date",
+          "type": "DATE"
+        },
+        {
+          "name": "date_added",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "iso3",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO 3166-1 alpha-3 country code"
+        },
+        {
+          "name": "geo_precision",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "place_name",
+          "type": "VARCHAR",
+          "description": "[placename] Name of the event location"
+        },
+        {
+          "name": "action_geo_country_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Country code of the event location"
+        },
+        {
+          "name": "action_geo_adm1_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] First-level admin code of the event location"
+        },
+        {
+          "name": "action_geo_type",
+          "type": "TINYINT"
+        },
+        {
+          "name": "event_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_code_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_base_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_root_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_root_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "quad_class",
+          "type": "TINYINT"
+        },
+        {
+          "name": "quad_class_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "goldstein_scale",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "num_mentions",
+          "type": "BIGINT"
+        },
+        {
+          "name": "num_sources",
+          "type": "BIGINT"
+        },
+        {
+          "name": "num_articles",
+          "type": "BIGINT"
+        },
+        {
+          "name": "avg_tone",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "actor1_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "actor1_country_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "actor2_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "actor2_country_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fatalities",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Event point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 468815
+    },
+    "investigations/bellingcat-ukraine-civilian-harm": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/bellingcat-ukraine-civilian-harm.parquet",
+      "type": "application/x-parquet",
+      "title": "bellingcat-ukraine-civilian-harm.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "impact",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "weapon_system",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sources",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "date",
+          "type": "DATE"
+        },
+        {
+          "name": "location",
+          "type": "VARCHAR",
+          "description": "[placename] Named location of the incident"
+        },
+        {
+          "name": "latitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Incident latitude"
+        },
+        {
+          "name": "longitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Incident longitude"
+        },
+        {
+          "name": "graphic",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "impact_primary",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "weapon_primary",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Incident point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 2517
+    },
+    "investigations/cir-sudan-witness": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/investigations/cir-sudan-witness/cir-sudan-witness.parquet",
+      "type": "application/x-parquet",
+      "title": "cir-sudan-witness.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "cir_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "graphic_content_level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "link",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "data_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "location_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[placename] Country of the incident"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the incident"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR",
+          "description": "[placename] City of the incident"
+        },
+        {
+          "name": "forms_of_violence",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "harm_to_persons",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "military_activity",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "location_or_nature",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "visible_perpetrators",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "entry_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "latitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Incident latitude"
+        },
+        {
+          "name": "longitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Incident longitude"
+        },
+        {
+          "name": "map_category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "verified_date",
+          "type": "DATE"
+        },
+        {
+          "name": "airstrike",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Incident point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 2162
+    },
+    "investigations/icij-offshore-leaks": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/investigations/icij-offshore-leaks/icij-offshore-leaks.parquet",
+      "type": "application/x-parquet",
+      "title": "icij-offshore-leaks.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "node_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "original_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "former_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "jurisdiction",
+          "type": "VARCHAR",
+          "description": "[admin_code] Jurisdiction code of the entity"
+        },
+        {
+          "name": "jurisdiction_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "company_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "internal_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "incorporation_date",
+          "type": "DATE"
+        },
+        {
+          "name": "inactivation_date",
+          "type": "DATE"
+        },
+        {
+          "name": "struck_off_date",
+          "type": "DATE"
+        },
+        {
+          "name": "dorm_date",
+          "type": "DATE"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "service_provider",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ibc_ruc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "country_codes",
+          "type": "VARCHAR",
+          "description": "[admin_code] Country codes linked to the entity"
+        },
+        {
+          "name": "countries",
+          "type": "VARCHAR",
+          "description": "[placename] Countries linked to the entity"
+        },
+        {
+          "name": "source_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "valid_until",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "note",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 814344
+    },
+    "signals/firms-conflict-fires": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.parquet",
+      "type": "application/x-parquet",
+      "title": "firms-conflict-fires.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "acq_datetime",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "acq_date",
+          "type": "DATE"
+        },
+        {
+          "name": "sensor",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "satellite",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "instrument",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "quality",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bright_ti4",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bright_ti5",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "scan",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "track",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "frp",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "daynight",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "confidence",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "INTEGER"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Fire detection point geometry"
+        },
+        {
+          "name": "zone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "zone_start_date",
+          "type": "DATE"
+        },
+        {
+          "name": "acq_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "anchor_collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "anchor_date",
+          "type": "DATE"
+        },
+        {
+          "name": "anchor_distance_m",
+          "type": "INTEGER"
+        },
+        {
+          "name": "anchor_days_offset",
+          "type": "INTEGER"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 127209
+    },
+    "signals/ukraine-air-raid-alerts": {
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/signals/ukraine-air-raid-alerts/",
+      "type": "application/x-parquet",
+      "title": "signals/ukraine-air-raid-alerts",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "oblast",
+          "type": "VARCHAR",
+          "description": "[placename] Ukrainian oblast name"
+        },
+        {
+          "name": "year_month",
+          "type": "DATE"
+        },
+        {
+          "name": "alerts_oblast_level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "hours_oblast_level",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "alerts_raion_level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "alerts_hromada_level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "alerts_red",
+          "type": "INTEGER"
+        },
+        {
+          "name": "alerts_yellow",
+          "type": "INTEGER"
+        },
+        {
+          "name": "raion",
+          "type": "VARCHAR",
+          "description": "[placename] Ukrainian raion name"
+        },
+        {
+          "name": "hromada",
+          "type": "VARCHAR",
+          "description": "[placename] Ukrainian hromada name"
+        },
+        {
+          "name": "level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "started_at",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "finished_at",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "duration_hours",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "alert_level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "alert_level_source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "alert_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "adm1_pcode",
+          "type": "VARCHAR",
+          "description": "[admin_code] Ukraine ADM1 place code"
+        },
+        {
+          "name": "first_alert_date",
+          "type": "DATE"
+        },
+        {
+          "name": "last_alert_date",
+          "type": "DATE"
+        },
+        {
+          "name": "months_active",
+          "type": "INTEGER"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Oblast polygon geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    }
+  },
+  "table:columns": [
+    {
+      "name": "event",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "event_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "collection",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source_layer",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source_file",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "license",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "damage_class",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "damage_class_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "sensor_date",
+      "type": "DATE"
+    },
+    {
+      "name": "sensor",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "confidence",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "assessment_epoch",
+      "type": "INTEGER"
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "[geometry] Damage site geometry"
+    },
+    {
+      "name": "damage_class_label",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icons/catalog.png",
+      "type": "image/png",
+      "title": "OSINT catalog catalog icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/catalog.json",
+      "type": "text/html",
+      "title": "OSINT catalog in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "./conflict-events/ucdp-ged/collection.json",
+      "type": "application/json",
+      "title": "Start here: UCDP Georeferenced Event Dataset (GED)"
+    },
+    {
+      "rel": "related",
+      "href": "./gdelt/gdelt-conflict-events/collection.json",
+      "type": "application/json",
+      "title": "Start here: GDELT: conflict and political-violence events (CAMEO slice)"
+    },
+    {
+      "rel": "related",
+      "href": "./shadow-fleet-sanctions/gur-port-visits/collection.json",
+      "type": "application/json",
+      "title": "Start here: GUR shadow fleet: port visits"
+    },
+    {
+      "rel": "related",
+      "href": "./damage-assessments/unosat-gaza-damage/collection.json",
+      "type": "application/json",
+      "title": "Start here: UNOSAT damage assessment: Gaza Strip"
+    },
+    {
+      "rel": "related",
+      "href": "./investigations/bellingcat-ukraine-civilian-harm/collection.json",
+      "type": "application/json",
+      "title": "Start here: Bellingcat: civilian harm in Ukraine"
+    },
+    {
+      "rel": "related",
+      "href": "./signals/firms-conflict-fires/collection.json",
+      "type": "application/json",
+      "title": "Start here: FIRMS conflict-zone fire detections (VIIRS slice)"
+    }
+  ],
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
   "featured": 0,
+  "created_at": "2026-12-11T15:59:58.457Z",
+  "ext_bytes": {
+    "parquet": 137921754,
+    "pmtiles": 116877471,
+    "png": 10050950,
+    "json": 757796,
+    "md": 556901
+  },
+  "object_count": 365,
+  "account_id": "portolan-mirrors",
+  "updated_at": "2026-12-11T16:03:29.624Z",
+  "product_id": "osint-catalog",
+  "exts": {
+    "json": 149,
+    "md": 90,
+    "png": 74,
+    "parquet": 31,
+    "pmtiles": 21
+  },
   "data_mode": null,
   "mirrors": {
     "aws-opendata-us-west-2": {
@@ -21,28 +3260,18 @@
       "prefix": "portolan-mirrors/osint-catalog/"
     }
   },
-  "object_count": 365,
+  "disabled": false,
   "objects_updated_at": "2026-12-12T10:04:24+00:00",
   "total_bytes": 266164872,
-  "exts": {
-    "json": 149,
-    "md": 90,
-    "png": 74,
-    "parquet": 31,
-    "pmtiles": 21
-  },
-  "ext_bytes": {
-    "parquet": 137921754,
-    "pmtiles": 116877471,
-    "png": 10050950,
-    "json": 757796,
-    "md": 556901
-  },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "cataloged_at": "2026-12-14T00:57:35+00:00"
+  "visibility": "public",
+  "readme": "## README.md\n# OSINT catalog\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/osint-catalog) \u00b7 [Report a problem](https://github.com/portolan-mirrors/osint-catalog/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/osint-catalog)\n\nOpen-source-intelligence geodata for conflict and political violence, converted to cloud-native GeoParquet, PMTiles and Cloud-Optimized GeoTIFF, so a reported event can be joined to everything else that happened near it. The groups: conflict events (UCDP GED and Candidate, POLECAT, the Crowd Counting Consortium, VIEWS forecasts), the GDELT 2.0 event archive, the shadow fleet and sanctions lists (GUR, OFAC, the UK), satellite damage assessments (UNOSAT slices), OSINT investigations (Bellingcat, CIR Sudan Witness, GeoConfirmed, ICIJ Offshore Leaks), frontlines (DeepStateMap, ISW, both link-only), and conflict signals (a FIRMS fire-detection slice, Ukraine air-raid alerts). A reference group holds no data of its own: it points at the upstream Portolan catalogs this one joins to. Four collection modes state how a collection got here: `mirror`, `slice` of an upstream Portolan catalog, `reference` to one, or `link-only` when a producer's terms forbid mirroring. Licenses differ by collection, from public domain to a producer's own rights-reserved terms; the Licenses section below tabulates every one. The [agent guide](AGENTS.md) documents the join patterns and the rules every collection follows.\n\n37 of 45 planned collections built, 4,821,201 rows, across\n7 groups.\n\n## Which collection do I want?\n\n| Collection | Group | Mode | Class | Use it for |\n|---|---|---|---|---|\n| [All Conflict Events](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/all-conflict-events/collection.json) | \u2014 (root) | `mirror` | `open` | one merged table of conflict events from UCDP GED and Candidate, the GDELT conflict slice and the Crowd Counting Consortium, with a common event core and a normalized event_class. It is the entry point for the catalog's founding question: what happened here, when, and who reported it. All 4 inputs are open (CC BY 4.0, GDELT's own terms, CC0 1.0), so the featured layer stays usable by anyone; POLECAT was considered and dropped (see this collection's README). |\n| [UCDP Georeferenced Event Dataset (GED)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/collection.json) | Conflict events | `mirror` | `open` | the curated conflict-event anchor: UCDP's hand-coded Georeferenced Event Dataset, with a location-precision code and a fatality count by actor type on every row. Open under CC BY 4.0, and the base table the other conflict-events collections compare against. |\n| [UCDP Candidate Events Dataset](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/collection.json) | Conflict events | `mirror` | `open` | UCDP Candidate Events Dataset 26.0.x (monthly); point geometry; release 26.0.10, monthly |\n| [UCDP Violent Political Protest (VPP) GED](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-violent-political-protest/collection.json) | Conflict events | `mirror` | `open` | UCDP Violent Political Protest GED; point geometry; release 26.1.4 (2011-2025) |\n| `conflict-events/polecat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | `mirror` | `noncommercial` | POLECAT Weekly Data (PLOVER-coded, NGEC project); point geometry |\n| [Crowd Counting Consortium (CCC) U.S. protest events](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/crowd-counting-consortium/collection.json) | Conflict events | `mirror` | `open` | Crowd Counting Consortium protest events (US, 2017-); point geometry; release Phase 3, 2025- |\n| [PRIO-GRID cells](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/priogrid-cells/collection.json) | Conflict events | `mirror` | `open` | PRIO-GRID 0.5 degree cells; polygon geometry; release 2.0 (full global grid, `259,200` cells; join-key geometry only) |\n| [VIEWS fatality forecasts on PRIO-GRID](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/views-forecasts/collection.json) | Conflict events | `mirror` | `share-alike` | VIEWS fatality forecasts, PRIO-GRID-month; joined to priogrid-cells on priogrid_gid; polygon geometry; release fatalities003_2026_10_t01 (forecast window 2026-11 to 2029-10) |\n| `gdelt/gdelt-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT 2.0 Event Database (full, 2015-); point geometry |\n| [GDELT: conflict and political-violence events (CAMEO slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json) | GDELT event archive | `mirror` | `open` | the GDELT 2.0 event stream filtered to the CAMEO root codes for protest, political violence and conflict, with geolocated rows only. The closest thing to a global, near-real-time feed on the question this catalog asks. |\n| `gdelt/gdelt-event-grid` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT events aggregated to H3 r4/r6 per month; joins worldpop-h3 on the H3 cell; polygon geometry |\n| `gdelt/gdelt-mentions` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT 2.0 Mentions for conflict events; none geometry |\n| `gdelt/gdelt-gkg-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT GKG 2.1 (slim, no GCAM) for conflict-event articles; none geometry |\n| `gdelt/gdelt-gkg-locations` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT GKG place mentions for conflict-event articles; point geometry |\n| [GUR shadow fleet: vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: shadow-fleet vessels; multipoint geometry |\n| [GUR shadow fleet: ports visited](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: ports called at by listed vessels; point geometry |\n| [GUR shadow fleet: port visits](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | the record of a sanctioned or shadow-fleet vessel calling at a named port, with a date and a position. It carries GUR's rights-reserved sanctions designation and is the table the catalog's founding join runs against: which ships called near a conflict event. |\n| [GUR shadow fleet: owners, managers and operators](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-companies/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: owners, managers and operators; none geometry |\n| [GUR shadow fleet: ship masters](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-masters/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: ship masters (dob and tin dropped); none geometry |\n| [OFAC SDN list: vessels and aircraft](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/collection.json) | Shadow fleet and sanctions | `mirror` | `open` | OFAC SDN and Consolidated lists: vessels and aircraft; IMO join to gur-vessels and the UK list. OFAC's IDRegistrationNo is usually the string 'IMO 9013701'; strip the 'IMO ' prefix before joining on the bare digits GUR and the UK list use. Built 2026-12-11: a handful of IDRegDocument rows under the same type (1626) do not fit this pattern at all -- two carry a non-IMO registry number ('RS 130280') and one a too-short number ('15411'); the builder's tools/collections/sanctions_common.clean_imo leaves those as no IMO rather than keeping the raw text.; none geometry |\n| [UK Sanctions List: ships](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/uk-sanctions-list/collection.json) | Shadow fleet and sanctions | `mirror` | `open` | UK Sanctions List (FCDO): designated ships and entities; IMO join via the 'IMO number' field. Built 2026-12-11 against the live CSV (Report Date 11-Dec-2026): of 693 distinct non-blank values, 658 are 'IMO' immediately followed by 7 digits with NO space ('IMO9562233'), and 35 are a bare 7-digit number with no prefix at all. Neither form matches the draft note's claim of a bare 7-digit field with no prefix. tools/collections/sanctions_common.clean_imo strips an optional 'IMO' prefix (any spacing, case-insensitive) and keeps the result only when it is exactly 7 digits.; none geometry |\n| [Sanctioned vessels: which lists name this ship?](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/sanctioned-vessels/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | Sanctioned vessels crosswalk (GUR, OFAC, UK) by IMO; multipoint geometry; release Merged at build time from each input's current release; see collection.json input_versions and derived_at for exactly which release of each |\n| `shadow-fleet-sanctions/gur-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: aircraft (lead, not confirmed to exist); none geometry |\n| [GUR: enterprises supplying foreign weapon components](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-weapon-components/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: foreign components in Russian weapons (lead); none geometry |\n| [GUR: Russian UAV manufacturers](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-unmanned-systems/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: Russian UAV-manufacturer enterprises (lead); none geometry |\n| [GUR: Rostec-linked entities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-rostec/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: Rostec-affiliated enterprises (lead); none geometry |\n| [UNOSAT damage assessment: Gaza Strip](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/collection.json) | Damage assessments | `slice` | `share-alike` | UNOSAT's own satellite damage assessment for Gaza, sliced from the Portolan UNOSAT Rapid Mapping Archive down to this conflict's event codes. Share-alike, and the clearest answer to was there damage here. |\n| [UNOSAT damage assessment: Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/collection.json) | Damage assessments | `slice` | `share-alike` | UNOSAT damage assessments: Ukraine; point geometry |\n| [UNOSAT damage assessment: Sudan](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-sudan-damage/collection.json) | Damage assessments | `slice` | `share-alike` | UNOSAT damage assessments: Sudan; polygon geometry |\n| [UNOSAT damage assessment: Syria](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-syria-damage/collection.json) | Damage assessments | `slice` | `share-alike` | UNOSAT damage assessments: Syria; point geometry |\n| [Copernicus EMS damage grading: conflict activations](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/copernicus-ems-conflict/collection.json) | Damage assessments | `mirror` | `open` | Copernicus EMS rapid mapping, conflict activations; polygon geometry; release EMSR071 (2013/14), EMSR103 (2014), EMSR341 (2017/19); all 3 activations are closed |\n| [Bellingcat: civilian harm in Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/collection.json) | OSINT investigations | `mirror` | `rights-reserved` | Bellingcat's geolocated record of civilian harm in Ukraine, each incident tied to footage its team verified. Bellingcat grants no license for this export, so the catalog mirrors it rights-reserved, with attribution and a takedown contact, for research and journalism use. |\n| [CIR Sudan Witness incidents](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/cir-sudan-witness/collection.json) | OSINT investigations | `mirror` | `rights-reserved` | CIR Sudan Witness incidents; point geometry |\n| `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | `mirror` | `rights-reserved` | GeoConfirmed geolocated footage; point geometry |\n| [ICIJ Offshore Leaks: entities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/icij-offshore-leaks/collection.json) | OSINT investigations | `mirror` | `share-alike` | ICIJ Offshore Leaks Database; none geometry |\n| [FIRMS conflict-zone fire detections (VIIRS slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json) | Conflict signals | `slice` | `open` | NASA FIRMS VIIRS fire detections, sliced from the Portolan FIRMS catalog down to four conflict-zone bounding boxes. CC0, and the fastest way to check whether there was a fire near an event on the day it was reported. |\n| [Ukraine air-raid alerts, by oblast](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/ukraine-air-raid-alerts/collection.json) | Conflict signals | `mirror` | `open` | Ukraine air-raid alert history (official dataset); Geometry is the Fieldmaps Ukraine ADM1 (oblast) polygon, joined by stripping the ' oblast' suffix from the source's own `oblast` column ('Kyiv City' -> 'Kyiv'). All 25 oblast names in the official dataset matched a Fieldmaps ADM1 name on the first try (checked 2026-12-11; 0 unmatched. Crimea and Sevastopol, 2 of Fieldmaps' 27 ADM1 units, hold no rows in the source, consistent with the source's own 'permanent alerts are not included' note). ADM2 (raion, 139 units) and ADM3/ADM4 (hromada, `1,769` units per Fieldmaps) were not attempted: Fieldmaps' hromada names (e.g. 'Ordzhonikidzevska') do not share a format with the source's own hromada names (e.g. 'Umanska terytorialna hromada'), and a fuzzy match risks a wrong polygon, which AGENTS.md's 'do not geocode more precisely than the source' forbids outright rather than risk. The source's own `level`, `raion` and `hromada` columns are kept at full fidelity in the raw-alerts table; only the tiled, styled map layer is capped at oblast geometry.; polygon geometry |\n| [Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-fieldmaps-admin/collection.json) | Reference layers | `reference` | `share-alike` | FieldMaps: Ukraine (UKR) edge-matched admin boundaries (ADM1-ADM4); various geometry |\n| [Reference: GHSL population 2025 (100 m, Mollweide)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-ghsl-population/collection.json) | Reference layers | `reference` | `open` | GHSL population 2025 (100 m, Mollweide); various geometry |\n| [Reference: WorldPop 2025 on H3 (WorldPop R2025A)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-worldpop-h3/collection.json) | Reference layers | `reference` | `open` | WorldPop 2025 on H3 (WorldPop R2025A); various geometry |\n| [Reference: Global Energy Monitor LNG terminals](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-gem-energy/collection.json) | Reference layers | `reference` | `open` | Global Energy Monitor: LNG terminals (Global Gas Infrastructure Tracker, October 2026); various geometry |\n| [Reference: Overture Maps divisions (place names and centroids)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-overture/collection.json) | Reference layers | `reference` | `share-alike` | Overture Maps: divisions (administrative place names and centroids); various geometry |\n| [Reference: UNOSAT Rapid Mapping Archive, combined damage sites](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-unosat/collection.json) | Reference layers | `reference` | `share-alike` | UNOSAT Rapid Mapping Archive: combined damage sites (all events); various geometry |\n| [Reference: NASA FIRMS all-time fire detection count (A5 grid)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-firms/collection.json) | Reference layers | `reference` | `open` | NASA FIRMS active fire detections: all-time A5 grid aggregate (resolution 8); various geometry |\n| [Reference: UN/LOCODE port locations (maritime-data-catalog)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-maritime/collection.json) | Reference layers | `reference` | `share-alike` | UN/LOCODE locations (ports), maritime-data-catalog mirror; various geometry |\n\nAn unbuilt collection is linked to its registry entry rather than to a README or\ncollection.json that does not exist yet (`tools/sources.d/*.json`). The tables below,\none per group, list what is actually built today.\n\n## Collections\n\n### [Conflict events](conflict-events/README.md)\n\n| Collection | Source | License | Class | Rows | Docs |\n|---|---|---|---|---:|---|\n| [UCDP Georeferenced Event Dataset (GED)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/collection.json) | [UCDP Georeferenced Event Dataset (GED) Global 26.1](https://ucdp.uu.se/downloads/) | [license](https://creativecommons.org/licenses/by/4.0/) | `open` | 417,968 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-ged/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-ged/AGENTS.md) |\n| [UCDP Candidate Events Dataset](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/collection.json) | [UCDP Candidate Events Dataset 26.0.x (monthly)](https://ucdp.uu.se/downloads/) | [license](https://creativecommons.org/licenses/by/4.0/) | `open` | 2,418 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-candidate/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-candidate/AGENTS.md) |\n| [UCDP Violent Political Protest (VPP) GED](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-violent-political-protest/collection.json) | [UCDP Violent Political Protest GED](https://ucdp.uu.se/downloads/) | [license](https://creativecommons.org/licenses/by/4.0/) | `open` | 1,429 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-violent-political-protest/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-violent-political-protest/AGENTS.md) |\n| [Crowd Counting Consortium (CCC) U.S. protest events](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/crowd-counting-consortium/collection.json) | [Crowd Counting Consortium protest events (US, 2017-)](https://dataverse.harvard.edu/dataverse/crowdcountingconsortium) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `open` | 63,147 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/crowd-counting-consortium/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/crowd-counting-consortium/AGENTS.md) |\n| [PRIO-GRID cells](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/priogrid-cells/collection.json) | [PRIO-GRID 0.5 degree cells](https://grid.prio.org/) | [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) | `open` | 259,200 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/priogrid-cells/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/priogrid-cells/AGENTS.md) |\n| [VIEWS fatality forecasts on PRIO-GRID](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/views-forecasts/collection.json) | [VIEWS fatality forecasts, PRIO-GRID-month](https://viewsforecasting.org/data/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | `share-alike` | 471,960 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/views-forecasts/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/views-forecasts/AGENTS.md) |\n\n### [GDELT event archive](gdelt/README.md)\n\n| Collection | Source | License | Class | Rows | Docs |\n|---|---|---|---|---:|---|\n| [GDELT: conflict and political-violence events (CAMEO slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json) | [GDELT 2.0 events, CAMEO roots 14, 17-20, geolocated](https://www.gdeltproject.org/data.html) | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` | 468,815 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/AGENTS.md) |\n\n### [Shadow fleet and sanctions](shadow-fleet-sanctions/README.md)\n\n| Collection | Source | License | Class | Rows | Docs |\n|---|---|---|---|---:|---|\n| [GUR shadow fleet: vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json) | [GUR War & Sanctions: shadow-fleet vessels](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 1,488 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-vessels/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-vessels/AGENTS.md) |\n| [GUR shadow fleet: ports visited](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json) | [GUR War & Sanctions: ports called at by listed vessels](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 1,286 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-ports/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-ports/AGENTS.md) |\n| [GUR shadow fleet: port visits](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json) | [GUR War & Sanctions: vessel port visits](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 20,987 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-port-visits/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-port-visits/AGENTS.md) |\n| [GUR shadow fleet: owners, managers and operators](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-companies/collection.json) | [GUR War & Sanctions: owners, managers and operators](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 1,529 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-companies/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-companies/AGENTS.md) |\n| [GUR shadow fleet: ship masters](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-masters/collection.json) | [GUR War & Sanctions: ship masters (dob and tin dropped)](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 545 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-masters/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-masters/AGENTS.md) |\n| [OFAC SDN list: vessels and aircraft](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/collection.json) | [OFAC SDN and Consolidated lists: vessels and aircraft](https://sanctionslist.ofac.treas.gov/) | [US Government work (17 U.S.C. 105)](https://www.usa.gov/government-copyright) | `open` | 1,906 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/AGENTS.md) |\n| [UK Sanctions List: ships](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/uk-sanctions-list/collection.json) | [UK Sanctions List (FCDO): designated ships and entities](https://www.gov.uk/government/publications/the-uk-sanctions-list) | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | `open` | 694 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/uk-sanctions-list/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/uk-sanctions-list/AGENTS.md) |\n| [Sanctioned vessels: which lists name this ship?](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/sanctioned-vessels/collection.json) | [Sanctioned vessels crosswalk (GUR, OFAC, UK) by IMO](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/collections/build_sanctioned-vessels.py) | [Mixed licences of the three inputs: GUR rights-reserved, OFAC and the UK Sanctions List open (see this collection's README)](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/sanctioned-vessels/README.md#licences-of-the-three-inputs) | `rights-reserved` | 2,377 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/sanctioned-vessels/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/sanctioned-vessels/AGENTS.md) |\n| [GUR: enterprises supplying foreign weapon components](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-weapon-components/collection.json) | [GUR War & Sanctions: foreign components in Russian weapons (lead)](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 685 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-weapon-components/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-weapon-components/AGENTS.md) |\n| [GUR: Russian UAV manufacturers](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-unmanned-systems/collection.json) | [GUR War & Sanctions: Russian UAV-manufacturer enterprises (lead)](https://war-sanctions.gur.gov.ua/en/uav/companies) | other | `rights-reserved` | 179 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-unmanned-systems/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-unmanned-systems/AGENTS.md) |\n| [GUR: Rostec-linked entities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-rostec/collection.json) | [GUR War & Sanctions: Rostec-affiliated enterprises (lead)](https://war-sanctions.gur.gov.ua/en/rostec) | other | `rights-reserved` | 836 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-rostec/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-rostec/AGENTS.md) |\n\n### [Damage assessments](damage-assessments/README.md)\n\n| Collection | Source | License | Class | Rows | Docs |\n|---|---|---|---|---:|---|\n| [UNOSAT damage assessment: Gaza Strip](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/collection.json) | [UNOSAT damage assessments: Gaza Strip](https://data.humdata.org/organization/unosat) | [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` | 804,562 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-gaza-damage/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-gaza-damage/AGENTS.md) |\n| [UNOSAT damage assessment: Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/collection.json) | [UNOSAT damage assessments: Ukraine](https://data.humdata.org/organization/unosat) | [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` | 15,754 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-ukraine-damage/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-ukraine-damage/AGENTS.md) |\n| [UNOSAT damage assessment: Sudan](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-sudan-damage/collection.json) | [UNOSAT damage assessments: Sudan](https://data.humdata.org/organization/unosat) | [CC BY-SA (the upstream collection's `license` field reads 'other', but its `license` link resolves to this)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` | 23,646 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-sudan-damage/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-sudan-damage/AGENTS.md) |\n| [UNOSAT damage assessment: Syria](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-syria-damage/collection.json) | [UNOSAT damage assessments: Syria](https://data.humdata.org/organization/unosat) | [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` | 315,025 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-syria-damage/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-syria-damage/AGENTS.md) |\n| [Copernicus EMS damage grading: conflict activations](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/copernicus-ems-conflict/collection.json) | [Copernicus EMS rapid mapping, conflict activations](https://rapidmapping.emergency.copernicus.eu/) | [Copernicus EMS Terms and Conditions](https://mapping.emergency.copernicus.eu/terms-and-conditions/) | `open` | 46,160 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/copernicus-ems-conflict/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/copernicus-ems-conflict/AGENTS.md) |\n\n### [OSINT investigations](investigations/README.md)\n\n| Collection | Source | License | Class | Rows | Docs |\n|---|---|---|---|---:|---|\n| [Bellingcat: civilian harm in Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/collection.json) | [Bellingcat: Civilian Harm in Ukraine (TimeMap)](https://ukraine.bellingcat.com/) | other | `rights-reserved` | 2,517 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/bellingcat-ukraine-civilian-harm/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/bellingcat-ukraine-civilian-harm/AGENTS.md) |\n| [CIR Sudan Witness incidents](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/cir-sudan-witness/collection.json) | [CIR Sudan Witness incidents](https://sudanwitness.info-res.org/datasets) | other | `rights-reserved` | 2,162 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/cir-sudan-witness/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/cir-sudan-witness/AGENTS.md) |\n| [ICIJ Offshore Leaks: entities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/icij-offshore-leaks/collection.json) | [ICIJ Offshore Leaks Database](https://offshoreleaks.icij.org/pages/database) | [CC BY-SA 3.0 (contents); database structure under ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1.0/)](http://creativecommons.org/licenses/by-sa/3.0/) | `share-alike` | 814,344 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/icij-offshore-leaks/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/icij-offshore-leaks/AGENTS.md) |\n\n### [Conflict signals](signals/README.md)\n\n| Collection | Source | License | Class | Rows | Docs |\n|---|---|---|---|---:|---|\n| [FIRMS conflict-zone fire detections (VIIRS slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json) | [NASA FIRMS VIIRS detections in conflict zones](https://firms.modaps.eosdis.nasa.gov/) | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | `open` | 127,209 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/AGENTS.md) |\n| [Ukraine air-raid alerts, by oblast](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/ukraine-air-raid-alerts/collection.json) | [Ukraine air-raid alert history (official dataset)](https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset) | [MIT License](https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset/blob/main/LICENSE) | `open` | 25 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/ukraine-air-raid-alerts/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/ukraine-air-raid-alerts/AGENTS.md) |\n\n### [Reference layers](reference/README.md)\n\n| Collection | Source | License | Class | Rows | Docs |\n|---|---|---|---|---:|---|\n| [Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-fieldmaps-admin/collection.json) | [FieldMaps: Ukraine (UKR) edge-matched admin boundaries (ADM1-ADM4)](https://data.source.coop/fieldmaps/subnational/iso3/ukr/collection.json) | [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` | \u2014 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-fieldmaps-admin/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-fieldmaps-admin/AGENTS.md) |\n| [Reference: GHSL population 2025 (100 m, Mollweide)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-ghsl-population/collection.json) | [GHSL population 2025 (100 m, Mollweide)](https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json) | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` | \u2014 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-ghsl-population/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-ghsl-population/AGENTS.md) |\n| [Reference: WorldPop 2025 on H3 (WorldPop R2025A)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-worldpop-h3/collection.json) | [WorldPop 2025 on H3 (WorldPop R2025A)](https://parquetry.geomermaids.com/worldpop/catalog/worldpop_2025/collection.json) | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` | \u2014 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-worldpop-h3/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-worldpop-h3/AGENTS.md) |\n| [Reference: Global Energy Monitor LNG terminals](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-gem-energy/collection.json) | [Global Energy Monitor: LNG terminals (Global Gas Infrastructure Tracker, October 2026)](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json) | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` | \u2014 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-gem-energy/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-gem-energy/AGENTS.md) |\n| [Reference: Overture Maps divisions (place names and centroids)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-overture/collection.json) | [Overture Maps: divisions (administrative place names and centroids)](https://nlebovits.github.io/overture-portolan/divisions/division/collection.json) | [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` | \u2014 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-overture/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-overture/AGENTS.md) |\n| [Reference: UNOSAT Rapid Mapping Archive, combined damage sites](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-unosat/collection.json) | [UNOSAT Rapid Mapping Archive: combined damage sites (all events)](https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json) | [CC BY-SA (as the source states it; the archive mixes CC BY-SA, CC BY 4.0 and CC BY IGO 3.0 rows, and always excludes CC BY-NC-SA rows)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` | \u2014 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-unosat/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-unosat/AGENTS.md) |\n| [Reference: NASA FIRMS all-time fire detection count (A5 grid)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-firms/collection.json) | [NASA FIRMS active fire detections: all-time A5 grid aggregate (resolution 8)](https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json) | [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/) | `open` | \u2014 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-firms/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-firms/AGENTS.md) |\n| [Reference: UN/LOCODE port locations (maritime-data-catalog)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-maritime/collection.json) | [UN/LOCODE locations (ports), maritime-data-catalog mirror](https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json) | [Mixed: UN/LOCODE itself CC BY 4.0, most coordinates ODbL via OpenStreetMap/Nominatim (the more restrictive of the two, so this entry carries the ODbL link and the share-alike class)](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` | \u2014 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-maritime/README.md) \u00b7 [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-maritime/AGENTS.md) |\n\n## Licenses\n\nThere is no single license. A collection's own terms govern its use, and combining\ncollections combines their obligations. Every built collection states its license in\n`license`, in its README, in a `rel: license` link, and as a `license:<class>` keyword:\n\n| Keyword | What it means |\n|---|---|\n| `license:open` | Public domain, CC0, CC BY or OGL. GDELT's own terms count as open too. Use it for anything, with attribution where the producer asks for it. |\n| `license:share-alike` | ODbL or CC BY-SA. Attribution, and a derived database must be released under the same terms. |\n| `license:noncommercial` | Any non-commercial term. Not usable in a commercial product. |\n| `license:rights-reserved` | The producer has granted no license. This catalog hosts the data anyway, for research, journalism and sanctions-compliance use, with the producer's attribution and a takedown contact. All rights remain with the producer. |\n| `license:link-only` | The producer's terms forbid redistribution, so no data is mirrored here. The collection holds the metadata and links to the producer's own download. |\n\nA `link-only` collection carries no data at all: it holds the metadata, a link to the\nproducer's own page, and a link to the open alternative in this catalog, if there is one.\nAn entry not yet built still carries its `license_class` in the registry, so the table\nbelow lists every planned collection, not only what exists today.\n\n| Collection | Group | License | Class |\n|---|---|---|---|\n| [All Conflict Events](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/all-conflict-events/collection.json) | \u2014 (root) | [Open licences of the four inputs (see this collection's README)](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/all-conflict-events/README.md#licences-of-the-four-inputs) | `open` |\n| [UCDP Georeferenced Event Dataset (GED)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/collection.json) | Conflict events | [license](https://creativecommons.org/licenses/by/4.0/) | `open` |\n| [UCDP Candidate Events Dataset](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/collection.json) | Conflict events | [license](https://creativecommons.org/licenses/by/4.0/) | `open` |\n| [UCDP Violent Political Protest (VPP) GED](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-violent-political-protest/collection.json) | Conflict events | [license](https://creativecommons.org/licenses/by/4.0/) | `open` |\n| `conflict-events/polecat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC0-1.0, but see license_note: the record's own notesText restricts use | `noncommercial` |\n| [Crowd Counting Consortium (CCC) U.S. protest events](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/crowd-counting-consortium/collection.json) | Conflict events | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `open` |\n| [PRIO-GRID cells](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/priogrid-cells/collection.json) | Conflict events | [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) | `open` |\n| [VIEWS fatality forecasts on PRIO-GRID](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/views-forecasts/collection.json) | Conflict events | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | `share-alike` |\n| [UNOSAT damage assessment: Gaza Strip](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/collection.json) | Damage assessments | [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` |\n| [UNOSAT damage assessment: Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/collection.json) | Damage assessments | [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` |\n| [UNOSAT damage assessment: Sudan](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-sudan-damage/collection.json) | Damage assessments | [CC BY-SA (the upstream collection's `license` field reads 'other', but its `license` link resolves to this)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` |\n| [UNOSAT damage assessment: Syria](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-syria-damage/collection.json) | Damage assessments | [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` |\n| [Copernicus EMS damage grading: conflict activations](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/copernicus-ems-conflict/collection.json) | Damage assessments | [Copernicus EMS Terms and Conditions](https://mapping.emergency.copernicus.eu/terms-and-conditions/) | `open` |\n| `gdelt/gdelt-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |\n| [GDELT: conflict and political-violence events (CAMEO slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |\n| `gdelt/gdelt-event-grid` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |\n| `gdelt/gdelt-mentions` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |\n| `gdelt/gdelt-gkg-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |\n| `gdelt/gdelt-gkg-locations` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |\n| [Bellingcat: civilian harm in Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/collection.json) | OSINT investigations | other | `rights-reserved` |\n| [CIR Sudan Witness incidents](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/cir-sudan-witness/collection.json) | OSINT investigations | other | `rights-reserved` |\n| `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | other | `rights-reserved` |\n| [ICIJ Offshore Leaks: entities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/icij-offshore-leaks/collection.json) | OSINT investigations | [CC BY-SA 3.0 (contents); database structure under ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1.0/)](http://creativecommons.org/licenses/by-sa/3.0/) | `share-alike` |\n| [Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-fieldmaps-admin/collection.json) | Reference layers | [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` |\n| [Reference: GHSL population 2025 (100 m, Mollweide)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-ghsl-population/collection.json) | Reference layers | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` |\n| [Reference: WorldPop 2025 on H3 (WorldPop R2025A)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-worldpop-h3/collection.json) | Reference layers | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` |\n| [Reference: Global Energy Monitor LNG terminals](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-gem-energy/collection.json) | Reference layers | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` |\n| [Reference: Overture Maps divisions (place names and centroids)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-overture/collection.json) | Reference layers | [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` |\n| [Reference: UNOSAT Rapid Mapping Archive, combined damage sites](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-unosat/collection.json) | Reference layers | [CC BY-SA (as the source states it; the archive mixes CC BY-SA, CC BY 4.0 and CC BY IGO 3.0 rows, and always excludes CC BY-NC-SA rows)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` |\n| [Reference: NASA FIRMS all-time fire detection count (A5 grid)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-firms/collection.json) | Reference layers | [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/) | `open` |\n| [Reference: UN/LOCODE port locations (maritime-data-catalog)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-maritime/collection.json) | Reference layers | [Mixed: UN/LOCODE itself CC BY 4.0, most coordinates ODbL via OpenStreetMap/Nominatim (the more restrictive of the two, so this entry carries the ODbL link and the share-alike class)](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` |\n| [GUR shadow fleet: vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |\n| [GUR shadow fleet: ports visited](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |\n| [GUR shadow fleet: port visits](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |\n| [GUR shadow fleet: owners, managers and operators](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-companies/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |\n| [GUR shadow fleet: ship masters](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-masters/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |\n| [OFAC SDN list: vessels and aircraft](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/collection.json) | Shadow fleet and sanctions | [US Government work (17 U.S.C. 105)](https://www.usa.gov/government-copyright) | `open` |\n| [UK Sanctions List: ships](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/uk-sanctions-list/collection.json) | Shadow fleet and sanctions | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | `open` |\n| [Sanctioned vessels: which lists name this ship?](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/sanctioned-vessels/collection.json) | Shadow fleet and sanctions | [Mixed licences of the three inputs: GUR rights-reserved, OFAC and the UK Sanctions List open (see this collection's README)](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/sanctioned-vessels/README.md#licences-of-the-three-inputs) | `rights-reserved` |\n| `shadow-fleet-sanctions/gur-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |\n| [GUR: enterprises supplying foreign weapon components](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-weapon-components/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |\n| [GUR: Russian UAV manufacturers](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-unmanned-systems/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |\n| [GUR: Rostec-linked entities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-rostec/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |\n| [FIRMS conflict-zone fire detections (VIIRS slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json) | Conflict signals | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | `open` |\n| [Ukraine air-raid alerts, by oblast](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/ukraine-air-raid-alerts/collection.json) | Conflict signals | [MIT License](https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset/blob/main/LICENSE) | `open` |\n\n## Collection modes\n\nEvery collection has a mode, stated in the registry and carried on its built\n`collection.json` as `osint:mode`. Only `mirror` and `slice` carry data assets\n(`osintcommon.has_data`); `reference` and `link-only` are metadata and links only.\n\n| Mode | What it means |\n|---|---|\n| `mirror` | This catalog downloads the producer's data, converts it and hosts it. |\n| `slice` | The upstream data already exists as a Portolan catalog. This catalog hosts a filtered subset, with OSINT-specific columns, styles and docs, and links back to the upstream collection. |\n| `reference` | No data here. The collection points at the upstream Portolan collection and gives a tested DuckDB recipe that joins it to this catalog's collections. |\n| `link-only` | No data here, because the producer's terms forbid mirroring. The collection holds metadata and a link to the producer's own download. |\n\nOf the 45 collections this catalog's registry currently plans: `mirror` (32), `slice` (5), `reference` (8).\n## Sources assessed\n\nEvery open source considered for this catalog, and what was decided. The research\nbehind each verdict, with citations, is in\n[docs/research](https://github.com/portolan-mirrors/osint-catalog/tree/main/docs/research) in the source repository.\n\n| Source | Verdict | Reason |\n|---|---|---|\n| [ACLED](https://acleddata.com/eula) | rejected | EULA \u00a73.1: only transformative non-commercial outputs that cannot be reverse-engineered; no functional substitute. |\n| [Global Terrorism Database](https://www.start.umd.edu/gtd-terms) | rejected | Revocable non-transferable license; commercial use needs an agreement. |\n| [Airwars](https://github.com/Airwars-org/codebook) | rejected | Data by email request only. |\n| [ICEWS](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/28075) | not planned | Discontinued April 2023; superseded by POLECAT. |\n| [Mass Mobilization](https://dataverse.harvard.edu/dataverse/MMdata) | not planned | No coordinates; ends 2020. |\n| [SCAD](https://www.strausscenter.org/ccaps-research-areas/social-conflict/database/) | not planned | No license; stalled 2017. |\n| [OpenSanctions](https://www.opensanctions.org/licensing/) | rejected | CC BY-NC 4.0; use the primary lists. |\n| [KSE Institute shadow fleet tracker](https://sanctions.kse.ua/) | rejected | PDF only; Kpler and Equasis inputs. |\n| [EU Financial Sanctions Files](https://data.europa.eu/) | not planned | No vessels in the FSF; persons and entities only. |\n| [GPSJam](https://gpsjam.org/) | rejected | No license; ADS-B Exchange upstream restricted. |\n\n## Attribution\n\nEach built collection names its producer in `providers` and states how it asks to be\ncited. No producer endorses this catalog.\n\nCatalog metadata, styles and tooling: Apache-2.0, maintained in\n[github.com/portolan-mirrors/osint-catalog](https://github.com/portolan-mirrors/osint-catalog). Report a problem with the mirror in the\n[issue tracker](https://github.com/portolan-mirrors/osint-catalog/issues); report a problem with a record to its producer, as\neach collection's README explains.\n",
+  "_review": [
+    "license: AI returned 'unknown' (README does not state a license). Verify with publisher before flipping to _state: reviewed.",
+    "providers: role [processor, host] for 'Portolan Mirrors' is an AI guess \u2014 Assumed from the repository owner (portolan-mirrors) and the stated conversion of upstream data to cloud-native formats.. Verify before flipping to _state: reviewed.",
+    "summaries.item_count: parts overlap, so this is max(part), not the sum \u2014 conflict-events/ 1216122, damage-assessments/ 1205147, shadow-fleet-sanctions/ 32512. Sum them only once the parts are known to be disjoint."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-14T01:01:39+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
