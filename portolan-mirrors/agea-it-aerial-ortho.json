@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/agea-it-aerial-ortho",
+  "title": "AGEA Orthophotos of Italy, 2022\u20132024",
+  "description": "A Portolan-maintained mirror of the national orthophotos of Italy from AGEA (flights of 2022, 2023 and 2024), as a country-wide RGB mosaic built by MindEarth from AGEA WMTS tiles. Covers all of Italy at 0.6 m per pixel in Web Mercator with a 12-level pyramid, published as a Zarr v3 store that the catalog links to in place.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "orthophoto",
+    "aerial-imagery",
+    "remote-sensing",
+    "agea",
+    "italy",
+    "ortofoto",
+    "zarr",
+    "high-value-datasets",
+    "land-use",
+    "earth-observation"
+  ],
+  "providers": [
+    {
+      "name": "AGEA \u2013 Agenzia per le Erogazioni in Agricoltura",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "MindEarth",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/agea-it-aerial-ortho"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-01-01T00:00:00Z",
+          "2024-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/agea-it-aerial-ortho/",
+      "type": "application/octet-stream",
+      "title": "Dataset files (1 x .png)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/agea-it-aerial-ortho/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/agea-it-aerial-ortho",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/francbartoli/agea-it-aerial-ortho",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/francbartoli/agea-it-aerial-ortho/issues",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/agea-it-aerial-ortho/catalog.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/agea-it-aerial-ortho",
+      "type": "text/html",
+      "title": "Product page on Source Cooperative"
+    }
+  ],
+  "product_id": "agea-it-aerial-ortho",
+  "ext_bytes": {
+    "png": 215180,
+    "md": 14593,
+    "json": 13527
+  },
+  "total_bytes": 243300,
+  "featured": 0,
+  "disabled": false,
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/agea-it-aerial-ortho/"
+    }
+  },
+  "objects_updated_at": "2026-11-28T15:39:41+00:00",
+  "created_at": "2026-10-29T14:25:42.584Z",
+  "account_id": "portolan-mirrors",
+  "data_mode": null,
+  "visibility": "public",
+  "exts": {
+    "md": 4,
+    "json": 2,
+    "png": 1
+  },
+  "object_count": 7,
+  "updated_at": "2026-11-25T16:03:44.811Z",
+  "readme": "## README.md\n# AGEA Orthophotos of Italy, 2022\u20132024\n\nA Portolan mirror of the national orthophotos of Italy from\n[AGEA](https://www.agea.gov.it/), the flights of 2022, 2023 and 2024. It\ndescribes the country-wide mosaic that\n[MindEarth](https://source.coop/mindearth/italy-aerial) built from the AGEA\nWMTS tiles and publishes on Source Cooperative as a Zarr v3 store.\n\n## What is here\n\nOne collection:\n[AGEA Orthophoto Mosaic of Italy, 2022\u20132024](orthophoto-mosaic/README.md).\nIt covers all of Italy at 0.6 m per pixel in Web Mercator, with a pyramid of\n12 levels down to about 1.2 km per pixel. Use it as a basemap, for visual\ninterpretation, or as input for image models that take RGB. Do not use it for\nradiometry.\n\n## Why this catalog links instead of copying\n\nThe MindEarth store is already cloud-native. It has overviews, display-sized\nchunks and codecs with JavaScript readers. Its host answers range requests\nwith `Access-Control-Allow-Origin: *`. A copy would cost 5.0 TB and add\nnothing. So the `data` asset links to the store in place. This catalog adds\nSTAC metadata, a thumbnail and the agent guides.\n\n## License\n\n[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). AGEA holds the\nrights to the orthophotos. MindEarth modified them. Attribution is required:\n\n> Contains orthophotos \u00a9 AGEA \u2013 Agenzia per le Erogazioni in Agricoltura, voli 2022\u20132024, CC BY 4.0, modified by MindEarth.\n\nAGEA does not endorse this dataset. See the\n[Geoportale AGEA legal notes](https://geoportale.agea.gov.it/legal-notes).\n\n## Provenance\n\nThis is a mirror. AGEA produces the 20 cm orthophotos and publishes them on\nthe [Geoportale AGEA](https://geoportale.agea.gov.it/). MindEarth produced the\nmosaic from the AGEA WMTS services, and documents the process in its\n[README](https://source.coop/mindearth/italy-aerial). Portolan Mirrors\nmaintains this catalog in the\n[agea-it-aerial-ortho repository](https://github.com/francbartoli/agea-it-aerial-ortho).\nThe `updated` field of each STAC object records the last check of the\nupstream store.\n\n## Access\n\nRead a bounding box with Python, without downloading the store. The\n[collection agent guide](orthophoto-mosaic/AGENTS.md) has recipes that ran\nagainst the live store. Report a problem in the\n[issue tracker](https://github.com/francbartoli/agea-it-aerial-ortho/issues).\n",
+  "_review": [
+    "providers: role [processor, host] for 'MindEarth' is an AI guess \u2014 README states MindEarth built the mosaic and publishes the Zarr store; host role inferred from it publishing the store.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor] for 'Portolan Mirrors' is an AI guess \u2014 README says it maintains the STAC catalog and metadata; processor role assumed.. Verify before flipping to _state: reviewed.",
+    "extent.temporal: None (probe sample) widened to ['2022-01-01T00:00:00Z', '2024-01-01T00:00:00Z'] using README-stated coverage ['2022', '2024']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-14T00:59:23+00:00",
+  "_source_format": "stac",
+  "store_format": null
+}
