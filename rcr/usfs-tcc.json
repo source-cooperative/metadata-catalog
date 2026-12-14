@@ -1,26 +1,91 @@
 {
   "schema_version": 1,
-  "account_id": "rcr",
-  "product_id": "usfs-tcc",
-  "title": "USFS Tree Canopy Cover",
-  "description": "The Tree Canopy Cover (TCC) data products are developed and maintained by the USDA Forest Service through integrated teams and support from the Geospatial Office and Research and Development - Forest Inventory and Analysis. Data are available for the conterminous U.S. (CONUS), coastal Alaska (SEAK), Puerto Rico and the U.S. Virgin Islands (PRUSVI), and Hawaii. Since the TCC datasets cover all lands including federal, state, and private lands, multiple divisions of the Forest Service contribute funding supporting the development and production of the datasets. These divisions include the National Forest Systems, State and Private Forestry, and Research and Development. The TCC datasets are Landsat and Sentinel-2 based with a spatial resolution of 30 meters.",
-  "keywords": [],
-  "created_at": "2026-12-02T02:51:23.863Z",
-  "updated_at": "2026-12-02T02:51:23.863Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "rcr/usfs-tcc/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "rcr/usfs-tcc",
+  "title": "TCC v2025-6",
+  "description": "USDA Forest Service NLCD Tree Canopy Cover (TCC) version 2025-6: annual 30 m tree canopy cover maps for 1985-2025 covering the conterminous U.S., Hawaii, southeast coastal Alaska, Puerto Rico and the U.S. Virgin Islands. Derived from Landsat and Sentinel-2 imagery and distributed as unmodified cloud-optimized GeoTIFFs, one item per year and region.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "tree-canopy-cover",
+    "forest",
+    "land-cover",
+    "remote-sensing",
+    "cloud-optimized-geotiff",
+    "landsat",
+    "satellite-imagery",
+    "sentinel-2"
+  ],
+  "providers": [
+    {
+      "name": "USDA Forest Service",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/rcr/usfs-tcc"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -127.9772183,
+          22.7686243,
+          -65.2544455,
+          51.6480483
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1985-01-01T00:00:00Z",
+          "2025-01-01T00:00:00Z"
+        ]
+      ]
     }
   },
-  "object_count": 387,
-  "objects_updated_at": "2026-12-09T19:57:30+00:00",
-  "total_bytes": 628525846481,
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/rcr/usfs-tcc/",
+      "type": "image/tiff; application=geotiff",
+      "title": "Dataset files (173 x .tif)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/rcr/usfs-tcc/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/rcr/usfs-tcc",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    }
+  ],
   "exts": {
     "tif": 173,
     "jpg": 149,
@@ -35,11 +100,34 @@
     "json": 64347,
     "md": 40863
   },
-  "store_format": null,
-  "_state": "seed",
+  "objects_updated_at": "2026-12-09T19:57:30+00:00",
+  "updated_at": "2026-12-02T02:51:23.863Z",
+  "disabled": false,
+  "featured": 0,
+  "total_bytes": 628525846481,
+  "product_id": "usfs-tcc",
+  "visibility": "public",
+  "object_count": 387,
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "rcr/usfs-tcc/"
+    }
+  },
+  "data_mode": null,
+  "account_id": "rcr",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-14T00:57:38+00:00"
+  "created_at": "2026-12-02T02:51:23.863Z",
+  "readme": "## README.md\n# TCC v2025-6\r\n\r\n![tree canopy cover](https://img.shields.io/badge/tree_canopy_cover-blue) ![NLCD](https://img.shields.io/badge/NLCD-blue) ![Landsat](https://img.shields.io/badge/Landsat-blue) ![Sentinel-2](https://img.shields.io/badge/Sentinel--2-blue) ![land cover](https://img.shields.io/badge/land_cover-blue) ![USDA Forest Service](https://img.shields.io/badge/USDA_Forest_Service-blue)\r\n\r\nUSDA Forest Service NLCD Tree Canopy Cover (TCC), version 2025-6, annual maps for 1985-2025 at 30 m resolution for the conterminous U.S., Hawaii, southeast (coastal) Alaska, and Puerto Rico and the U.S. Virgin Islands. This is the NLCD product, not the Science product.\r\n\r\n## Source\r\n\r\n[https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/index.php#currentdata](https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/index.php#currentdata)\r\n\r\n## Processing Notes\r\n\r\nThis is an authorized copy of the USDA Forest Service NLCD Tree Canopy Cover v2025-6 files. The Forest Service Raster Gateway page (https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/index.php#currentdata) is authoritative for the data and its metadata. The GeoTIFFs were not modified. They are cloud-optimized GeoTIFFs and keep the producer's embedded color palette. This catalog adds one item per year and region, with metadata generated by Portolan. License: the producer's file metadata states that the Forest Service waives copyright through CC0.\r\nThere is no DOI for the dataset and the producer publishes no recommended citation. Documentation from the producer's page: [Mapping Methods Report v2025-6](https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/docs/TCC_v2025-6_Methods.pdf), [Fact Sheet](https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/docs/TCC_Fact_Sheet_2024.pdf), [Investigation of LiDAR Data for National Applications](https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/docs/Investigation%20of%20LiDAR%20Data%20for%20National%20Applications.pdf), and the [NLCD TCC peer-reviewed paper](https://doi.org/10.1016/j.srs.2025.100301).\r\n\r\n\r\n## Attribution\r\n\r\nUSDA Forest Service\r\n\r\n## License\r\n\r\n[CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\r\n\r\n## Contact\r\n\r\nLila Leatherman <lleatherman@redcastleresources.com>\r\n\r\n---\r\n\r\n*Generated by [Portolan](https://github.com/portolan-sdi/portolan-cli) from STAC metadata and .portolan/metadata.yaml*\r\n",
+  "_review": [
+    "extent.temporal: None (probe sample) widened to ['1985-01-01T00:00:00Z', '2025-01-01T00:00:00Z'] using README-stated coverage ['1985', '2025']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-14T10:49:09+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
