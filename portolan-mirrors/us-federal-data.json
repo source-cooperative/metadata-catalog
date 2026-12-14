@@ -1,16 +1,5949 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "us-federal-data",
-  "title": "United States Federal Data Portolan Catalog",
-  "description": "Cloud-native mirrors of open data from US federal agencies: employment and wages, county economies, power plants, community health, disaster declarations, colleges, mines, national parks, airports, ports, military installations, and freight flows. Will likely expand with more data.",
-  "keywords": [],
-  "created_at": "2026-12-04T15:36:38.425Z",
-  "updated_at": "2026-12-04T15:36:38.425Z",
-  "visibility": "public",
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/us-federal-data",
+  "title": "US Federal Data",
+  "description": "A collection of cloud-native mirrors of statistical and geospatial datasets published by US federal agencies, organized into themed sub-catalogs covering economy, energy and minerals, health, hazards, education, public lands, transport and defense. Each collection provides Parquet or GeoParquet data, PMTiles archives and map styles.",
+  "keywords": [
+    "administrative-boundaries",
+    "geoparquet",
+    "pmtiles",
+    "demographics",
+    "points-of-interest",
+    "emergency-management",
+    "census"
+  ],
+  "providers": [
+    {
+      "name": "Bureau of Labor Statistics",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Bureau of Economic Analysis",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Energy Information Administration",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Mine Safety and Health Administration",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Centers for Disease Control and Prevention",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Federal Emergency Management Agency",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "National Center for Education Statistics",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "National Park Service",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Federal Aviation Administration",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "US Army Corps of Engineers",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Bureau of Transportation Statistics",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Oak Ridge National Laboratory",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Federal Highway Administration",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Department of Defense",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "DISDI Program",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/us-federal-data"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.2311013,
+          -14.601813,
+          179.859681,
+          71.439786
+        ],
+        [
+          -179.231086,
+          17.623468,
+          179.859681,
+          71.439786
+        ],
+        [
+          -171.7124,
+          17.714686,
+          -64.783627,
+          71.292
+        ],
+        [
+          -179.231086,
+          18.86546,
+          179.859681,
+          71.439786
+        ],
+        [
+          -179.2311013,
+          -14.3316622,
+          179.8596657,
+          71.4397857
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1891-01-01T00:00:00Z",
+          "2026-12-31T23:59:59Z"
+        ],
+        [
+          "1969-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ],
+        [
+          "1891-01-01T00:00:00Z",
+          "2026-12-31T23:59:59Z"
+        ],
+        [
+          "2017-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "item_count": 28838459
+  },
+  "assets": {
+    "economy/bea_regional_accounts": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/economy/bea_regional_accounts/",
+      "type": "application/x-parquet",
+      "title": "economy/bea_regional_accounts",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] Census GEOID for county, state or region"
+        },
+        {
+          "name": "geo_name",
+          "type": "VARCHAR",
+          "description": "[placename] Name of the county, state or region"
+        },
+        {
+          "name": "geo_level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "line_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "naics_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "value_suppressed_reason",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "population",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "personal_income_total",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "per_capita_personal_income",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "gdp_total",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "gdp_per_capita",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "real_gdp_2025",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "real_gdp_2020",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "real_gdp_cagr_5yr",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dividends_interest_rent_share",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "transfer_receipts_share",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "largest_industry_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "largest_industry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NAMELSAD",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4269')",
+          "description": "[geometry] Multipolygon boundary in a joined copy"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "bea_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bea_geo_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tiger_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tiger_name",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "4 files sampled for this table"
+    },
+    "economy/bea_regional_accounts/versions/2026-12-02": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/economy/bea_regional_accounts/versions/2026-12-02/",
+      "type": "application/x-parquet",
+      "title": "economy/bea_regional_accounts/versions/2026-12-02",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geo_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geo_level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "line_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "naics_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "value_suppressed_reason",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "population",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "personal_income_total",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "per_capita_personal_income",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "gdp_total",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "gdp_per_capita",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "real_gdp_2025",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "real_gdp_2020",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "real_gdp_cagr_5yr",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dividends_interest_rent_share",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "transfer_receipts_share",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "largest_industry_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "largest_industry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NAMELSAD",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4269')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "bea_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bea_geo_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tiger_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tiger_name",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "4 files sampled for this table"
+    },
+    "economy/qcew_county": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/economy/qcew_county/",
+      "type": "application/x-parquet",
+      "title": "economy/qcew_county",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "area_title",
+          "type": "VARCHAR",
+          "description": "[placename] County name"
+        },
+        {
+          "name": "establishments",
+          "type": "BIGINT"
+        },
+        {
+          "name": "employment",
+          "type": "BIGINT"
+        },
+        {
+          "name": "total_wages",
+          "type": "BIGINT"
+        },
+        {
+          "name": "avg_weekly_wage",
+          "type": "BIGINT"
+        },
+        {
+          "name": "avg_annual_pay",
+          "type": "BIGINT"
+        },
+        {
+          "name": "value_suppressed",
+          "type": "\"NULL\"|VARCHAR"
+        },
+        {
+          "name": "public_employment",
+          "type": "BIGINT"
+        },
+        {
+          "name": "any_suppressed",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "public_share_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "sector_suppressed_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dominant_sector_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dominant_sector_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dominant_sector_lq",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "employment_5yr_ago",
+          "type": "BIGINT"
+        },
+        {
+          "name": "emp_5yr_pct_change",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT|INTEGER"
+        },
+        {
+          "name": "NAMELSAD",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4269')",
+          "description": "[geometry] County boundary geometry in a joined copy"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "agglvl_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "agglvl_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "own_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "own_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "industry_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "industry_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lq_establishments",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lq_employment",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lq_total_wages",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lq_avg_annual_pay",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lq_suppressed",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "emp_change",
+          "type": "BIGINT"
+        },
+        {
+          "name": "emp_pct_change",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "avg_annual_pay_change",
+          "type": "BIGINT"
+        },
+        {
+          "name": "avg_annual_pay_pct_change",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "oty_suppressed",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "12 files sampled for this table"
+    },
+    "energy/eia860m_generators": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/energy/eia860m_generators/eia860m_generators.parquet",
+      "type": "application/x-parquet",
+      "title": "eia860m_generators.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "entity_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "entity_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "plant_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "plant_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "plant_state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the power plant"
+        },
+        {
+          "name": "county",
+          "type": "VARCHAR",
+          "description": "[placename] County of the power plant"
+        },
+        {
+          "name": "balancing_authority_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sector",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "generator_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nameplate_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "net_summer_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "net_winter_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "nameplate_energy_capacity_mwh",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dc_net_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "technology",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "energy_source_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "energy_source_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "prime_mover_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "prime_mover_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "operating_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "operating_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_operation_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_operation_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "retirement_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "retirement_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_retirement_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_retirement_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "planned_derate_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_derate_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_derate_of_summer_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "planned_uprate_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_uprate_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_uprate_of_summer_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "planned_repower_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_repower_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "other_modification_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "other_modification_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Point location of the plant"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 40194
+    },
+    "energy/eia860m_generators/versions/2026-10": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/energy/eia860m_generators/versions/2026-10/eia860m_generators.parquet",
+      "type": "application/x-parquet",
+      "title": "eia860m_generators.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "entity_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "entity_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "plant_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "plant_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "plant_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "balancing_authority_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sector",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "generator_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nameplate_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "net_summer_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "net_winter_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "nameplate_energy_capacity_mwh",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dc_net_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "technology",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "energy_source_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "energy_source_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "prime_mover_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "prime_mover_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "operating_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "operating_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_operation_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_operation_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "retirement_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "retirement_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_retirement_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_retirement_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "planned_derate_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_derate_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_derate_of_summer_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "planned_uprate_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_uprate_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_uprate_of_summer_capacity_mw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "planned_repower_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "planned_repower_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "other_modification_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "other_modification_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 40194
+    },
+    "energy/msha_mines": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/energy/msha_mines/",
+      "type": "application/x-parquet",
+      "title": "energy/msha_mines",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "mine_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_mine_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "coal_metal_ind",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_mine_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_mine_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_status_dt",
+          "type": "DATE"
+        },
+        {
+          "name": "current_controller_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_controller_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_operator_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_operator_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the mine"
+        },
+        {
+          "name": "bom_state_cd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fips_cnty_cd",
+          "type": "VARCHAR",
+          "description": "[admin_code] County FIPS code"
+        },
+        {
+          "name": "fips_cnty_nm",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cong_dist_cd",
+          "type": "BIGINT"
+        },
+        {
+          "name": "company_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_controller_begin_dt",
+          "type": "DATE"
+        },
+        {
+          "name": "district",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "office_cd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "office_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "primary_sic_cd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "primary_sic",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "primary_sic_cd_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "primary_sic_cd_sfx",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "secondary_sic_cd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "secondary_sic",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "secondary_sic_cd_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "secondary_sic_cd_sfx",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "primary_canvass_cd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "primary_canvass",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "secondary_canvass_cd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "secondary_canvass",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_103i",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_103i_dt",
+          "type": "DATE"
+        },
+        {
+          "name": "portable_operation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "portable_fips_st_cd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "days_per_week",
+          "type": "BIGINT"
+        },
+        {
+          "name": "hours_per_shift",
+          "type": "BIGINT"
+        },
+        {
+          "name": "prod_shifts_per_day",
+          "type": "BIGINT"
+        },
+        {
+          "name": "maint_shifts_per_day",
+          "type": "BIGINT"
+        },
+        {
+          "name": "no_employees",
+          "type": "BIGINT"
+        },
+        {
+          "name": "part48_training",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "avg_mine_height",
+          "type": "BIGINT"
+        },
+        {
+          "name": "mine_gas_category_cd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "methane_liberation",
+          "type": "BIGINT"
+        },
+        {
+          "name": "no_producing_pits",
+          "type": "BIGINT"
+        },
+        {
+          "name": "no_nonproducing_pits",
+          "type": "BIGINT"
+        },
+        {
+          "name": "no_tailing_ponds",
+          "type": "BIGINT"
+        },
+        {
+          "name": "pillar_recovery_used",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "highwall_miner_used",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "multiple_pits",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "miners_rep_ind",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "safety_committee_ind",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "miles_from_office",
+          "type": "BIGINT"
+        },
+        {
+          "name": "directions_to_mine",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nearest_town",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "commodity_group",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "latest_quarter_avg_employees",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "latest_year_coal_tons",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "violation_rate_per_200k_hours",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Point location of the mine"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "state_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] State GEOID"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "latest_quarter_hours_worked",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "latest_quarter_coal_tons",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "hours_worked_trailing",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "accidents_total",
+          "type": "BIGINT"
+        },
+        {
+          "name": "fatalities_total",
+          "type": "BIGINT"
+        },
+        {
+          "name": "injuries_total",
+          "type": "BIGINT"
+        },
+        {
+          "name": "accidents_trailing",
+          "type": "BIGINT"
+        },
+        {
+          "name": "injuries_trailing",
+          "type": "BIGINT"
+        },
+        {
+          "name": "violations_total",
+          "type": "BIGINT"
+        },
+        {
+          "name": "violations_sig_sub_total",
+          "type": "BIGINT"
+        },
+        {
+          "name": "violations_trailing",
+          "type": "BIGINT"
+        },
+        {
+          "name": "injury_rate_per_200k_hours",
+          "type": "DOUBLE"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    "health/places_county": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/health/places_county/",
+      "type": "application/x-parquet",
+      "title": "health/places_county",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "state_abbr",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_name",
+          "type": "VARCHAR",
+          "description": "[placename] County name"
+        },
+        {
+          "name": "total_population",
+          "type": "BIGINT"
+        },
+        {
+          "name": "total_population_18plus",
+          "type": "BIGINT"
+        },
+        {
+          "name": "access2_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "access2_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "access2_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "access2_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arthritis_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "arthritis_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arthritis_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "arthritis_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "binge_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "binge_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "binge_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "binge_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bphigh_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bphigh_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bphigh_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bphigh_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bpmed_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bpmed_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bpmed_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bpmed_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cancer_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cancer_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cancer_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cancer_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "casthma_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "casthma_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "casthma_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "casthma_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "chd_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "chd_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "chd_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "chd_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "checkup_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "checkup_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "checkup_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "checkup_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cholscreen_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cholscreen_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cholscreen_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cholscreen_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "colon_screen_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "colon_screen_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "colon_screen_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "colon_screen_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "copd_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "copd_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "copd_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "copd_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "csmoking_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "csmoking_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "csmoking_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "csmoking_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dental_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dental_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dental_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dental_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "depression_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "depression_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "depression_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "depression_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "diabetes_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "diabetes_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "diabetes_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "diabetes_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ghlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ghlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ghlth_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ghlth_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "highchol_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "highchol_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "highchol_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "highchol_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lpa_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lpa_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lpa_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lpa_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mammouse_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mammouse_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mammouse_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mammouse_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mhlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mhlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mhlth_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mhlth_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obesity_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "obesity_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obesity_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "obesity_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "phlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "phlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "phlth_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "phlth_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sleep_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "sleep_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sleep_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "sleep_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stroke_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "stroke_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stroke_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "stroke_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "teethlost_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "teethlost_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "teethlost_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "teethlost_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hearing_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "hearing_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hearing_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "hearing_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vision_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "vision_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vision_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "vision_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cognition_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cognition_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cognition_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cognition_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mobility_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mobility_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mobility_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mobility_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "selfcare_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "selfcare_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "selfcare_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "selfcare_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indeplive_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "indeplive_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indeplive_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "indeplive_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "disability_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "disability_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "disability_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "disability_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "loneliness_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "loneliness_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "loneliness_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "loneliness_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodstamp_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodstamp_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodstamp_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodstamp_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodinsecu_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodinsecu_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodinsecu_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodinsecu_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "housinsecu_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "housinsecu_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "housinsecu_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "housinsecu_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "shututility_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "shututility_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "shututility_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "shututility_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lacktrpt_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lacktrpt_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lacktrpt_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lacktrpt_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "emotionspt_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "emotionspt_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "emotionspt_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "emotionspt_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "point_lon",
+          "type": "DOUBLE",
+          "description": "[latlon] Longitude of the county point"
+        },
+        {
+          "name": "point_lat",
+          "type": "DOUBLE",
+          "description": "[latlon] Latitude of the county point"
+        },
+        {
+          "name": "ci_width",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "NAMELSAD",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4269')",
+          "description": "[geometry] County boundary geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "health/places_place": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/health/places_place/",
+      "type": "application/x-parquet",
+      "title": "health/places_place",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] Place GEOID"
+        },
+        {
+          "name": "state_abbr",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "place_name",
+          "type": "VARCHAR",
+          "description": "[placename] Incorporated or census-designated place name"
+        },
+        {
+          "name": "total_population",
+          "type": "BIGINT"
+        },
+        {
+          "name": "total_population_18plus",
+          "type": "BIGINT"
+        },
+        {
+          "name": "access2_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "access2_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "access2_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "access2_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arthritis_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "arthritis_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arthritis_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "arthritis_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "binge_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "binge_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "binge_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "binge_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bphigh_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bphigh_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bphigh_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bphigh_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bpmed_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bpmed_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bpmed_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bpmed_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cancer_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cancer_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cancer_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cancer_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "casthma_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "casthma_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "casthma_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "casthma_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "chd_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "chd_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "chd_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "chd_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "checkup_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "checkup_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "checkup_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "checkup_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cholscreen_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cholscreen_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cholscreen_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cholscreen_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "colon_screen_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "colon_screen_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "colon_screen_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "colon_screen_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "copd_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "copd_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "copd_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "copd_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "csmoking_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "csmoking_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "csmoking_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "csmoking_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dental_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dental_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dental_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dental_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "depression_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "depression_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "depression_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "depression_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "diabetes_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "diabetes_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "diabetes_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "diabetes_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ghlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ghlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ghlth_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ghlth_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "highchol_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "highchol_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "highchol_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "highchol_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lpa_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lpa_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lpa_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lpa_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mammouse_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mammouse_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mammouse_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mammouse_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mhlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mhlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mhlth_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mhlth_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obesity_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "obesity_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obesity_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "obesity_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "phlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "phlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "phlth_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "phlth_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sleep_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "sleep_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sleep_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "sleep_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stroke_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "stroke_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stroke_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "stroke_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "teethlost_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "teethlost_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "teethlost_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "teethlost_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hearing_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "hearing_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hearing_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "hearing_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vision_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "vision_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vision_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "vision_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cognition_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cognition_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cognition_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cognition_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mobility_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mobility_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mobility_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mobility_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "selfcare_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "selfcare_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "selfcare_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "selfcare_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indeplive_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "indeplive_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indeplive_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "indeplive_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "disability_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "disability_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "disability_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "disability_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "loneliness_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "loneliness_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "loneliness_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "loneliness_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodstamp_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodstamp_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodstamp_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodstamp_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodinsecu_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodinsecu_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodinsecu_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodinsecu_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "housinsecu_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "housinsecu_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "housinsecu_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "housinsecu_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "shututility_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "shututility_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "shututility_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "shututility_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lacktrpt_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lacktrpt_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lacktrpt_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lacktrpt_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "emotionspt_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "emotionspt_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "emotionspt_adjprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "emotionspt_adj95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "point_lon",
+          "type": "DOUBLE",
+          "description": "[latlon] Longitude of the place point"
+        },
+        {
+          "name": "point_lat",
+          "type": "DOUBLE",
+          "description": "[latlon] Latitude of the place point"
+        },
+        {
+          "name": "ci_width",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Point geometry for maps"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "health/places_tract": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/health/places_tract/",
+      "type": "application/x-parquet",
+      "title": "health/places_tract",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] Census tract GEOID"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID of the tract"
+        },
+        {
+          "name": "state_abbr",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_name",
+          "type": "VARCHAR",
+          "description": "[placename] County name"
+        },
+        {
+          "name": "total_population",
+          "type": "BIGINT"
+        },
+        {
+          "name": "total_population_18plus",
+          "type": "BIGINT"
+        },
+        {
+          "name": "access2_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "access2_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arthritis_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "arthritis_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "binge_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "binge_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bphigh_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bphigh_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bpmed_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bpmed_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cancer_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cancer_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "casthma_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "casthma_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "chd_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "chd_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "checkup_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "checkup_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cholscreen_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cholscreen_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "colon_screen_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "colon_screen_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "copd_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "copd_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "csmoking_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "csmoking_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dental_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dental_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "depression_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "depression_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "diabetes_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "diabetes_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ghlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ghlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "highchol_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "highchol_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lpa_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lpa_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mammouse_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mammouse_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mhlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mhlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obesity_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "obesity_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "phlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "phlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sleep_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "sleep_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stroke_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "stroke_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "teethlost_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "teethlost_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hearing_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "hearing_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vision_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "vision_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cognition_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cognition_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mobility_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mobility_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "selfcare_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "selfcare_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indeplive_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "indeplive_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "disability_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "disability_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "loneliness_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "loneliness_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodstamp_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodstamp_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodinsecu_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodinsecu_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "housinsecu_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "housinsecu_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "shututility_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "shututility_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lacktrpt_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lacktrpt_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "emotionspt_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "emotionspt_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "point_lon",
+          "type": "DOUBLE",
+          "description": "[latlon] Longitude of the tract point"
+        },
+        {
+          "name": "point_lat",
+          "type": "DOUBLE",
+          "description": "[latlon] Latitude of the tract point"
+        },
+        {
+          "name": "ci_width",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "health/places_zcta": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/health/places_zcta/",
+      "type": "application/x-parquet",
+      "title": "health/places_zcta",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "geoid",
+          "type": "VARCHAR",
+          "description": "[zipcode] ZIP Code Tabulation Area code"
+        },
+        {
+          "name": "total_population",
+          "type": "BIGINT"
+        },
+        {
+          "name": "total_population_18plus",
+          "type": "BIGINT"
+        },
+        {
+          "name": "access2_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "access2_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arthritis_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "arthritis_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "binge_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "binge_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bphigh_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bphigh_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bpmed_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bpmed_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cancer_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cancer_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "casthma_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "casthma_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "chd_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "chd_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "checkup_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "checkup_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cholscreen_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cholscreen_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "colon_screen_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "colon_screen_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "copd_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "copd_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "csmoking_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "csmoking_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dental_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dental_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "depression_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "depression_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "diabetes_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "diabetes_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ghlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ghlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "highchol_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "highchol_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lpa_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lpa_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mammouse_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mammouse_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mhlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mhlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obesity_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "obesity_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "phlth_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "phlth_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sleep_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "sleep_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stroke_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "stroke_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "teethlost_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "teethlost_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hearing_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "hearing_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "vision_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "vision_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cognition_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cognition_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mobility_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mobility_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "selfcare_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "selfcare_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "indeplive_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "indeplive_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "disability_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "disability_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "loneliness_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "loneliness_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodstamp_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodstamp_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "foodinsecu_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "foodinsecu_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "housinsecu_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "housinsecu_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "shututility_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "shututility_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lacktrpt_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "lacktrpt_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "emotionspt_crudeprev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "emotionspt_crude95ci",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "point_lon",
+          "type": "DOUBLE",
+          "description": "[latlon] Longitude of the ZCTA point"
+        },
+        {
+          "name": "point_lat",
+          "type": "DOUBLE",
+          "description": "[latlon] Latitude of the ZCTA point"
+        },
+        {
+          "name": "ci_width",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Point geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "transport/faa_airports": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/transport/faa_airports/",
+      "type": "application/x-parquet",
+      "title": "transport/faa_airports",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "locid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "icao_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "airport_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR",
+          "description": "[placename] City of the airport"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the airport"
+        },
+        {
+          "name": "county_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "region_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "service_level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hub_class",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "enplanements",
+          "type": "BIGINT"
+        },
+        {
+          "name": "enplanements_prior_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "enplanements_pct_change",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "cargo_landed_weight_lbs",
+          "type": "BIGINT"
+        },
+        {
+          "name": "cargo_landed_weight_prior_lbs",
+          "type": "BIGINT"
+        },
+        {
+          "name": "cargo_pct_change",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "is_cargo_airport",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "site_type_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ownership_type_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "facility_use_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "elevation_ft",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "far_139_type_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "far_139_carrier_ser_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "activation_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arpt_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nasr_eff_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "state_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Airport point location"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "transport/faf5_flows": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/transport/faf5_flows/",
+      "type": "application/x-parquet",
+      "title": "transport/faf5_flows",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "dms_orig",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dms_dest",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tons",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dominant_mode",
+          "type": "INTEGER"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Linestring between zones"
+        },
+        {
+          "name": "dominant_mode_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "orig_zone_name",
+          "type": "VARCHAR",
+          "description": "[placename] Origin FAF zone name"
+        },
+        {
+          "name": "dest_zone_name",
+          "type": "VARCHAR",
+          "description": "[placename] Destination FAF zone name"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT|INTEGER"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "fr_orig",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fr_dest",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sctg2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sctg2_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dms_mode",
+          "type": "INTEGER"
+        },
+        {
+          "name": "dms_mode_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fr_inmode",
+          "type": "INTEGER"
+        },
+        {
+          "name": "fr_inmode_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fr_outmode",
+          "type": "INTEGER"
+        },
+        {
+          "name": "fr_outmode_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "trade_type",
+          "type": "INTEGER"
+        },
+        {
+          "name": "trade_type_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dist_band",
+          "type": "INTEGER"
+        },
+        {
+          "name": "dist_band_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tmiles",
+          "type": "DOUBLE"
+        }
+      ],
+      "description": "6 files sampled for this table"
+    },
+    "transport/faf5_flows/versions/7.1": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/transport/faf5_flows/versions/7.1/",
+      "type": "application/x-parquet",
+      "title": "transport/faf5_flows/versions/7.1",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "dms_orig",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dms_dest",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tons",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dominant_mode",
+          "type": "INTEGER"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "dominant_mode_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "orig_zone_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dest_zone_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "transport/faf5_network/versions/7.1": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/transport/faf5_network/versions/7.1/faf5_network.parquet",
+      "type": "application/x-parquet",
+      "title": "faf5_network.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "link_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "length_miles",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "direction",
+          "type": "INTEGER"
+        },
+        {
+          "name": "road_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sign_route",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "class_code",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "class_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_fips",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_fips",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "faf_zone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "faf_zone_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "functional_class",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "facility_type",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "nhs_code",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "strahnet_code",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "truck_restriction",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ab_lanes",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ba_lanes",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "speed_limit",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "toll_type",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ab_tons_2017",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ba_tons_2017",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tot_tons_2017",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ab_trips_2017",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ba_trips_2017",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tot_trips_2017",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ab_tons_2022",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ba_tons_2022",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tot_tons_2022",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ab_trips_2022",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ba_trips_2022",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tot_trips_2022",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ab_tons_2050",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ba_tons_2050",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tot_tons_2050",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ab_trips_2050",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ba_trips_2050",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tot_trips_2050",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tonnage_growth_2017_2050",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 487394
+    },
+    "transport/faf5_zones": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/transport/faf5_zones/",
+      "type": "application/x-parquet",
+      "title": "transport/faf5_zones",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "faf_zone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "faf_zone_name",
+          "type": "VARCHAR",
+          "description": "[placename] FAF zone name"
+        },
+        {
+          "name": "faf_zone_name_short",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cfs_area_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sample_county_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "land_area_sqm",
+          "type": "BIGINT"
+        },
+        {
+          "name": "water_area_sqm",
+          "type": "BIGINT"
+        },
+        {
+          "name": "intptlat",
+          "type": "DOUBLE",
+          "description": "[latlon] Internal point latitude"
+        },
+        {
+          "name": "intptlon",
+          "type": "DOUBLE",
+          "description": "[latlon] Internal point longitude"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Zone polygon"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID in the crosswalk"
+        },
+        {
+          "name": "county_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "crosswalk_source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "coverage_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "outbound_value_latest",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "outbound_tons_latest",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "outbound_value_2050",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dominant_commodity_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dominant_commodity_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "growth_pct_2050",
+          "type": "DOUBLE"
+        }
+      ],
+      "description": "4 files sampled for this table"
+    },
+    "transport/faf5_zones/versions/7.1": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/transport/faf5_zones/versions/7.1/",
+      "type": "application/x-parquet",
+      "title": "transport/faf5_zones/versions/7.1",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "faf_zone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "faf_zone_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "faf_zone_name_short",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cfs_area_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sample_county_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "land_area_sqm",
+          "type": "BIGINT"
+        },
+        {
+          "name": "water_area_sqm",
+          "type": "BIGINT"
+        },
+        {
+          "name": "intptlat",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "intptlon",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "crosswalk_source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "coverage_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "outbound_value_latest",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "outbound_tons_latest",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "outbound_value_2050",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "dominant_commodity_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dominant_commodity_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "growth_pct_2050",
+          "type": "DOUBLE"
+        }
+      ],
+      "description": "4 files sampled for this table"
+    },
+    "transport/usace_ports": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/transport/usace_ports/usace_ports.parquet",
+      "type": "application/x-parquet",
+      "title": "usace_ports.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "port_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "port_name",
+          "type": "VARCHAR",
+          "description": "[placename] Port name"
+        },
+        {
+          "name": "port_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the port"
+        },
+        {
+          "name": "rank",
+          "type": "BIGINT"
+        },
+        {
+          "name": "total_tons",
+          "type": "BIGINT"
+        },
+        {
+          "name": "foreign_tons",
+          "type": "BIGINT"
+        },
+        {
+          "name": "domestic_tons",
+          "type": "BIGINT"
+        },
+        {
+          "name": "import_tons",
+          "type": "BIGINT"
+        },
+        {
+          "name": "export_tons",
+          "type": "BIGINT"
+        },
+        {
+          "name": "net_export_share",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "state_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Port point location"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 150
+    },
+    "defense/mirta_boundaries": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/defense/mirta_boundaries/mirta_boundaries.parquet",
+      "type": "application/x-parquet",
+      "title": "mirta_boundaries.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "source_object_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "site_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "feature_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "component_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "component",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "operational_status_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "operational_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_joint_base",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_firrma_site",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_cui",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "area_km2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the site"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Site boundary geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 825
+    },
+    "defense/mirta_installations": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/defense/mirta_installations/mirta_installations.parquet",
+      "type": "application/x-parquet",
+      "title": "mirta_installations.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "source_object_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "site_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "feature_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "component_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "component",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "operational_status_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "operational_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_joint_base",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_firrma_site",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_cui",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the installation"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "state_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Installation point location"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 737
+    },
+    "defense/mirta_ranges": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/defense/mirta_ranges/mirta_ranges.parquet",
+      "type": "application/x-parquet",
+      "title": "mirta_ranges.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "source_object_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "site_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "feature_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "component_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "component",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "operational_status_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "operational_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_joint_base",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_firrma_site",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_cui",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "area_km2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the range"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Range boundary polygon"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 825
+    },
+    "education/ipeds_institutions": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/education/ipeds_institutions/ipeds_institutions.parquet",
+      "type": "application/x-parquet",
+      "title": "ipeds_institutions.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "unitid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "institution_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "alias",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR",
+          "description": "[placename] City of the institution"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the institution"
+        },
+        {
+          "name": "zip",
+          "type": "VARCHAR",
+          "description": "[zipcode] Institution ZIP code"
+        },
+        {
+          "name": "website",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "opeid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "opeflag_code",
+          "type": "BIGINT"
+        },
+        {
+          "name": "opeflag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_iv_participant",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "sector_code",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sector",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "control_code",
+          "type": "BIGINT"
+        },
+        {
+          "name": "control",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "iclevel_code",
+          "type": "BIGINT"
+        },
+        {
+          "name": "iclevel",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "locale_code",
+          "type": "BIGINT"
+        },
+        {
+          "name": "locale",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "inst_size_code",
+          "type": "BIGINT"
+        },
+        {
+          "name": "inst_size",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "carnegie_basic_2021_code",
+          "type": "BIGINT"
+        },
+        {
+          "name": "carnegie_basic_2021",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "carnegie_research_tier",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hbcu",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "tribal_college",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_active_cycle",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "cbsa_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cbsa_type_code",
+          "type": "BIGINT"
+        },
+        {
+          "name": "cbsa_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_fips_ipeds",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_name_ipeds",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "enrollment_12mo_total",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_12mo_undergrad",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_12mo_grad",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_12mo_total_5yr_prior",
+          "type": "INTEGER"
+        },
+        {
+          "name": "grad_cohort_level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grad_cohort_entry_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "grad_cohort_adjusted",
+          "type": "INTEGER"
+        },
+        {
+          "name": "grad_cohort_completers_150pct",
+          "type": "INTEGER"
+        },
+        {
+          "name": "grad_rate_150pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "completions_associate",
+          "type": "INTEGER"
+        },
+        {
+          "name": "completions_bachelor",
+          "type": "INTEGER"
+        },
+        {
+          "name": "completions_certificate",
+          "type": "INTEGER"
+        },
+        {
+          "name": "completions_doctor",
+          "type": "INTEGER"
+        },
+        {
+          "name": "completions_master",
+          "type": "INTEGER"
+        },
+        {
+          "name": "completions_total",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_12mo_change_5yr_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Institution point location"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "state_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 6072
+    },
+    "education/private_schools": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/education/private_schools/private_schools.parquet",
+      "type": "application/x-parquet",
+      "title": "private_schools.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "ppin",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "school_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mailing_address",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mailing_city",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mailing_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mailing_zip",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "location_address",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "location_city",
+          "type": "VARCHAR",
+          "description": "[placename] City of the school"
+        },
+        {
+          "name": "location_state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the school"
+        },
+        {
+          "name": "location_zip",
+          "type": "VARCHAR",
+          "description": "[zipcode] School ZIP code"
+        },
+        {
+          "name": "state_fips",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_fips_pss",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_code_pss_source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_name_pss",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "congressional_district",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_leg_lower",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_leg_upper",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "region_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "locale_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "locale",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "community_type_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "community_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grade_lowest_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "grade_lowest",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grade_highest_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "grade_highest",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "level_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "level_4cat_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "level_4cat",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size_class_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "size_class",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "affiliation_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "affiliation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "orientation_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "orientation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "typology_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "typology",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "interview_method_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "interview_method",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "frame_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "frame",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "diocese_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "diocese",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "students_k12_ug",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_total",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_male",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_kindergarten",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_ungraded",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_prekindergarten",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_kindergarten",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_transitional_kindergarten",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_transitional_first",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g01",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g02",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g03",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g04",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g05",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g06",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g07",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g08",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g09",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g10",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g11",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g12",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_hispanic",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_white",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_black",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_asian",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_pacific_islander",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_american_indian_alaska_native",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_two_or_more_races",
+          "type": "INTEGER"
+        },
+        {
+          "name": "teachers_fte",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "teachers_headcount",
+          "type": "INTEGER"
+        },
+        {
+          "name": "student_teacher_ratio",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "school_day_hours",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "final_weight",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] School point location"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "state_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 22510
+    },
+    "education/public_schools": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/education/public_schools/public_schools.parquet",
+      "type": "application/x-parquet",
+      "title": "public_schools.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "ncessch",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "leaid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "st_leaid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "school_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "agency_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "survey_year",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "street",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "street_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR",
+          "description": "[placename] City of the school"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the school"
+        },
+        {
+          "name": "zip",
+          "type": "VARCHAR",
+          "description": "[zipcode] School ZIP code"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "school_level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "school_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "status_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "virtual_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_charter",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "grade_lowest_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grade_highest_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grade_lowest",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grade_highest",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grade_span",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "locale_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "locale",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_name_ccd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_fips_ccd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "enrollment_total",
+          "type": "INTEGER"
+        },
+        {
+          "name": "students_total",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_male",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_female",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_missing_reason",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "enrollment_pk",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_kg",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g01",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g02",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g03",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g04",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g05",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g06",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g07",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g08",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g09",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g10",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g11",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g12",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_g13",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_ungraded",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_adult_education",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_american_indian_alaska_native",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_asian",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_black",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_hispanic",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_pacific_islander",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_two_or_more_races",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_white",
+          "type": "INTEGER"
+        },
+        {
+          "name": "teachers_fte",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "student_teacher_ratio",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "frl_eligible",
+          "type": "INTEGER"
+        },
+        {
+          "name": "free_lunch_eligible",
+          "type": "INTEGER"
+        },
+        {
+          "name": "reduced_price_lunch_eligible",
+          "type": "INTEGER"
+        },
+        {
+          "name": "direct_certification",
+          "type": "INTEGER"
+        },
+        {
+          "name": "frl_missing_reason",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "frl_share_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] School point location"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "state_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 101110
+    },
+    "education/school_districts": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/education/school_districts/school_districts.parquet",
+      "type": "application/x-parquet",
+      "title": "school_districts.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] District boundary polygon"
+        },
+        {
+          "name": "leaid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "district_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_fips",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unsdlea",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "elsdlea",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "scsdlea",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sdadmlea",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "district_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grade_lowest_sdb",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grade_highest_sdb",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mtfcc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sdtyp",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "funcstat",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "land_area_m2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "water_area_m2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "land_area_km2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "internal_point_latitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Internal point latitude"
+        },
+        {
+          "name": "internal_point_longitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Internal point longitude"
+        },
+        {
+          "name": "geo_year",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "boundary_school_year",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "survey_year",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "st_leaid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "agency_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "street",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "street_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR",
+          "description": "[placename] City of the district office"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "zip",
+          "type": "VARCHAR",
+          "description": "[zipcode] District office ZIP code"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "agency_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grade_lowest_ccd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grade_highest_ccd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_name_ccd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_fips_ccd",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "agency_type_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "schools_operational",
+          "type": "INTEGER"
+        },
+        {
+          "name": "enrollment_total",
+          "type": "INTEGER"
+        },
+        {
+          "name": "teachers_fte",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "student_teacher_ratio",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "locale_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "locale",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "office_latitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "office_longitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "students_per_km2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 13368
+    },
+    "hazards/fema_disaster_declarations": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/hazards/fema_disaster_declarations/",
+      "type": "application/x-parquet",
+      "title": "hazards/fema_disaster_declarations",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "disaster_number",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "fema_declaration_string",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "declaration_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fips_state_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fips_county_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "place_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "designated_area",
+          "type": "VARCHAR",
+          "description": "[placename] Designated county or area"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "area_scope",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "declaration_date",
+          "type": "DATE"
+        },
+        {
+          "name": "fy_declared",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "incident_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "declaration_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tribal_request",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "ih_program_declared",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "ia_program_declared",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "pa_program_declared",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "hm_program_declared",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "incident_begin_date",
+          "type": "DATE"
+        },
+        {
+          "name": "incident_end_date",
+          "type": "DATE"
+        },
+        {
+          "name": "disaster_closeout_date",
+          "type": "DATE"
+        },
+        {
+          "name": "declaration_request_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "declaration_request_date",
+          "type": "DATE"
+        },
+        {
+          "name": "last_ia_filing_date",
+          "type": "DATE"
+        },
+        {
+          "name": "incident_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "region",
+          "type": "SMALLINT"
+        },
+        {
+          "name": "designated_incident_types",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "last_refresh",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "hash",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "declarations_total",
+          "type": "BIGINT"
+        },
+        {
+          "name": "declarations_total_excl_biological",
+          "type": "BIGINT"
+        },
+        {
+          "name": "declarations_since_2000",
+          "type": "BIGINT"
+        },
+        {
+          "name": "declarations_since_2000_excl_biological",
+          "type": "BIGINT"
+        },
+        {
+          "name": "declarations_last_12mo",
+          "type": "BIGINT"
+        },
+        {
+          "name": "declarations_last_12mo_excl_biological",
+          "type": "BIGINT"
+        },
+        {
+          "name": "last_declaration_date",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "last_declaration_date_excl_biological",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "years_since_last_declaration",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "years_since_last_declaration_excl_biological",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "most_frequent_incident_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "most_frequent_incident_type_excl_biological",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hurricanes_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "floods_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "NAMELSAD",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4269')",
+          "description": "[geometry] County boundary geometry in a joined copy"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "quirk",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tiger_geoid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tiger_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "note",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    },
+    "public-lands/nps_parks": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/public-lands/nps_parks/",
+      "type": "application/x-parquet",
+      "title": "public-lands/nps_parks",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "objectid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "area_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parkname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[placename] State of the park unit"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "date_edit",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "metadata_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "irma_reference",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "area_km2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "area_acres",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Park unit boundary polygon"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "county_geoid",
+          "type": "VARCHAR",
+          "description": "[admin_code] County GEOID"
+        },
+        {
+          "name": "county_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "overlap_area_km2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "overlap_share_of_unit",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "visits_latest_year",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "visits_baseline_year",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "visits_change_10yr_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "visits_per_km2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "peak_month",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "peak_month_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "recreation_visitors",
+          "type": "BIGINT"
+        },
+        {
+          "name": "non_recreation_visitors",
+          "type": "BIGINT"
+        }
+      ],
+      "description": "4 files sampled for this table"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/us-federal-data/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/us-federal-data",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/logo.svg",
+      "type": "image/svg+xml",
+      "title": "US Federal Data logo"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/catalog.json",
+      "type": "text/html",
+      "title": "Open in data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/us-federal-data",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/us-federal-data/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/us-federal-data",
+      "type": "text/html",
+      "title": "View on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/census/catalog/catalog.json",
+      "type": "application/json",
+      "title": "US Census TIGER/Line boundaries (geometry for GEOID-keyed tables)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-census-catalog/catalog.json",
+      "type": "application/json",
+      "title": "US Census statistics (ACS and 2020 Decennial)"
+    }
+  ],
   "disabled": false,
-  "featured": 0,
+  "created_at": "2026-12-04T15:36:38.425Z",
+  "account_id": "portolan-mirrors",
   "data_mode": null,
+  "objects_updated_at": "2026-12-09T11:50:16+00:00",
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -18,17 +5951,12 @@
       "prefix": "portolan-mirrors/us-federal-data/"
     }
   },
+  "featured": 0,
+  "product_id": "us-federal-data",
+  "visibility": "public",
+  "updated_at": "2026-12-04T15:36:38.425Z",
   "object_count": 294,
-  "objects_updated_at": "2026-12-09T11:50:16+00:00",
   "total_bytes": 1959743360,
-  "exts": {
-    "json": 114,
-    "parquet": 74,
-    "md": 54,
-    "pmtiles": 25,
-    "png": 18,
-    "svg": 9
-  },
   "ext_bytes": {
     "parquet": 1453938674,
     "pmtiles": 499949428,
@@ -37,11 +5965,22 @@
     "md": 498804,
     "svg": 4108
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
+  "exts": {
+    "json": 114,
+    "parquet": 74,
+    "md": 54,
+    "pmtiles": 25,
+    "png": 18,
+    "svg": 9
   },
-  "cataloged_at": "2026-12-14T00:57:36+00:00"
+  "readme": "## README.md\n# US Federal Data\n\n<!-- generated:nav:start -->\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/us-federal-data) \u00b7 [Report a problem](https://github.com/portolan-mirrors/us-federal-data/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/us-federal-data)\n<!-- generated:nav:end -->\n\nCloud-native mirrors of statistical and geospatial datasets that US federal\nagencies publish, organized into themed sub-catalogs. Each collection's\n`collection.json` lists a Parquet or [GeoParquet](https://geoparquet.org/)\ndata asset, a [PMTiles](https://docs.protomaps.com/pmtiles/) archive and\nnamed map styles. See [AGENTS.md](AGENTS.md) for the join keys, the\nsuppression columns and how to read a partitioned collection.\n\n## Sub-catalogs\n\nProducers are the `providers` that each collection's `collection.json`\nnames. Each source link is a `via` or `related` link from the same file.\n\n| Sub-catalog | Producers | Source |\n|---|---|---|\n| [Economy](economy/README.md) | Bureau of Labor Statistics, Bureau of Economic Analysis | [QCEW](https://www.bls.gov/cew/), [BEA Regional Economic Accounts](https://apps.bea.gov/regional/downloadzip.htm) |\n| [Energy and minerals](energy/README.md) | Energy Information Administration, Mine Safety and Health Administration | [EIA-860M](https://www.eia.gov/electricity/data/eia860m/), [MSHA open government data](https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp) |\n| [Health](health/README.md) | Centers for Disease Control and Prevention | [PLACES](https://www.cdc.gov/places/index.html) |\n| [Hazards](hazards/README.md) | Federal Emergency Management Agency | [OpenFEMA Disaster Declarations Summaries](https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2) |\n| [Education](education/README.md) | National Center for Education Statistics | [IPEDS](https://nces.ed.gov/ipeds/use-the-data), [Common Core of Data](https://nces.ed.gov/ccd/files.asp), [Private School Universe Survey](https://nces.ed.gov/surveys/pss/), [EDGE school district boundaries](https://nces.ed.gov/programs/edge/Geographic/DistrictBoundaries) |\n| [Public lands](public-lands/README.md) | National Park Service | [IRMA Stats](https://irma.nps.gov/Stats/) |\n| [Transport](transport/README.md) | Federal Aviation Administration, US Army Corps of Engineers, Bureau of Transportation Statistics, Oak Ridge National Laboratory, Federal Highway Administration | [FAA passenger boarding and all-cargo data](https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger), [NTAD Principal Ports](https://doi.org/10.21949/1522248), [FAF5](https://faf.ornl.gov/faf5/) |\n| [Defense](defense/README.md) | Department of Defense, DISDI Program | [MIRTA](https://www.acq.osd.mil/eie/imr/rpid/disdi/index.html) |\n\nThis catalog does not collect or survey anything. The builders in the\n[source repository](https://github.com/portolan-mirrors/us-federal-data)\nconvert formats, build geometry from source coordinates and join to Census\nboundaries. No agency named here endorses this mirror. Each collection\ngives its license in `collection.json` and its attribution in its README.\nThe catalog was proposed in\n[portolan-sdi/portolan-data#91](https://github.com/portolan-sdi/portolan-data/issues/91).\n\n## Collections\n\n`tools/lib/stac.py` in the source repository generates this table from the\ncatalog tree. It measures the geometry type from each data file, reads the\nrow count from `collection.json` and takes the description from the\ncollection's tagline.\n\n<!-- generated:collections-table:start -->\n| Collection | Geometry | Rows | Description | Browser |\n|---|---|---:|---|---|\n| [`defense/mirta_installations`](defense/mirta_installations/README.md) | point | 737 | Point locations of DoD installations, ranges and training areas, by service component, operational status and joint-base flag. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/defense/mirta_installations/collection.json) |\n| [`defense/mirta_ranges`](defense/mirta_ranges/README.md) | multipolygon, polygon | 825 | Boundary polygons of DoD installations, ranges and training areas, by service component, operational status and joint-base flag. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/defense/mirta_ranges/collection.json) |\n| [`economy/bea_regional_accounts`](economy/bea_regional_accounts/README.md) | none (multipolygon in a joined copy) | 13,831,898 | County, state and region GDP and personal income from BEA's regional accounts, reshaped from wide bulk tables into one long table. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/economy/bea_regional_accounts/collection.json) |\n| [`economy/qcew_county`](economy/qcew_county/README.md) | none (multipolygon in a joined copy) | 1,281,324 | County establishments, employment and wages by NAICS sector and ownership, from the annual averages of the BLS Quarterly Census of Employment and Wages. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/economy/qcew_county/collection.json) |\n| [`education/ipeds_institutions`](education/ipeds_institutions/README.md) | point | 6,072 | Postsecondary institutions in the IPEDS directory file, as points with sector, 12-month enrollment, completions and a graduation rate. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/education/ipeds_institutions/collection.json) |\n| [`education/private_schools`](education/private_schools/README.md) | point | 22,510 | Private schools in the NCES Private School Universe Survey public-use file, as points with affiliation, typology, level, grade range and enrollment. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/education/private_schools/collection.json) |\n| [`education/public_schools`](education/public_schools/README.md) | point | 101,110 | Public elementary and secondary schools in the current NCES Common Core of Data collection, as points with grade span, level, locale and enrollment. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/education/public_schools/collection.json) |\n| [`education/school_districts`](education/school_districts/README.md) | multipolygon, polygon | 13,368 | Public school district boundaries from NCES EDGE, with the Common Core of Data directory, enrollment and staff columns joined on the agency id. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/education/school_districts/collection.json) |\n| [`energy/eia860m_generators`](energy/eia860m_generators/README.md) | point | 40,194 | Generating units at US electric power plants with 1 megawatt or greater of combined nameplate capacity, from EIA's Preliminary Monthly Electric Generator Inventory. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/energy/eia860m_generators/collection.json) |\n| [`energy/msha_mines`](energy/msha_mines/README.md) | point | 92,144 | Coal and metal/non-metal mines from the Mine Safety and Health Administration's Mines data set, with employment, production, accident and violation figures rolled up per mine. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/energy/msha_mines/collection.json) |\n| [`hazards/fema_disaster_declarations`](hazards/fema_disaster_declarations/README.md) | none (multipolygon in a joined copy) | 70,699 | Federal disaster, emergency and fire-management declarations from FEMA's OpenFEMA Disaster Declarations Summaries, plus a derived county rollup keyed on GEOID that counts declarations with and without the Biological incident type. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/hazards/fema_disaster_declarations/collection.json) |\n| [`health/places_county`](health/places_county/README.md) | none (multipolygon in a joined copy) | 3,143 | Forty modeled chronic-disease, risk-behavior and health-outcome measures by county or county equivalent, with a copy joined to TIGER county geometry. Some measures have no estimate in some states. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/health/places_county/collection.json) |\n| [`health/places_place`](health/places_place/README.md) | none (point in a joined copy) | 29,923 | Forty modeled chronic-disease and health-outcome measures by incorporated or census-designated place, with a point copy for maps. Some measures have no estimate in some states. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/health/places_place/collection.json) |\n| [`health/places_tract`](health/places_tract/README.md) | none (point in a joined copy) | 83,522 | Forty modeled chronic-disease and health-outcome measures by census tract, with the county GEOID of each tract. Some measures have no estimate in some states. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/health/places_tract/collection.json) |\n| [`health/places_zcta`](health/places_zcta/README.md) | none (point in a joined copy) | 32,520 | Forty modeled chronic-disease and health-outcome measures by ZIP Code Tabulation Area. The table has no state column, and some measures have no estimate on many rows. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/health/places_zcta/collection.json) |\n| [`public-lands/nps_parks`](public-lands/nps_parks/README.md) | multipolygon, polygon | 437 | National Park Service unit boundaries from the Land Resources Division, with monthly recreation visits from NPS Visitor Use Statistics. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/public-lands/nps_parks/collection.json) |\n| [`transport/faa_airports`](transport/faa_airports/README.md) | point | 1,677 | US airports with FAA calendar-year enplanement and all-cargo landed-weight statistics, hub classification, joined to BTS NTAD locations. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/transport/faa_airports/collection.json) |\n| [`transport/faf5_flows`](transport/faf5_flows/README.md) | none (linestring in a joined copy) | 34,728,018 | Freight flows between FAF5 zones by commodity and mode: estimated tons, value and ton-miles for the base year, the annual years and the forecast years. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/transport/faf5_flows/collection.json) |\n| [`transport/faf5_network`](transport/faf5_network/README.md) | linestring, multilinestring | 487,394 | The FAF5 highway network links, with the assigned truck tons and trips of the assignment model years joined to each link. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/transport/faf5_network/collection.json) |\n| [`transport/faf5_zones`](transport/faf5_zones/README.md) | multipolygon, polygon | 132 | The domestic zones of the Freight Analysis Framework, version 5: the origin and destination areas of its freight flows, as polygons with a county crosswalk. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/transport/faf5_zones/collection.json) |\n| [`transport/usace_ports`](transport/usace_ports/README.md) | point | 150 | US ports of the USACE Principal Ports dataset in BTS NTAD, ranked by total tonnage, with domestic, foreign, import and export tonnage in short tons. | [Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/transport/usace_ports/collection.json) |\n<!-- generated:collections-table:end -->\n\n## Conventions\n\n[AGENTS.md](AGENTS.md) gives the detail for each of these.\n\n- **GEOID joins.** A collection with a `geoid` or `county_geoid` column\n  joins to\n  [us-census-tiger](https://parquetry.geomermaids.com/census/catalog/catalog.json)\n  boundaries and to\n  [us-census-catalog](https://data.source.coop/portolan-mirrors/us-census-catalog/catalog.json)\n  statistics.\n- **NULL means withheld.** Where BLS or BEA withholds a value, the economy\n  collections hold NULL and a separate column gives the reason. That\n  column has a different name in each collection. The other collections\n  have no such column.\n- **PMTiles and styles.** Each `collection.json` lists a PMTiles archive,\n  built with [tylertoo](https://github.com/geoparquet-io/tylertoo). It\n  lists each map style as an asset with the `style` role, and one style\n  also carries the `default` role.\n- **Copies with geometry.** A collection whose main table has no geometry\n  column lists extra data assets that carry geometry. The generated table\n  above marks these collections with \"in a joined copy\".\n\n## Quick start\n\n```sql\n-- US electric generators from EIA-860M, by technology and status.\nSELECT status, technology, count(*) AS n, round(sum(nameplate_capacity_mw)) AS mw\nFROM read_parquet('https://data.source.coop/portolan-mirrors/us-federal-data/energy/eia860m_generators/eia860m_generators.parquet')\nGROUP BY status, technology\nORDER BY mw DESC\nLIMIT 10;\n```\n\nSee [`energy/eia860m_generators`](energy/eia860m_generators/README.md) for\nmore queries. Read [AGENTS.md](AGENTS.md) before you query this catalog or\nany collection in it.\n",
+  "_review": [
+    "license: AI returned 'unknown' (README does not state a license). Verify with publisher before flipping to _state: reviewed.",
+    "providers: role [processor, host] for 'Portolan' is an AI guess \u2014 Assumed from the portolan-mirrors organization that builds and converts the mirrors; the README does not name Portolan's roles explicitly.. Verify before flipping to _state: reviewed.",
+    "summaries.item_count: parts overlap, so this is max(part), not the sum \u2014 economy/ 28838459, energy/ 245467, health/ 298216, transport/ 11193846. Sum them only once the parts are known to be disjoint."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-14T01:05:55+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
