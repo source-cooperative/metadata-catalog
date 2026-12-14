@@ -1,16 +1,153 @@
 {
   "schema_version": 1,
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "opendataphilly/odp-portolan",
+  "title": "OpenDataPhilly in Portolan",
+  "description": "A mirror of widely used OpenDataPhilly datasets, the open data portal for the Philadelphia region, published as cloud-native GeoParquet and PMTiles with STAC metadata. Collections cover topics such as property, zoning, licenses and inspections, public safety, 311 requests, boundaries, elections, transportation, and environment.",
+  "keywords": [
+    "geoparquet",
+    "pmtiles",
+    "administrative-boundaries",
+    "land-parcels",
+    "land-use",
+    "census",
+    "demographics",
+    "points-of-interest"
+  ],
+  "providers": [
+    {
+      "name": "City of Philadelphia",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "SEPTA",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "OpenDataPhilly",
+      "roles": [
+        "host"
+      ]
+    },
+    {
+      "name": "Portolan (rcheetham/ODP-Portolan)",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/opendataphilly/odp-portolan"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -75.835102,
+          39.670006,
+          -74.75208,
+          40.334869
+        ],
+        [
+          -75.28032,
+          39.867239,
+          -74.955739,
+          40.137935
+        ],
+        [
+          -75.835102,
+          39.670006,
+          -74.75208,
+          40.334869
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "boundaries": {
+      "href": "https://data.source.coop/opendataphilly/odp-portolan/boundaries/",
+      "type": "application/octet-stream",
+      "title": "boundaries/ (15 \u00d7 .pmtiles)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -75.28032,
+        39.867239,
+        -74.955739,
+        40.137935
+      ]
+    },
+    "transportation": {
+      "href": "https://data.source.coop/opendataphilly/odp-portolan/transportation/",
+      "type": "application/octet-stream",
+      "title": "transportation/ (11 \u00d7 .pmtiles)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -75.835102,
+        39.670006,
+        -74.75208,
+        40.334869
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/opendataphilly/odp-portolan/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/opendataphilly/odp-portolan",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/rcheetham/ODP-Portolan",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/rcheetham/ODP-Portolan/issues",
+      "title": "Issue tracker"
+    }
+  ],
+  "total_bytes": 913242335,
   "account_id": "opendataphilly",
-  "product_id": "odp-portolan",
-  "title": "OpenDataPhilly Portolan",
-  "description": "a subset of OpenDataPhilly data sets made available in CNG formats",
-  "keywords": [],
-  "created_at": "2026-12-09T22:55:42.390Z",
-  "updated_at": "2026-12-09T22:55:42.390Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -18,9 +155,8 @@
       "prefix": "opendataphilly/odp-portolan/"
     }
   },
-  "object_count": 330,
-  "objects_updated_at": "2026-12-12T22:59:22+00:00",
-  "total_bytes": 913242335,
+  "featured": 0,
+  "product_id": "odp-portolan",
   "exts": {
     "md": 108,
     "json": 99,
@@ -28,6 +164,7 @@
     "jpg": 38,
     "pmtiles": 38
   },
+  "disabled": false,
   "ext_bytes": {
     "pmtiles": 572628671,
     "parquet": 333688044,
@@ -35,11 +172,24 @@
     "json": 322942,
     "md": 252689
   },
-  "store_format": null,
-  "_state": "seed",
+  "objects_updated_at": "2026-12-12T22:59:22+00:00",
+  "visibility": "public",
+  "object_count": 330,
+  "updated_at": "2026-12-09T22:55:42.390Z",
+  "created_at": "2026-12-09T22:55:42.390Z",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-14T00:57:23+00:00"
+  "data_mode": null,
+  "readme": "## README.md\n# OpenDataPhilly in Portolan\n\nCloud-native copies of widely used datasets from\n[OpenDataPhilly](https://opendataphilly.org/), the open data portal for the\nPhiladelphia region. Each collection is GeoParquet, with PMTiles for maps where\nthe data has geometry, and STAC metadata that describes the columns, the source,\nand every version.\n\n## What is here\n\nThe catalog groups its collections by the portal's own topics: property, land\nuse and zoning, licenses and inspections, public safety, 311 service requests,\nboundaries, census geography, elections, transportation, and environment and\nhistory. Collections are being added in stages. The list of children in\n`catalog.json` is the current set.\n\n## License\n\nMost datasets are published by the City of Philadelphia under the City of\nPhiladelphia License, which reserves rights rather than granting them. The\nterms state the city \"reserves all rights in the database and any data\ncontained therein\" and that data is offered \"as is\" and without warranty of\nany kind. Read the [city's\nterms](https://metadata.phila.gov/#help/help-faqs/what-are-the-terms-of-use/)\nbefore you redistribute the data or use it commercially. A collection whose\nsource states a different license says so in its own README.\n\nThe SEPTA collections in `transportation` come from SEPTA under the [SEPTA\nlicense agreement](https://wwww.septa.org/license-agreement/). It grants \"a\nnon-exclusive, non-assignable, non-transferable, limited and revocable right\nto use, reproduce and redistribute the datasets\". SEPTA can revoke that right.\nThe copyright notice on the same page limits website materials to\nnon-commercial use.\n\n## Provenance\n\nThis catalog is a mirror. The producer of each dataset, usually a City of\nPhiladelphia department, is listed in the `providers` of its collection, and\neach collection links to its OpenDataPhilly page. A scheduled job checks every\nsource and publishes a new version when the data changes. Earlier versions stay\nreadable. The tooling is at\n[rcheetham/ODP-Portolan](https://github.com/rcheetham/ODP-Portolan).\n\nThe collection thumbnails draw each default style over the Esri World Light\nGray Canvas basemap. Basemap: Esri, HERE, Garmin, \u00a9 OpenStreetMap\ncontributors, and the GIS user community.\n\n## Access\n\nEach collection's README gives a query that reads its data over HTTP with\nDuckDB, and its `AGENTS.md` gives join keys and worked queries.\n",
+  "_review": [
+    "license: AI returned 'unknown' (README does not state a license). Verify with publisher before flipping to _state: reviewed.",
+    "providers: role [host] for 'OpenDataPhilly' is an AI guess \u2014 Assumed the portal is the original host/distributor of the source data; the README calls it the open data portal the datasets are copied from.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor] for 'Portolan (rcheetham/ODP-Portolan)' is an AI guess \u2014 Assumed the tooling maintainer converts the source data to cloud-native formats and publishes the mirror.. Verify before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-14T01:02:57+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
