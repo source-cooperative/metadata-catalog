@@ -1,52 +1,36 @@
 # Source Cooperative catalog — status
 
-_Updated 2026-12-14 10:59 UTC by the nightly pipeline._
+> ❌ **Last run failure (2026-12-15).** [Latest run](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49516292917).
 
-**511 datasets cataloged**  ·  **125 queued for next run**  ·  last run handled **10**
+_Updated 2026-12-15 10:16 UTC by the nightly pipeline._
 
-## Last run
+**511 datasets cataloged**  ·  **125 queued for next run**  ·  last run handled **0**
 
-<details><summary>✅ drafted — 10 datasets</summary>
-
-| repo                                                                                                 |
-| ---------------------------------------------------------------------------------------------------- |
-| [isaaccorley/210maps](https://source.coop/isaaccorley/210maps)                                       |
-| [isaaccorley/956maps](https://source.coop/isaaccorley/956maps)                                       |
-| [mdsumner/banksia](https://source.coop/mdsumner/banksia)                                             |
-| [mghydro/delineator](https://source.coop/mghydro/delineator)                                         |
-| [portolan-mirrors/global-surface-water](https://source.coop/portolan-mirrors/global-surface-water)   |
-| [portolan-mirrors/maritime-data-catalog](https://source.coop/portolan-mirrors/maritime-data-catalog) |
-| [portolan-mirrors/unosat](https://source.coop/portolan-mirrors/unosat)                               |
-| [rcr/usfs-tcc](https://source.coop/rcr/usfs-tcc)                                                     |
-| [tge-labs/ftw-olmoearth](https://source.coop/tge-labs/ftw-olmoearth)                                 |
-| [wildland-almanac/global](https://source.coop/wildland-almanac/global)                               |
-
-</details>
-
+_No datasets processed in the last run (no new work since the previous snapshot)._
 
 ## Recent runs
 
 | run                                                                                                    | outcome | drafted | redraft | resets | failed | queued | cataloged |
 | ------------------------------------------------------------------------------------------------------ | ------- | ------: | ------: | -----: | -----: | -----: | --------: |
+| [2026-12-15](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49516292917) | ❌       |         |         |        |        |    125 |       511 |
 | [2026-12-14](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49265849208) | ✅       |      10 |         |        |        |    115 |       511 |
 | [2026-12-14](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49179801126) | ✅       |      10 |         |        |        |    125 |       501 |
 | [2026-12-13](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49095498294) | ❌       |         |         |        |        |        |       491 |
 | [2026-12-12](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/48959308267) | ❌       |         |         |        |        |        |       491 |
 | [2026-12-11](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/48759925946) | ❌       |         |         |        |        |        |       491 |
 | [2026-12-10](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/48523783826) | ❌       |         |         |        |        |        |       491 |
-| [2026-12-09](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/48278526604) | ❌       |         |         |        |        |        |       491 |
 
 ## Persistent failures
 
-**3 datasets failing**  ·  3 open issues  ·  oldest **82d**  ·  **2** ≥30d  ·  [all open issues](https://github.com/source-cooperative/metadata-catalog/issues?q=is%3Aissue+is%3Aopen+label%3Aprobe-failure)
+**3 datasets failing**  ·  3 open issues  ·  oldest **83d**  ·  **2** ≥30d  ·  [all open issues](https://github.com/source-cooperative/metadata-catalog/issues?q=is%3Aissue+is%3Aopen+label%3Aprobe-failure)
 
 <details><summary>the 3 open issues, oldest first</summary>
 
 | repo                                                                         | age (d) |                                                                     issue |
 | ---------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------------: |
-| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                   |      82 | [#166](https://github.com/source-cooperative/metadata-catalog/issues/166) |
-| [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline) |      39 | [#169](https://github.com/source-cooperative/metadata-catalog/issues/169) |
-| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                 |      23 | [#172](https://github.com/source-cooperative/metadata-catalog/issues/172) |
+| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                   |      83 | [#166](https://github.com/source-cooperative/metadata-catalog/issues/166) |
+| [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline) |      40 | [#169](https://github.com/source-cooperative/metadata-catalog/issues/169) |
+| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                 |      24 | [#172](https://github.com/source-cooperative/metadata-catalog/issues/172) |
 
 </details>
 
