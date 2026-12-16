@@ -1,8 +1,8 @@
 # Source Cooperative catalog — status
 
-> ❌ **Last run failure (2026-12-15).** [Latest run](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49516292917).
+> ❌ **Pipeline broken: the last 2 runs drafted nothing (since 2026-12-15).** [Latest run](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49761935554).
 
-_Updated 2026-12-15 10:16 UTC by the nightly pipeline._
+_Updated 2026-12-16 09:19 UTC by the nightly pipeline._
 
 **511 datasets cataloged**  ·  **125 queued for next run**  ·  last run handled **0**
 
@@ -12,25 +12,25 @@ _No datasets processed in the last run (no new work since the previous snapshot)
 
 | run                                                                                                    | outcome | drafted | redraft | resets | failed | queued | cataloged |
 | ------------------------------------------------------------------------------------------------------ | ------- | ------: | ------: | -----: | -----: | -----: | --------: |
+| [2026-12-16](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49761935554) | ❌       |         |         |        |        |    125 |       511 |
 | [2026-12-15](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49516292917) | ❌       |         |         |        |        |    125 |       511 |
 | [2026-12-14](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49265849208) | ✅       |      10 |         |        |        |    115 |       511 |
 | [2026-12-14](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49179801126) | ✅       |      10 |         |        |        |    125 |       501 |
 | [2026-12-13](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49095498294) | ❌       |         |         |        |        |        |       491 |
 | [2026-12-12](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/48959308267) | ❌       |         |         |        |        |        |       491 |
 | [2026-12-11](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/48759925946) | ❌       |         |         |        |        |        |       491 |
-| [2026-12-10](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/48523783826) | ❌       |         |         |        |        |        |       491 |
 
 ## Persistent failures
 
-**3 datasets failing**  ·  3 open issues  ·  oldest **83d**  ·  **2** ≥30d  ·  [all open issues](https://github.com/source-cooperative/metadata-catalog/issues?q=is%3Aissue+is%3Aopen+label%3Aprobe-failure)
+**3 datasets failing**  ·  3 open issues  ·  oldest **84d**  ·  **2** ≥30d  ·  [all open issues](https://github.com/source-cooperative/metadata-catalog/issues?q=is%3Aissue+is%3Aopen+label%3Aprobe-failure)
 
 <details><summary>the 3 open issues, oldest first</summary>
 
 | repo                                                                         | age (d) |                                                                     issue |
 | ---------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------------: |
-| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                   |      83 | [#166](https://github.com/source-cooperative/metadata-catalog/issues/166) |
+| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                   |      84 | [#166](https://github.com/source-cooperative/metadata-catalog/issues/166) |
 | [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline) |      40 | [#169](https://github.com/source-cooperative/metadata-catalog/issues/169) |
-| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                 |      24 | [#172](https://github.com/source-cooperative/metadata-catalog/issues/172) |
+| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                 |      25 | [#172](https://github.com/source-cooperative/metadata-catalog/issues/172) |
 
 </details>
 
