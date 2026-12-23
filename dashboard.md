@@ -1,8 +1,8 @@
 # Source Cooperative catalog — status
 
-> ❌ **Pipeline broken: the last 8 runs drafted nothing (since 2026-12-15).** [Latest run](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/51018113828).
+> ❌ **Pipeline broken: the last 9 runs drafted nothing (since 2026-12-15).** [Latest run](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/51294012190).
 
-_Updated 2026-12-22 09:16 UTC by the nightly pipeline._
+_Updated 2026-12-23 09:12 UTC by the nightly pipeline._
 
 **511 datasets cataloged**  ·  **146 queued for next run**  ·  last run handled **0**
 
@@ -12,25 +12,25 @@ _No datasets processed in the last run (no new work since the previous snapshot)
 
 | run                                                                                                    | outcome | drafted | redraft | resets | failed | queued | cataloged |
 | ------------------------------------------------------------------------------------------------------ | ------- | ------: | ------: | -----: | -----: | -----: | --------: |
+| [2026-12-23](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/51294012190) | ❌       |         |         |        |        |    146 |       511 |
 | [2026-12-22](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/51018113828) | ❌       |         |         |        |        |    146 |       511 |
 | [2026-12-21](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/50768995563) | ❌       |         |         |        |        |    146 |       511 |
 | [2026-12-20](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/50604650989) | ❌       |         |         |        |        |    125 |       511 |
 | [2026-12-19](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/50467827815) | ❌       |         |         |        |        |    125 |       511 |
 | [2026-12-18](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/50262897318) | ❌       |         |         |        |        |    125 |       511 |
 | [2026-12-17](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/50017131119) | ❌       |         |         |        |        |    125 |       511 |
-| [2026-12-16](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/49761935554) | ❌       |         |         |        |        |    125 |       511 |
 
 ## Persistent failures
 
-**3 datasets failing**  ·  3 open issues  ·  oldest **90d**  ·  **3** ≥30d  ·  [all open issues](https://github.com/source-cooperative/metadata-catalog/issues?q=is%3Aissue+is%3Aopen+label%3Aprobe-failure)
+**3 datasets failing**  ·  3 open issues  ·  oldest **91d**  ·  **3** ≥30d  ·  [all open issues](https://github.com/source-cooperative/metadata-catalog/issues?q=is%3Aissue+is%3Aopen+label%3Aprobe-failure)
 
 <details><summary>the 3 open issues, oldest first</summary>
 
 | repo                                                                         | age (d) |                                                                     issue |
 | ---------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------------: |
-| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                   |      90 | [#166](https://github.com/source-cooperative/metadata-catalog/issues/166) |
-| [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline) |      46 | [#169](https://github.com/source-cooperative/metadata-catalog/issues/169) |
-| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                 |      31 | [#172](https://github.com/source-cooperative/metadata-catalog/issues/172) |
+| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                   |      91 | [#166](https://github.com/source-cooperative/metadata-catalog/issues/166) |
+| [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline) |      47 | [#169](https://github.com/source-cooperative/metadata-catalog/issues/169) |
+| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                 |      32 | [#172](https://github.com/source-cooperative/metadata-catalog/issues/172) |
 
 </details>
 
