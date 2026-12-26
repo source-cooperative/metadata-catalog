@@ -63,10 +63,10 @@ web page (`https://source.coop/{account_id}/{product_id}`), and its data prefix
 | Field | Type | States | Meaning |
 |-------|------|--------|---------|
 | `title` | string | all but `unregistered` | Human-readable dataset name. |
-| `description` | string | all but `unregistered` | 1–3 sentence summary of what the dataset *is*. AI-written from the README unless upstream STAC supplied one. |
-| `keywords` | array of string | all but `unregistered` | Topical terms drawn from the shared vocabulary in `_keywords.jsonl`. |
+| `description` | string | all but `unregistered` | 1–3 sentence summary of what the dataset *is*. AI-written from the README; upstream STAC's description, then the product record's, only when the AI gave none. |
+| `keywords` | array of string | all but `unregistered` | Topical terms from upstream STAC and the AI, normalized against the shared vocabulary in `_keywords.jsonl`; terms outside it can remain. |
 | `license` | string | full, when known | SPDX identifier (`CC-BY-4.0`, `CC0-1.0`, …). **Omitted when the licence could not be established** — absence means unknown, not unlicensed. |
-| `providers` | array of object | full | STAC providers: `{name, roles, url?}`, roles a subset of `producer`/`licensor`/`processor`/`host`. Source Cooperative is always present as `host`. A `role_uncertain: true` flag marks an inferred role. |
+| `providers` | array of object | full | STAC providers: `{name, roles, url?}`, roles a subset of `producer`/`licensor`/`processor`/`host`. Source Cooperative is always present as `host`. An AI-inferred role is noted in `_review`. |
 | `readme` | string | where a README was found | The dataset's README text, concatenated with path headers. Present so full-text search over `catalog.jsonl` works. |
 
 ### Extent and structure
@@ -76,12 +76,12 @@ web page (`https://source.coop/{account_id}/{product_id}`), and its data prefix
 | `type` | string | full | Always `"Collection"`. |
 | `stac_version` | string | full | `"1.1.0"` (a few older entries still carry `"1.0.0"`). |
 | `stac_extensions` | array of string | full, when tabular | Schema URLs for the STAC extensions in use — currently only the [Table extension](https://github.com/stac-extensions/table). |
-| `extent` | object | full | `{spatial: {bbox: [[w,s,e,n]]}, temporal: {interval: [[start,end]]}}`. **Components are `null` when unknown**, so a bbox of `[null,null,null,null]` means "not established", not "empty". |
-| `assets` | object | full | STAC assets keyed by name. Each has `href` (a `data.source.coop` URL), `type` (media type), `roles`, and for tabular data a `table:columns` list of `{name, type, description?}`. |
-| `links` | array of object | full | STAC links: `self` (the collection doc), `via` (the Source Cooperative product page), `cite-as` (a DOI) when one is known. |
-| `summaries` | object | full, when available | STAC summaries. `item_count` is the row/feature count when probing established one. |
+| `extent` | object | full | `{spatial: {bbox: [[w,s,e,n]]}, temporal: {interval: [[start,end]]}}`. **Components are `null` when unknown**, so a bbox of `[null,null,null,null]` means "not established", not "empty"; a non-tabular entry with no established bbox carries the whole world, `[-180,-90,180,90]`, instead. Further boxes and intervals after the first are per-part sub-extents of a multi-part dataset. |
+| `assets` | object | full | STAC assets keyed by name. Each has `href` (a `data.source.coop` URL, unless copied from upstream STAC), `type` (media type), `roles`, and for tabular data a `table:columns` list of `{name, type, description?}`. A per-part asset may carry its own `bbox` and `item_count`. |
+| `links` | array of object | full | STAC links: `self` (the collection doc), `via` (the Source Cooperative product page), `cite-as` (a DOI) when one is known, plus upstream STAC's other non-enumerating links. |
+| `summaries` | object | full, when available | STAC summaries. `item_count` is the row/feature count when probing established one (the largest part's, for a multi-part dataset). Tabular entries add per-column value enums from probing. |
 | `table:columns` | array of object | full, when uniform | Collection-level column schema, hoisted here when every data asset shares it; per-asset schemas remain only where they genuinely differ. |
-| `sci_citation`, `sci_doi` | string | sub-dataset entries | Citation string and DOI suffix when the source states one. |
+| `sci_citation`, `sci_doi` | string | some sub-dataset entries | AI-extracted citation string and DOI (e.g. `10.1234/abcd`) from the sub-dataset's README section. Other entries carry a DOI only as a `cite-as` link. |
 
 ### Size and contents
 
@@ -93,8 +93,8 @@ Derived from the data bucket's S3 inventory, refreshed on a weekly snapshot.
 | `objects_updated_at` | string \| null | all | ISO 8601 UTC timestamp of the most recently modified object — i.e. when the *data* last changed, as distinct from `updated_at`. |
 | `total_bytes` | integer | all | Sum of object sizes. |
 | `exts` | object | all | File extension → object count, e.g. `{"parquet": 4}`. Capped to the top extensions by count; the long tail of chunk-store pseudo-extensions is dropped, so this may not sum to `object_count`. |
-| `ext_bytes` | object | seed | Extension → total bytes, same capping. |
-| `store_format` | string \| null | all | Chunked-store format when the prefix holds one rather than discrete files: `zarr`, `icechunk`, `filegdb`, else `null`. |
+| `ext_bytes` | object | all | Extension → total bytes, same capping. |
+| `store_format` | string \| null | all but `unregistered` | Chunked-store format when the prefix holds one rather than discrete files: `zarr`, `icechunk`, `filegdb`, else `null`. |
 
 ### Access and hosting
 
@@ -181,7 +181,7 @@ This rubric is intentionally incomplete. We develop it case-by-case as we encoun
 These JSON files are the catalog's resting artifacts — work has been put into collecting, creating, cleaning, and verifying, but they're a best-effort record, not blessed by the data owner. We maintain `{publisher}/{product}.json` here; we do not push generated `collection.json` files back to the data buckets. At most, we offer a smaller version or backport to the repo owner, who uploads it themselves.
 
 Concretely: a `drafted` entry's description, keywords, licence and providers are
-machine-derived from the dataset's own README. `_review` lists what the pipeline
+machine-derived from the dataset's own README and upstream STAC. `_review` lists what the pipeline
 itself flagged as uncertain. An omitted `license` means unknown.
 
 ## Compatibility
