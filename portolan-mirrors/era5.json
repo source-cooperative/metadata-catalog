@@ -1,16 +1,157 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/era5",
+  "title": "ERA5 reanalysis: ARCO-ERA5 Zarr stores",
+  "description": "A Portolan STAC catalog of ERA5, ECMWF's hourly global reanalysis of the atmosphere, land surface and ocean waves from 1940 onward, describing and linking seven of Google Research's ARCO-ERA5 Zarr stores in a public Google Cloud bucket. It holds metadata, agent guides, thumbnails and small preview COGs rather than a copy of the ERA5 data, with analysis-ready stores on a 0.25 degree grid and cloud-optimized stores on ECMWF's native grids.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "weather",
+    "climate",
+    "meteorology",
+    "atmospheric-data",
+    "zarr",
+    "global-coverage",
+    "time-series",
+    "reanalysis"
+  ],
+  "providers": [
+    {
+      "name": "ECMWF (Copernicus Climate Change Service)",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Google Research (ARCO-ERA5)",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/era5"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.125,
+          -90.125,
+          179.875,
+          90.125
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1940-01-01T00:00:00Z",
+          "2026-12-21T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/era5/",
+      "type": "image/tiff; application=geotiff",
+      "title": "Dataset files (7 x .tif)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/era5/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/era5",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "ERA5 catalog icon, cut from the 2 m temperature preview"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/google-research/arco-era5",
+      "type": "text/html",
+      "title": "ARCO-ERA5 on GitHub (Google Research)"
+    },
+    {
+      "rel": "related",
+      "href": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+      "type": "text/html",
+      "title": "ERA5 in the Copernicus Climate Data Store"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/catalog.json",
+      "type": "text/html",
+      "title": "ERA5 reanalysis: ARCO-ERA5 Zarr stores in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/era5",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/era5/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/era5",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.1002/qj.3803"
+    }
+  ],
   "product_id": "era5",
-  "title": "ERA5 reanalysis, ARCO-ERA5 Zarr stores (Portolan catalog)",
-  "description": "A Portolan catalog of ERA5, ECMWF's hourly global reanalysis from 1940, produced for the Copernicus Climate Change Service. It describes the seven current Zarr stores of Google Research's ARCO-ERA5 and links them in place in the public Google Cloud bucket gcp-public-data-arco-era5. This product holds only STAC metadata, agent guides, thumbnails and small preview COGs; it copies no ERA5 data. ERA5 is licensed CC BY 4.0. Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-24T23:12:43.414Z",
-  "updated_at": "2026-12-24T23:12:43.414Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -18,26 +159,39 @@
       "prefix": "portolan-mirrors/era5/"
     }
   },
-  "object_count": 45,
-  "objects_updated_at": "2026-12-26T14:57:13+00:00",
-  "total_bytes": 8404574,
-  "exts": {
-    "md": 20,
-    "json": 10,
-    "png": 8,
-    "tif": 7
-  },
+  "featured": 0,
   "ext_bytes": {
     "tif": 6641431,
     "png": 1449095,
     "json": 214544,
     "md": 99504
   },
-  "store_format": null,
-  "_state": "seed",
+  "disabled": false,
+  "account_id": "portolan-mirrors",
+  "object_count": 45,
+  "data_mode": null,
+  "total_bytes": 8404574,
+  "visibility": "public",
+  "objects_updated_at": "2026-12-26T14:57:13+00:00",
+  "created_at": "2026-12-24T23:12:43.414Z",
+  "updated_at": "2026-12-24T23:12:43.414Z",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:23+00:00"
+  "exts": {
+    "md": 20,
+    "json": 10,
+    "png": 8,
+    "tif": 7
+  },
+  "readme": "## README.md\n# ERA5 reanalysis: ARCO-ERA5 Zarr stores\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/era5) \u00b7 [Report a problem](https://github.com/portolan-mirrors/era5/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/era5)\n\n> Agents and scripts: read [AGENTS.md](AGENTS.md) first.\n\nA catalog of [ERA5](https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5), ECMWF's hourly global reanalysis of the atmosphere, land surface and ocean waves from 1940 to a few days ago, produced for the Copernicus Climate Change Service. It describes the Zarr stores of Google's [ARCO-ERA5](https://github.com/google-research/arco-era5), linked in place in a public Google Cloud bucket and read with xarray without an account. The analysis-ready stores are on a regular 0.25 degree grid; the cloud-optimized stores keep ECMWF's native grids. Licensed CC BY 4.0. Read [AGENTS.md](AGENTS.md) first.\n\nA reanalysis runs a fixed version of a weather forecast model and assimilates past\nobservations into it, so every hour since 1940 has a complete, physically consistent global\npicture. ECMWF describes ERA5 in [Hersbach et al. (2020)](https://doi.org/10.1002/qj.3803)\nand on its [ERA5 page](https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5).\n\n## Collections\n\n| Collection | Group | Time range | Docs |\n|---|---|---|---|\n| [ERA5 hourly, surface and 37 pressure levels, 0.25 degree](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/analysis-ready/single-and-pressure-levels/collection.json) | analysis-ready stores | 1940-01-01 to 2026-12-21 | [README](analysis-ready/single-and-pressure-levels/README.md) \u00b7 [agent guide](analysis-ready/single-and-pressure-levels/AGENTS.md) |\n| [ERA5 hourly, 137 model levels, 0.25 degree](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/analysis-ready/model-levels/collection.json) | analysis-ready stores | 1940-01-01 to 2026-09-30 | [README](analysis-ready/model-levels/README.md) \u00b7 [agent guide](analysis-ready/model-levels/AGENTS.md) |\n| [ERA5 hourly surface analysis fields, native N320 grid](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/single-level-reanalysis/collection.json) | cloud-optimized stores | 1940-01-01 to 2026-11-30 | [README](cloud-optimized/single-level-reanalysis/README.md) \u00b7 [agent guide](cloud-optimized/single-level-reanalysis/AGENTS.md) |\n| [ERA5 surface forecast fields (precipitation, radiation, snow), native N320 grid](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/single-level-forecast/collection.json) | cloud-optimized stores | 1940-01-01 to 2026-11-30 | [README](cloud-optimized/single-level-forecast/README.md) \u00b7 [agent guide](cloud-optimized/single-level-forecast/AGENTS.md) |\n| [ERA5 hourly surface pressure and orography, spherical harmonics](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/single-level-surface/collection.json) | cloud-optimized stores | 1940-01-01 to 2026-11-30 | [README](cloud-optimized/single-level-surface/README.md) \u00b7 [agent guide](cloud-optimized/single-level-surface/AGENTS.md) |\n| [ERA5 hourly model-level temperature, vorticity, divergence and vertical velocity, spherical harmonics](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/model-level-wind/collection.json) | cloud-optimized stores | 1940-01-01 to 2026-12-21 | [README](cloud-optimized/model-level-wind/README.md) \u00b7 [agent guide](cloud-optimized/model-level-wind/AGENTS.md) |\n| [ERA5 hourly model-level humidity, cloud and ozone, native N320 grid](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/era5/cloud-optimized/model-level-moisture/collection.json) | cloud-optimized stores | 1940-01-01 to 2026-12-21 | [README](cloud-optimized/model-level-moisture/README.md) \u00b7 [agent guide](cloud-optimized/model-level-moisture/AGENTS.md) |\n\nThe groups follow the bucket's own layout: [analysis-ready](analysis-ready/README.md)\n(`ar/`) and [cloud-optimized](cloud-optimized/README.md) (`co/`). Time ranges are read from\neach store's metadata at the last sync.\n\n## Reading the stores\n\nEvery data variable in every store has a chunk length of 1 on `time`, and each chunk spans\nthe whole globe. The stores suit maps, one time step at a time, and are poor for long\nseries at one point: each collection README gives the read cost for its store. For long\npoint series, fetch the time-chunked ERA5 from the\n[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/), which needs an\naccount, or read a short window here. Units are written the way GRIB writes them:\n`m s**-1` is metres per second. In the collection READMEs, the time range, ERA5 and ERA5T\ndates, chunking and variables come from each store's metadata at the last sync. The stored\nsize is an estimate: mean sampled chunk size times the chunks written, with chunk sizes\nre-sampled only when a variable is new, rechunked or had no chunks at the last sample. The\nrest is kept by hand: the grid description and the publisher's uncompressed size in\n`tools/stores.yaml` and `tools/build_catalog.py`, the choice of Climate Data Store dataset\nin `tools/stores.yaml`, and the dataset titles and DOIs in `tools/build_catalog.py`.\n\n## What is not here\n\n- **ERA5-Land.** The ARCO-ERA5 bucket has no ERA5-Land store. ECMWF's own\n  [ERA5-Land ARCO Zarr](https://confluence.ecmwf.int/spaces/CKB/pages/536218894/ERA5-Land+hourly+Analysis+Ready+Cloud+Optimised+ARCO+data+on+single+levels+from+1950+to+present+Product+User+Guide+PUG)\n  is read through the Climate Data Store with an account and API key, so this catalog does\n  not link it.\n- **Older and regridded ARCO stores.** The bucket also holds frozen 1959 to 2022 or 2023\n  copies and coarser regriddings (64 by 32 up to 1440 by 721 points) under `ar/1959-*`. The stores here supersede\n  them. `ar/model-level-1h-0p25deg.zarr-v2` holds only a `.zgroup` and is left out.\n- **The raw GRIB and NetCDF files** under `raw/`.\n\n## Update lag\n\nARCO's documentation says the final ERA5 is \"updated on a monthly cadence (on roughly the 9th\nof each month) with a 3 month delay\", and the preliminary ERA5T arrives \"with approximately 1\nweek delay\". Each store's `.zattrs` records both ends: `valid_time_stop` for ERA5 and\n`valid_time_stop_era5t` for ERA5T, and each collection README shows them. ECMWF replaces\nERA5T with final ERA5 once it is ready, so values in the last three months can change.\nSource: [ARCO-ERA5 overview](https://github.com/google-research/arco-era5#overview).\n\n## License and attribution\n\nERA5 is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). The Climate Data Store's catalogue API\ngives `CC-BY-4.0` for each ERA5 dataset. Credit it as:\n\n> Contains modified Copernicus Climate Change Service (C3S) information. ERA5 is produced by ECMWF for C3S; the ARCO-ERA5 Zarr conversion is by Google Research. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.\n\nBefore 2 July 2025, ERA5 was under the Licence to use Copernicus Products. ECMWF\n[replaced that licence with CC BY 4.0](https://forum.ecmwf.int/t/cc-by-licence-to-replace-licence-to-use-copernicus-products-on-02-july-2025/13464) for the Climate Data Store, the\nAtmosphere Data Store and the CEMS Early Warning Data Store on that date. The ARCO-ERA5\nREADME still cites the old licence, at a URL that now returns 404. Each collection lists its\nClimate Data Store DOI.\n\n## How this catalog stays current\n\n`.github/workflows/sync.yml` runs daily, because ERA5T arrives daily. It checks that the\nbucket is not requester-pays, then reads the bucket listing of `ar/` and `co/` (two\nrequests), each store's `.zattrs`, and the md5 of each `.zmetadata`. It downloads a\n`.zmetadata` only when that md5 moved, and lists one page of chunk objects only for a\nvariable that is new, rechunked, or had no chunks at the last sample, for the size estimate. It never reads a data chunk. When\na store's time range or metadata change, the job rewrites that collection's extent,\n`cube:dimensions`, variables, size estimate and README, publishes the metadata to Source\nCooperative, and commits it. When nothing changed, it commits nothing and uploads nothing. A store that appears in the bucket is reported in an issue, not added: a person\nreads it first. The thumbnails and preview COGs show a fixed date and are not rebuilt.\n\n## Where the data comes from\n\n- Producer and licensor: ECMWF, for the Copernicus Climate Change Service.\n- Zarr conversion and hosting: [Google Research, ARCO-ERA5](https://github.com/google-research/arco-era5), cited as Carver,\n  R. W. and Merose, A. (2023), \"ARCO-ERA5: An Analysis-Ready Cloud-Optimized Reanalysis\n  Dataset\", 22nd Conference on AI for Environmental Science, AMS.\n- This catalog: [Portolan Mirrors](https://source.coop/portolan-mirrors/era5), nissim@radiant.earth. Built by the scripts in the\n  [source repository](https://github.com/portolan-mirrors/era5).\n",
+  "_review": [
+    "providers: role [processor] for 'Portolan Mirrors' is an AI guess \u2014 The README says Portolan Mirrors built this catalog; treating that metadata work as processing is an assumption.. Verify before flipping to _state: reviewed.",
+    "extent.temporal: None (probe sample) widened to ['1940-01-01T00:00:00Z', '2026-12-21T00:00:00Z'] using README-stated coverage ['1940-01-01', '2026-12-21']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-28T10:59:04+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
