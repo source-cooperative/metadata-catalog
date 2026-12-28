@@ -1,33 +1,523 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "clay-embeddings",
-  "title": "Clay v1.5 Sentinel-2 embeddings (Portolan mirror)",
-  "description": "Portolan catalog of LGND's Clay v1.5 Sentinel-2 L2A embeddings on the Major TOM grid (clay/lgnd-embeddings and clay/lgnd-clay-v1-5-sentinel-2-l2a), linked in place: a stac-geoparquet index per year with each file's size, checksum, row count and box, density PMTiles and documentation. Data CC BY 4.0 (LGND). Contact: nissim@radiant.earth",
-  "keywords": [],
-  "created_at": "2026-12-25T21:52:36.421Z",
-  "updated_at": "2026-12-25T21:52:36.421Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/clay-embeddings/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/clay-embeddings",
+  "title": "Clay v1.5 Sentinel-2 embeddings (LGND)",
+  "description": "Clay v1.5 foundation-model embeddings of Sentinel-2 L2A imagery, computed by LGND for chips of the Major TOM grid, comprising monthly 1280 m (256-dimension) and 2560 m (1024-dimension) collections and a per-scene 2560 m (1024-dimension) collection. This Portolan mirror links to LGND's GeoParquet files in place and adds yearly stac-geoparquet indexes, file-level statistics and checksums, density maps and documentation.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "sentinel-2",
+    "satellite-imagery",
+    "embeddings",
+    "machine-learning",
+    "foundation-model",
+    "clay",
+    "lgnd",
+    "major-tom",
+    "geoparquet",
+    "stac",
+    "remote-sensing",
+    "global-coverage"
+  ],
+  "providers": [
+    {
+      "name": "LGND",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Clay",
+      "roles": [
+        "producer",
+        "host"
+      ]
+    },
+    {
+      "name": "Copernicus Sentinel programme (European Union / ESA)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/clay-embeddings"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -82.8425423,
+          180.0,
+          82.8080485
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2017-01-01T00:00:00Z",
+          "2026-12-31T23:59:59Z"
+        ]
+      ]
     }
   },
-  "object_count": 59,
-  "objects_updated_at": "2026-12-25T22:29:08+00:00",
-  "total_bytes": 10839693,
-  "exts": {
-    "json": 27,
-    "parquet": 17,
-    "md": 8,
-    "png": 4,
-    "pmtiles": 3
+  "summaries": {
+    "item_count": 111938
   },
+  "assets": {
+    "s2-aggregated-2560m-1024d/index": {
+      "href": "https://data.source.coop/portolan-mirrors/clay-embeddings/s2-aggregated-2560m-1024d/index/year=2024/",
+      "type": "application/x-parquet",
+      "title": "s2-aggregated-2560m-1024d/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "clay:source_modified",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "clay:dimensions",
+          "type": "BIGINT"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(embeddings STRUCT(href VARCHAR, title VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "geohash_l2",
+          "type": "VARCHAR",
+          "description": "[spatial_index] Level-2 geohash partition of the indexed file"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "clay:chip_size_m",
+          "type": "BIGINT"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box of the indexed file (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Footprint geometry of the indexed file, OGC:CRS84"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "s2-monthly-1280m-256d/index": {
+      "href": "https://data.source.coop/portolan-mirrors/clay-embeddings/s2-monthly-1280m-256d/index/year=2017/",
+      "type": "application/x-parquet",
+      "title": "s2-monthly-1280m-256d/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "clay:source_modified",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "clay:dimensions",
+          "type": "BIGINT"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(embeddings STRUCT(href VARCHAR, title VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "geohash",
+          "type": "VARCHAR",
+          "description": "[spatial_index] Geohash partition of the indexed file"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "clay:chip_size_m",
+          "type": "BIGINT"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box of the indexed file (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Footprint geometry of the indexed file, OGC:CRS84"
+        }
+      ],
+      "description": "10 files sampled for this table"
+    },
+    "s2-scene-2560m-1024d/index": {
+      "href": "https://data.source.coop/portolan-mirrors/clay-embeddings/s2-scene-2560m-1024d/index/year=2024/",
+      "type": "application/x-parquet",
+      "title": "s2-scene-2560m-1024d/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "clay:source_modified",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "clay:dimensions",
+          "type": "BIGINT"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(embeddings STRUCT(href VARCHAR, title VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gzd",
+          "type": "VARCHAR",
+          "description": "[spatial_index] Grid zone designator partition (e.g. 13T)"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "clay:chip_size_m",
+          "type": "BIGINT"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box of the indexed file (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Footprint geometry of the indexed file, OGC:CRS84"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "sync/files": {
+      "href": "https://data.source.coop/portolan-mirrors/clay-embeddings/sync/files/",
+      "type": "application/x-parquet",
+      "title": "sync/files",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "key",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "etag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size",
+          "type": "BIGINT"
+        },
+        {
+          "name": "last_modified",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] Spatial partition cell of the file"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "checksum",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "rows",
+          "type": "BIGINT"
+        },
+        {
+          "name": "row_groups",
+          "type": "INTEGER"
+        },
+        {
+          "name": "xmin",
+          "type": "DOUBLE",
+          "description": "[latlon] Minimum longitude of the file's bounding box"
+        },
+        {
+          "name": "ymin",
+          "type": "DOUBLE",
+          "description": "[latlon] Minimum latitude of the file's bounding box"
+        },
+        {
+          "name": "xmax",
+          "type": "DOUBLE",
+          "description": "[latlon] Maximum longitude of the file's bounding box"
+        },
+        {
+          "name": "ymax",
+          "type": "DOUBLE",
+          "description": "[latlon] Maximum latitude of the file's bounding box"
+        },
+        {
+          "name": "dt_min",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dt_max",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dims",
+          "type": "INTEGER"
+        }
+      ],
+      "description": "3 files sampled for this table"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/clay-embeddings/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/clay-embeddings",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Clay embeddings mirror icon"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/clay",
+      "type": "text/html",
+      "title": "Clay's account on Source Cooperative"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/clay/lgnd-embeddings/README.md",
+      "type": "text/markdown",
+      "title": "LGND's README for lgnd-embeddings"
+    },
+    {
+      "rel": "related",
+      "href": "https://huggingface.co/Major-TOM",
+      "type": "text/html",
+      "title": "Major TOM on Hugging Face (not mirrored, CC BY-SA 4.0)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/clay-embeddings/catalog.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/clay-embeddings",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/clay-embeddings/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/clay-embeddings",
+      "type": "text/html",
+      "title": "portolan-mirrors/clay-embeddings on Source Cooperative"
+    }
+  ],
+  "updated_at": "2026-12-25T21:52:36.421Z",
+  "total_bytes": 10839693,
+  "featured": 0,
   "ext_bytes": {
     "parquet": 7634880,
     "pmtiles": 2573361,
@@ -35,11 +525,40 @@
     "json": 141180,
     "md": 36867
   },
-  "store_format": null,
-  "_state": "seed",
+  "exts": {
+    "json": 27,
+    "parquet": 17,
+    "md": 8,
+    "png": 4,
+    "pmtiles": 3
+  },
+  "product_id": "clay-embeddings",
+  "disabled": false,
+  "data_mode": null,
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:20+00:00"
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/clay-embeddings/"
+    }
+  },
+  "account_id": "portolan-mirrors",
+  "visibility": "public",
+  "objects_updated_at": "2026-12-25T22:29:08+00:00",
+  "created_at": "2026-12-25T21:52:36.421Z",
+  "object_count": 59,
+  "readme": "## README.md\n# Clay v1.5 Sentinel-2 embeddings (LGND)\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/clay-embeddings/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/clay-embeddings) \u00b7 [Report a problem](https://github.com/portolan-mirrors/clay-embeddings/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/clay-embeddings)\n\nA [Portolan](https://www.portolan-sdi.org/) catalog of the [Clay v1.5](https://madewithclay.org/) Sentinel-2\nL2A embeddings that [LGND](https://lgnd.ai/) computes and publishes in\n[Clay's account](https://source.coop/clay) on Source Cooperative. Each embedding is a vector for\none chip of the [Major TOM](https://arxiv.org/abs/2402.12095) grid. LGND's GeoParquet files stay where they\nare. This catalog adds a stac-geoparquet index per year that DuckDB can query, the size, row\ncount, box and checksum of every file, density maps and documentation. Read\n[AGENTS.md](AGENTS.md) before you query.\n\n| Collection | Months | Files | Embeddings | Size | Docs |\n|---|---|---:|---:|---:|---|\n| [Clay v1.5 Sentinel-2 monthly embeddings, 1280 m chips, 256 dimensions](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/clay-embeddings/s2-monthly-1280m-256d/collection.json) | 2017-01 to 2026-04 | 52,565 | 9,327,031,906 | 9.60 TB | [README](s2-monthly-1280m-256d/README.md) \u00b7 [AGENTS.md](s2-monthly-1280m-256d/AGENTS.md) |\n| [Clay v1.5 Sentinel-2 monthly embeddings, 2560 m chips, 1024 dimensions](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/clay-embeddings/s2-aggregated-2560m-1024d/collection.json) | 2024-06 to 2025-06 | 1,021 | 49,785,116 | 196.4 GB | [README](s2-aggregated-2560m-1024d/README.md) \u00b7 [AGENTS.md](s2-aggregated-2560m-1024d/AGENTS.md) |\n| [Clay v1.5 Sentinel-2 scene embeddings, 2560 m chips, 1024 dimensions](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/clay-embeddings/s2-scene-2560m-1024d/collection.json) | 2024-06 to 2025-06 | 2,383 | 77,910,487 | 306.8 GB | [README](s2-scene-2560m-1024d/README.md) \u00b7 [AGENTS.md](s2-scene-2560m-1024d/AGENTS.md) |\n\n## What the data is\n\nAn embedding is a vector that a neural network computes for a small patch of an image. Patches\nthat look alike get vectors that are close together, so the vectors support \"find more places\nlike this one\" searches and small classifiers without running a model. LGND ran the open\n[Clay v1.5](https://clay-foundation.github.io/model/) foundation model over Sentinel-2 L2A scenes and publishes one or more\nGeoParquet files per spatial partition and month (the scene product often splits a partition, so\ntake every matching row of the index): GeoParquet 1.1, ZSTD, Hilbert-ordered, with a `bbox`\ncovering column ([LGND's README](https://data.source.coop/clay/lgnd-clay-v1-5-sentinel-2-l2a/README.md)). The columns of every file:\n\n| Column | Type | Meaning |\n|---|---|---|\n| `chips_id` | string | Spatio-temporally unique id of the embedding. |\n| `cell_id` | string | Spatially unique id of the Major TOM cell: a 32-character hex string. LGND does not say how it is derived, and it is not the Major TOM grid name (such as `433U_1006R`). |\n| `rasters_id` | string | LGND's internal id of the source raster. |\n| `stac_item_id` | string | Id of the Sentinel-2 L2A scene in Element 84's Earth Search, for example `S2B_13TDE_20240629_0_L2A`. |\n| `collection` | string | `sentinel-2-l2a`. |\n| `datetime` | timestamp with time zone | Acquisition time of the scene. |\n| `embedding` | list<float32> | The Clay v1.5 vector: 256 values for 1280 m chips, 1024 for 2560 m chips. |\n| `bbox` | struct<xmin, ymin, xmax, ymax> | Box of the chip, the GeoParquet covering. |\n| `geometry` | WKB polygon, OGC:CRS84 | Footprint of the chip. |\n\nDuckDB reads `embedding` as `FLOAT[]`. Cast it to the collection's fixed length (256 or 1024)\nfor the array functions. The vectors are raw model outputs: use cosine similarity, or normalise\nfirst.\n\n## What is not here, and why\n\n- **Major TOM** ([Hugging Face](https://huggingface.co/Major-TOM), CC BY-SA 4.0) is not copied. Its Core image sets\n  hold tens of TB. The collections link it for reference.\n- In `lgnd-embeddings`' `chip_size=2560m/dims=1024` partition, the 12 files sampled hold\n  256-value vectors, not 1024, and no `chips_id`, so it is left out. Its `scene-level/` folder is\n  not released yet.\n- [Clay v0 embeddings](https://source.coop/clay/clay-model-v0-embeddings) (ODC-BY) and the\n  [Clay v1.5 NAIP embeddings](https://source.coop/clay/clay-v1-5-naip-2) are outside the scope\n  of [portolan-data#173](https://github.com/portolan-sdi/portolan-data/issues/173).\n\n## Join on the grid cell\n\n`cell_id` is the Major TOM cell id in all of LGND's files. Within the 2560 m products it joins\nthe per-scene rows to the monthly rows of the same chip. Near Boulder, Colorado, in June 2024:\n\n```sql\nSET enable_progress_bar = false;\nWITH scene AS (\n    SELECT cell_id, stac_item_id, datetime\n    FROM read_parquet([\n        'https://data.source.coop/clay/lgnd-clay-v1-5-sentinel-2-l2a/scene/gzd=13T/year=2024/month=06/data_01c1fab1-0004-5b20-0009-b72e01d10bc6_115_2_0.parquet',\n        'https://data.source.coop/clay/lgnd-clay-v1-5-sentinel-2-l2a/scene/gzd=13T/year=2024/month=06/data_01c1fab1-0004-5b20-0009-b72e01d10bc6_115_2_1.parquet'\n    ])\n    WHERE bbox.xmin > -105.4 AND bbox.xmax < -105.1 AND bbox.ymin > 39.9 AND bbox.ymax < 40.1\n),\nmonthly AS (\n    SELECT cell_id, stac_item_id, datetime\n    FROM read_parquet('https://data.source.coop/clay/lgnd-clay-v1-5-sentinel-2-l2a/aggregated/geohash_l2=9x/year=2024/month=06/data_01c1fab1-0004-5b1c-0009-b72e01d3104e_322_4_0.parquet')\n    WHERE bbox.xmin > -105.4 AND bbox.xmax < -105.1 AND bbox.ymin > 39.9 AND bbox.ymax < 40.1\n)\nSELECT s.cell_id, s.stac_item_id AS scene, m.stac_item_id AS chosen_for_month,\n       s.stac_item_id = m.stac_item_id AS same_scene\nFROM scene s JOIN monthly m USING (cell_id)\nORDER BY s.cell_id, scene;\n```\n\n`cell_id` is a 32-character hex id, not Major TOM's `grid_cell` name such as `433U_1006R`, and\nLGND does not document how it is built. A join to Major TOM's own tables therefore has to go\nthrough geometry.\n\n## Licence\n\nAll three collections are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). Credit \"Clay v1.5 embeddings by LGND (lgnd.ai), CC BY 4.0. Contains modified Copernicus Sentinel data.\"\n\n## How this mirror stays current\n\nA [weekly workflow](https://github.com/portolan-mirrors/clay-embeddings/blob/main/.github/workflows/sync.yml) lists LGND's three prefixes\nanonymously. It rereads the footer and checksum of new or changed files only, and rebuilds a\nyear's index only when its files changed. Contact: [nissim@radiant.earth](mailto:nissim@radiant.earth).\n",
+  "_review": [
+    "providers: role [producer, host] for 'Clay' is an AI guess \u2014 Assumed producer as developer of the Clay v1.5 model, and host because LGND publishes the embeddings in Clay's Source Cooperative account.. Verify before flipping to _state: reviewed.",
+    "providers: role [producer] for 'Copernicus Sentinel programme (European Union / ESA)' is an AI guess \u2014 Assumed producer of the source Sentinel-2 imagery, based on the 'modified Copernicus Sentinel data' credit.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor] for 'Portolan' is an AI guess \u2014 Assumed processor because the Portolan mirror builds the indexes, file statistics, density maps and documentation.. Verify before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-28T11:00:39+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
