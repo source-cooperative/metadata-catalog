@@ -1,16 +1,150 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "ncei-hazards",
-  "title": "NOAA NCEI global historical hazard databases (Portolan mirror)",
-  "description": "A Portolan catalog of the NOAA NCEI / World Data Service global historical hazard databases: significant earthquakes, tsunami source events, tsunami runups and significant volcanic eruptions, paged monthly from NCEI's HazEL API. One GeoParquet of points per database with values unchanged, decoded code lists, the cross-reference ids that join the tables, PMTiles map tiles, data-driven styles, STAC metadata and agent guides. US Government work, access unrestricted; cite each database by its DOI (10.7289/V5TD9V7K, 10.7289/V5PN93H7, 10.7289/V5JW8BSH). Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-25T04:07:02.467Z",
-  "updated_at": "2026-12-25T04:07:02.467Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/ncei-hazards",
+  "title": "NOAA NCEI global historical hazard databases",
+  "description": "A monthly-refreshed Portolan mirror of NOAA NCEI / World Data Service global historical hazard databases: significant earthquakes, tsunami source events, tsunami runup observations and significant volcanic eruptions, dating back to 4360 BC. Each database is provided as a GeoParquet point layer with PMTiles map tiles and decoded code lists, linked by cross-reference ids.",
+  "keywords": [
+    "earthquake",
+    "tsunamis",
+    "volcanic-eruptions",
+    "natural-hazards",
+    "geoparquet",
+    "pmtiles",
+    "global-coverage",
+    "noaa",
+    "meteorology"
+  ],
+  "providers": [
+    {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "roles": [
+        "producer",
+        "licensor",
+        "host"
+      ]
+    },
+    {
+      "name": "World Data Service for Geophysics",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/ncei-hazards"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -77.85,
+          180.0,
+          78.37
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "-4359",
+          "2026-12-13T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/ncei-hazards/",
+      "type": "application/octet-stream",
+      "title": "Dataset files (4 x .pmtiles)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/ncei-hazards/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/ncei-hazards",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Seismogram over a wave (drawn for this mirror, not a NOAA logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.ngdc.noaa.gov/hazel/",
+      "type": "text/html",
+      "title": "NCEI HazEL, the Hazardous Event Lookup (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151",
+      "type": "text/html",
+      "title": "NCEI metadata landing page: access and use constraints"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ncei-hazards/catalog.json",
+      "type": "text/html",
+      "title": "NOAA NCEI global historical hazard databases in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/ncei-hazards",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/ncei-hazards/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/ncei-hazards",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.7289/V5TD9V7K"
+    }
+  ],
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -18,9 +152,15 @@
       "prefix": "portolan-mirrors/ncei-hazards/"
     }
   },
-  "object_count": 43,
+  "updated_at": "2026-12-25T04:07:02.467Z",
   "objects_updated_at": "2026-12-25T10:04:37+00:00",
-  "total_bytes": 22098111,
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
+  "created_at": "2026-12-25T04:07:02.467Z",
+  "featured": 0,
+  "data_mode": null,
   "exts": {
     "json": 20,
     "md": 10,
@@ -35,11 +175,19 @@
     "json": 122164,
     "md": 74801
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "cataloged_at": "2026-12-28T10:55:40+00:00"
+  "visibility": "public",
+  "account_id": "portolan-mirrors",
+  "disabled": false,
+  "object_count": 43,
+  "total_bytes": 22098111,
+  "product_id": "ncei-hazards",
+  "readme": "## README.md\n# NOAA NCEI global historical hazard databases\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ncei-hazards/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/ncei-hazards) \u00b7 [Report a problem](https://github.com/portolan-mirrors/ncei-hazards/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/ncei-hazards)\n\nA Portolan mirror of the global historical hazard databases that the [NOAA National Centers for Environmental Information (NCEI)](https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes) and the World Data Service for Geophysics compile: significant earthquakes, tsunami source events and their runup observations, and significant volcanic eruptions, back to 4360 BC. NCEI serves them through its [HazEL](https://www.ngdc.noaa.gov/hazel/) search interface and API. Here each database is one GeoParquet of points with PMTiles map tiles, data-driven styles and decoded code lists, refreshed monthly.\n\nThe four tables are linked: a tsunami names its source earthquake and eruption, each runup names its tsunami, and earthquakes and eruptions name the tsunami they caused. The [agent guide](AGENTS.md) documents the joins with DuckDB recipes.\n\n| Collection | Id | Records | Span | DOI |\n|---|---|---|---|---|\n| [Global Significant Earthquake Database](earthquakes/README.md) | `earthquakes` | 6,700 | 2150 BC to 2026-12-13 | [doi:10.7289/V5TD9V7K](https://doi.org/10.7289/V5TD9V7K) |\n| [Global Historical Tsunami Database: tsunami events](tsunami-events/README.md) | `tsunami-events` | 3,146 | 2000 BC to 2026-11-30 | [doi:10.7289/V5PN93H7](https://doi.org/10.7289/V5PN93H7) |\n| [Global Historical Tsunami Database: tsunami runups](tsunami-runups/README.md) | `tsunami-runups` | 35,177 | 2000 BC to 2026-11-30 | [doi:10.7289/V5PN93H7](https://doi.org/10.7289/V5PN93H7) |\n| [Global Significant Volcanic Eruptions Database](volcanic-eruptions/README.md) | `volcanic-eruptions` | 903 | 4360 BC to 2026-05-07 | [doi:10.7289/V5JW8BSH](https://doi.org/10.7289/V5JW8BSH) |\n\nRecord counts are `table:row_count` in each collection.json, regenerated at every sync.\n\n## License\n\nUS Government work, unrestricted access (NOAA NCEI). NCEI's ISO metadata for each database states \"Access to this dataset is unrestricted.\" and \"While every effort has been made to ensure that these data are accurate and reliable within the limits of the current state of the art, NOAA cannot assume liability for any damages caused by any errors or omissions in the data, nor as a result of the failure of the data to function on a particular system. NOAA makes no warranty, expressed or implied, nor does the fact of distribution constitute such a warranty.\" NCEI asks users to cite each database by its DOI; the citation is in each collection's README and in `sci:citation`.\n\n## How the files are built\n\n`tools/fetch.py` pages each database from the API behind [HazEL](https://www.ngdc.noaa.gov/hazel/) (`https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1`, 200 records a page, two requests at a time, retries with backoff), and a fetch is accepted only when the record count equals the API's `totalItems` and every id is unique. `tools/build_data.py` loads the records with a fixed schema, decodes every coded column into a `<column>Label` column, turns latitude and longitude into a point geometry (a record with no or half a coordinate keeps a null geometry), and writes Hilbert-ordered GeoParquet 1.1 with a bbox column, plus PMTiles from tippecanoe. Values are otherwise unchanged.\n\n## How this mirror stays current\n\nA [scheduled workflow](https://github.com/portolan-mirrors/ncei-hazards/blob/main/.github/workflows/sync.yml) pages the API each month, rebuilds only the databases whose records changed, keeps the previous GeoParquet as an archive, and republishes. See the [repository README](https://github.com/portolan-mirrors/ncei-hazards#how-this-mirror-stays-current).\n",
+  "_review": [
+    "license: AI returned 'unknown' (README does not state a license). Verify with publisher before flipping to _state: reviewed.",
+    "extent.temporal: None (probe sample) widened to ['-4359', '2026-12-13T00:00:00Z'] using README-stated coverage ['-4359', '2026-12-13']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-28T11:00:50+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
