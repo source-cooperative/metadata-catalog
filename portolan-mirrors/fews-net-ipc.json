@@ -1,16 +1,656 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "fews-net-ipc",
-  "title": "FEWS NET acute food insecurity classifications (Portolan mirror)",
-  "description": "A Portolan catalog of the Famine Early Warning Systems Network (FEWS NET) acute food insecurity classifications: IPC-compatible phases (1 Minimal to 5 Famine) for the current situation and the near- and medium-term projections of about 45 countries from January 2011, pulled each month from the public FEWS NET Data Warehouse API and joined to FEWS NET's own unit boundaries. One GeoParquet per year with every API field, PMTiles of the newest analysis in the IPC colours, a stac-geoparquet item index, and FEWS NET's regional current-situation archive from July 2009. FEWS NET classifications are IPC-compatible, not IPC consensus classifications. Data: FEWS NET, attribution required (https://fews.net/data-attribution). Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-25T04:39:15.523Z",
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/fews-net-ipc",
+  "title": "FEWS NET acute food insecurity classifications",
+  "description": "Acute food insecurity classifications from the Famine Early Warning Systems Network (FEWS NET) for current and projected conditions in monitored countries, using the IPC-compatible scale from Phase 1 (Minimal) to Phase 5 (Famine). Includes yearly unit-level GeoParquet from 2011, joined to FEWS NET unit boundaries, map tiles of the newest analysis, and regional current-situation maps from July 2009 to October 2022. These are not official IPC consensus classifications.",
+  "keywords": [
+    "food-security",
+    "agriculture",
+    "humanitarian",
+    "emergency-management",
+    "time-series",
+    "administrative-boundaries",
+    "geoparquet",
+    "pmtiles"
+  ],
+  "providers": [
+    {
+      "name": "Famine Early Warning Systems Network (FEWS NET)",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/fews-net-ipc"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -92.2414932,
+          -30.6689644,
+          88.2017592,
+          52.3753734
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2009-01-01T00:00:00Z",
+          "2027-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "item_count": 1367316
+  },
+  "assets": {
+    "acute-food-insecurity/2011": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2011/2011.parquet",
+      "type": "application/x-parquet",
+      "title": "2011.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 37119
+    },
+    "acute-food-insecurity/2012": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2012/2012.parquet",
+      "type": "application/x-parquet",
+      "title": "2012.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 47324
+    },
+    "acute-food-insecurity/2013": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2013/2013.parquet",
+      "type": "application/x-parquet",
+      "title": "2013.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 48340
+    },
+    "acute-food-insecurity/2014": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2014/2014.parquet",
+      "type": "application/x-parquet",
+      "title": "2014.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 48324
+    },
+    "acute-food-insecurity/2015": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2015/2015.parquet",
+      "type": "application/x-parquet",
+      "title": "2015.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 46968
+    },
+    "acute-food-insecurity/2016": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2016/2016.parquet",
+      "type": "application/x-parquet",
+      "title": "2016.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 37225
+    },
+    "acute-food-insecurity/2017": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2017/2017.parquet",
+      "type": "application/x-parquet",
+      "title": "2017.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 37985
+    },
+    "acute-food-insecurity/2018": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2018/2018.parquet",
+      "type": "application/x-parquet",
+      "title": "2018.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 38152
+    },
+    "acute-food-insecurity/2019": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2019/2019.parquet",
+      "type": "application/x-parquet",
+      "title": "2019.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 76924
+    },
+    "acute-food-insecurity/2020": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2020/2020.parquet",
+      "type": "application/x-parquet",
+      "title": "2020.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 135069
+    },
+    "acute-food-insecurity/2021": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2021/2021.parquet",
+      "type": "application/x-parquet",
+      "title": "2021.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 143602
+    },
+    "acute-food-insecurity/2022": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2022/2022.parquet",
+      "type": "application/x-parquet",
+      "title": "2022.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 140345
+    },
+    "acute-food-insecurity/2023": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2023/2023.parquet",
+      "type": "application/x-parquet",
+      "title": "2023.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 155151
+    },
+    "acute-food-insecurity/2024": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2024/2024.parquet",
+      "type": "application/x-parquet",
+      "title": "2024.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 153109
+    },
+    "acute-food-insecurity/2025": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2025/2025.parquet",
+      "type": "application/x-parquet",
+      "title": "2025.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 39697
+    },
+    "acute-food-insecurity/2026": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2026/2026.parquet",
+      "type": "application/x-parquet",
+      "title": "2026.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 162582
+    },
+    "acute-food-insecurity/2027": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/2027/2027.parquet",
+      "type": "application/x-parquet",
+      "title": "2027.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 13277
+    },
+    "acute-food-insecurity": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, \"type\" VARCHAR, title VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, title VARCHAR, description VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"table:row_count\" BIGINT, \"table:primary_geometry\" VARCHAR))"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Item footprint in the STAC item index"
+        }
+      ],
+      "table:row_count": 17
+    },
+    "regional-current-situation": {
+      "href": "https://data.source.coop/portolan-mirrors/fews-net-ipc/regional-current-situation/regional-current-situation.parquet",
+      "type": "application/x-parquet",
+      "title": "regional-current-situation.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "region_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Region code"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR",
+          "description": "[placename] Region name"
+        },
+        {
+          "name": "period",
+          "type": "DATE"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "scale",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cs",
+          "type": "INTEGER"
+        },
+        {
+          "name": "phase",
+          "type": "INTEGER"
+        },
+        {
+          "name": "phase_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ha0",
+          "type": "INTEGER"
+        },
+        {
+          "name": "idp",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "source_file",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Mapped area geometry (OGC:CRS84)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 6106
+    }
+  },
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "BIGINT"
+    },
+    {
+      "name": "country_code",
+      "type": "VARCHAR",
+      "description": "[admin_code] Country code"
+    },
+    {
+      "name": "country",
+      "type": "VARCHAR",
+      "description": "[placename] Country name"
+    },
+    {
+      "name": "fewsnet_region",
+      "type": "VARCHAR",
+      "description": "[placename] FEWS NET region"
+    },
+    {
+      "name": "geographic_group",
+      "type": "VARCHAR",
+      "description": "[placename] Geographic grouping"
+    },
+    {
+      "name": "year",
+      "type": "INTEGER"
+    },
+    {
+      "name": "scenario",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "scenario_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "scenario_group",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "projection_start",
+      "type": "DATE"
+    },
+    {
+      "name": "projection_end",
+      "type": "DATE"
+    },
+    {
+      "name": "reporting_date",
+      "type": "DATE"
+    },
+    {
+      "name": "phase",
+      "type": "INTEGER"
+    },
+    {
+      "name": "phase_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "description",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_allowing_for_assistance",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "classification_scale",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "unit_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "geographic_unit",
+      "type": "BIGINT"
+    },
+    {
+      "name": "fnid",
+      "type": "VARCHAR",
+      "description": "[admin_code] FEWS NET unit identifier"
+    },
+    {
+      "name": "geographic_unit_name",
+      "type": "VARCHAR",
+      "description": "[placename] Unit name"
+    },
+    {
+      "name": "geographic_unit_full_name",
+      "type": "VARCHAR",
+      "description": "[placename] Full unit name"
+    },
+    {
+      "name": "unit_layer_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "unit_set_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "unit_start_date",
+      "type": "DATE"
+    },
+    {
+      "name": "unit_end_date",
+      "type": "DATE"
+    },
+    {
+      "name": "source_organization",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source_document",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "document_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "data_usage_policy",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "preference_rating",
+      "type": "BIGINT"
+    },
+    {
+      "name": "dataseries",
+      "type": "BIGINT"
+    },
+    {
+      "name": "dataseries_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "datacollection",
+      "type": "BIGINT"
+    },
+    {
+      "name": "datacollectionperiod",
+      "type": "BIGINT"
+    },
+    {
+      "name": "datasourcedocument",
+      "type": "BIGINT"
+    },
+    {
+      "name": "datasourceorganization",
+      "type": "BIGINT"
+    },
+    {
+      "name": "collection_schedule",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "collection_status",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "collection_status_changed",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "created",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "modified",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "status_changed",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "specialization_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "dataseries_specialization_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "pct_phase3",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "pct_phase4",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "pct_phase5",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "[geometry] Unit boundary (OGC:CRS84)"
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/fews-net-ipc/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/fews-net-ipc",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Five IPC phase colours (drawn for this mirror, not a FEWS NET logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://fews.net/data/acute-food-insecurity",
+      "type": "text/html",
+      "title": "FEWS NET acute food insecurity classification data (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://fews.net/data-attribution",
+      "type": "text/html",
+      "title": "FEWS NET data attribution: terms of use and attribution policy"
+    },
+    {
+      "rel": "license",
+      "href": "https://help.fews.net/fde/v3/data-usage-policies-and-permissions",
+      "type": "text/html",
+      "title": "FEWS NET data usage policies for FDW records (all mirrored FDW records are 'Public: The source data may be made available for analysis by anyone')"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/fews-net-ipc/catalog.json",
+      "type": "text/html",
+      "title": "FEWS NET acute food insecurity classifications in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/fews-net-ipc",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/fews-net-ipc/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/fews-net-ipc",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
   "updated_at": "2026-12-25T04:39:15.523Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -18,16 +658,7 @@
       "prefix": "portolan-mirrors/fews-net-ipc/"
     }
   },
-  "object_count": 55,
-  "objects_updated_at": "2026-12-25T06:07:21+00:00",
-  "total_bytes": 1695606831,
-  "exts": {
-    "json": 25,
-    "parquet": 19,
-    "md": 6,
-    "png": 3,
-    "pmtiles": 2
-  },
+  "visibility": "public",
   "ext_bytes": {
     "parquet": 1584224348,
     "pmtiles": 110696722,
@@ -35,11 +666,32 @@
     "json": 87659,
     "md": 43811
   },
-  "store_format": null,
-  "_state": "seed",
+  "account_id": "portolan-mirrors",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:25+00:00"
+  "created_at": "2026-12-25T04:39:15.523Z",
+  "product_id": "fews-net-ipc",
+  "object_count": 55,
+  "disabled": false,
+  "exts": {
+    "json": 25,
+    "parquet": 19,
+    "md": 6,
+    "png": 3,
+    "pmtiles": 2
+  },
+  "featured": 0,
+  "total_bytes": 1695606831,
+  "objects_updated_at": "2026-12-25T06:07:21+00:00",
+  "data_mode": null,
+  "readme": "## README.md\n# FEWS NET acute food insecurity classifications\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/fews-net-ipc/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/fews-net-ipc) \u00b7 [Report a problem](https://github.com/portolan-mirrors/fews-net-ipc/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/fews-net-ipc)\n\nA Portolan mirror of the acute food insecurity classifications of the [Famine Early Warning Systems Network (FEWS NET)](https://fews.net/). FEWS NET classifies the current and projected severity of acute food insecurity in the countries it monitors on the IPC Acute Food Insecurity scale, from Phase 1 (Minimal) to Phase 5 (Famine). FEWS NET's projections are meant to help \"decision-makers anticipate, plan for, and respond to humanitarian crises\" ([How We Make Projections](https://fews.net/about/projections)). Here the classifications are one GeoParquet per year, joined to FEWS NET's unit boundaries, with map tiles of the newest analysis in the IPC colours, refreshed monthly.\n\nFEWS NET's analysis is IPC-compatible: \"IPC-compatible analysis uses key IPC protocols, but it is not necessarily built on multi-partner technical consensus\" ([FEWS NET](https://fews.net/about/integrated-phase-classification)). It is not the official IPC classification; the [collection agent guide](acute-food-insecurity/AGENTS.md#phase-versus-ipc-classification) explains the differences.\n\n| Collection | Id | Rows | Span |\n|---|---|---|---|\n| [FEWS NET acute food insecurity classifications by unit, 2011 to present](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/fews-net-ipc/acute-food-insecurity/collection.json) ([README](acute-food-insecurity/README.md)) | `acute-food-insecurity` | 1,361,193 | 2011-01 to 2027-05 |\n| [FEWS NET regional current-situation maps, July 2009 to October 2022](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/fews-net-ipc/regional-current-situation/collection.json) ([README](regional-current-situation/README.md)) | `regional-current-situation` | 6,106 | 2009-07 to 2022-10 |\n\nRow counts are `table:row_count` in each collection.json, regenerated at every sync. Start with the [agent guide](AGENTS.md).\n\n## License\n\nFEWS NET data and information use and attribution policy (attribution required). Attribute the data to FEWS NET and link to [fews.net](https://fews.net/); pass the same attribution requirement on to anyone you share the data with; do not imply that FEWS NET endorses your use. The full terms are on FEWS NET's [data attribution page](https://fews.net/data-attribution).\n\n## How this mirror stays current\n\nA [scheduled workflow](https://github.com/portolan-mirrors/fews-net-ipc/blob/main/.github/workflows/sync.yml) asks the FEWS NET Data Warehouse each month whether any record changed since the last sync. When one did, it pulls every record again, rebuilds and uploads only the year partitions whose rows changed (keeping each replaced partition as an archive), rebuilds the map tiles, and republishes the metadata. See the [repository README](https://github.com/portolan-mirrors/fews-net-ipc#how-this-mirror-stays-current).\n",
+  "_review": [
+    "license: AI returned 'unknown' (README does not state a license). Verify with publisher before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-29T09:20:49+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
