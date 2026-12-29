@@ -1,33 +1,393 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "gm-seus-solar",
-  "title": "GM-SEUS: ground-mounted solar energy in the US (Portolan mirror)",
-  "description": "Portolan catalog of GM-SEUS v2.1 (Stid et al., Michigan State University): 18,502 commercial- and utility-scale ground-mounted solar arrays and 3.4 million panel-rows in the conterminous United States, as GeoParquet and PMTiles with STAC metadata, styles and agent guides. Licence CC BY 4.0 (from the Zenodo record, doi:10.5281/zenodo.21445384). Mirror maintained at github.com/portolan-mirrors/gm-seus-solar; contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-25T14:35:03.953Z",
-  "updated_at": "2026-12-25T14:35:03.953Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/gm-seus-solar/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/gm-seus-solar",
+  "title": "GM-SEUS: ground-mounted solar energy in the United States (arrays and panel-rows)",
+  "description": "A mirror of GM-SEUS v2.1 (Ground-Mounted Solar Energy in the United States), mapping 18,502 commercial- and utility-scale ground-mounted solar arrays and 3,429,157 panel-rows in the conterminous United States. Array records carry attributes such as capacity, installation year, mount type and module technology, with some values estimated where sources did not report them. The two collections are provided as GeoParquet with PMTiles.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "solar-energy",
+    "photovoltaics",
+    "energy-infrastructure",
+    "land-use",
+    "geoparquet",
+    "pmtiles"
+  ],
+  "providers": [
+    {
+      "name": "Stid et al. (GM-SEUS team, Michigan State University)",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/gm-seus-solar"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -124.2131367,
+          24.6331671,
+          -67.1473534,
+          48.9990804
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
     }
   },
-  "object_count": 21,
-  "objects_updated_at": "2026-12-25T15:11:18+00:00",
-  "total_bytes": 840449378,
-  "exts": {
-    "json": 8,
-    "md": 6,
-    "png": 3,
-    "parquet": 2,
-    "pmtiles": 2
+  "summaries": {
+    "item_count": 3447659
   },
+  "assets": {
+    "arrays": {
+      "href": "https://data.source.coop/portolan-mirrors/gm-seus-solar/arrays/arrays.parquet",
+      "type": "application/x-parquet",
+      "title": "arrays.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "nativeID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "instYr",
+          "type": "BIGINT"
+        },
+        {
+          "name": "capMWDC",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "capMWAC",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "storage",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "storTech",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "storMW",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "storMWh",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "storInstYr",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "modType",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "grndCvr",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tilt",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mount",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "latitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Array latitude, paired with longitude"
+        },
+        {
+          "name": "longitude",
+          "type": "DOUBLE",
+          "description": "[latlon] Array longitude, paired with latitude"
+        },
+        {
+          "name": "newBound",
+          "type": "BIGINT"
+        },
+        {
+          "name": "totArea",
+          "type": "BIGINT"
+        },
+        {
+          "name": "totRowArea",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "numRow",
+          "type": "BIGINT"
+        },
+        {
+          "name": "GCR1",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "GCR2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "effInit",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "STATEFP",
+          "type": "VARCHAR",
+          "description": "[admin_code] State FIPS code"
+        },
+        {
+          "name": "COUNTYFP",
+          "type": "VARCHAR",
+          "description": "[admin_code] County FIPS code"
+        },
+        {
+          "name": "instYrEst",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "capMWDCest",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "capMWACest",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "avgAzimuth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "avgLength",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "avgWidth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "avgSpace",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tiltEst",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arrayID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sourceConf",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Solar array outline (OGC:CRS84)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box of the array geometry"
+        }
+      ],
+      "table:row_count": 18502
+    },
+    "panels": {
+      "href": "https://data.source.coop/portolan-mirrors/gm-seus-solar/panels/panels.parquet",
+      "type": "application/x-parquet",
+      "title": "panels.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "panelID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pnlSource",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "arrayID",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "rowArea",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "rowWidth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "rowLength",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "rowAzimuth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "rowMount",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "rowSpace",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Solar panel-row outline (OGC:CRS84)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box of the panel-row geometry"
+        }
+      ],
+      "table:row_count": 3429157
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/gm-seus-solar/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/gm-seus-solar",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Rows of solar panels (catalog icon, not a publisher logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://zenodo.org/records/21445384",
+      "type": "text/html",
+      "title": "GM-SEUS v2.1 on Zenodo (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.21445384",
+      "type": "text/html",
+      "title": "GM-SEUS v2.1 dataset DOI (Zenodo)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://doi.org/10.1038/s41597-025-05862-4",
+      "type": "text/html",
+      "title": "Stid et al. (2025), A harmonized dataset of ground-mounted solar energy in the US with enhanced metadata, Scientific Data"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gm-seus-solar/catalog.json",
+      "type": "text/html",
+      "title": "GM-SEUS: ground-mounted solar energy in the United States (arrays and panel-rows) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/gm-seus-solar",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/gm-seus-solar/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/gm-seus-solar",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.21445384"
+    }
+  ],
+  "featured": 0,
+  "visibility": "public",
+  "account_id": "portolan-mirrors",
+  "total_bytes": 840449378,
   "ext_bytes": {
     "parquet": 465059102,
     "pmtiles": 374560018,
@@ -35,11 +395,37 @@
     "json": 54470,
     "md": 39775
   },
-  "store_format": null,
-  "_state": "seed",
+  "updated_at": "2026-12-25T14:35:03.953Z",
+  "product_id": "gm-seus-solar",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:32+00:00"
+  "object_count": 21,
+  "created_at": "2026-12-25T14:35:03.953Z",
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/gm-seus-solar/"
+    }
+  },
+  "disabled": false,
+  "data_mode": null,
+  "exts": {
+    "json": 8,
+    "md": 6,
+    "png": 3,
+    "parquet": 2,
+    "pmtiles": 2
+  },
+  "objects_updated_at": "2026-12-25T15:11:18+00:00",
+  "readme": "## README.md\n# GM-SEUS: ground-mounted solar energy in the United States (arrays and panel-rows)\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gm-seus-solar/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/gm-seus-solar) \u00b7 [Report a problem](https://github.com/portolan-mirrors/gm-seus-solar/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/gm-seus-solar)\n\nMirror of [GM-SEUS v2.1](https://zenodo.org/records/21445384), the Ground-Mounted Solar Energy in the United States dataset by Stid et al. (Michigan State University): 18,502 commercial- and utility-scale solar arrays and 3,429,157 panel-rows, with array metadata (capacity, installation year, mount and module technology). Two collections, as GeoParquet with PMTiles. CC BY 4.0. Start with the [agent guide](AGENTS.md).\n\n## Collections\n\n| Collection | GeoPackage in `GMSEUS.zip` | Records | Docs |\n|---|---|---|---|\n| [Solar arrays](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gm-seus-solar/arrays/collection.json) | `GMSEUS_Arrays_Final_2025_v2_1.gpkg` | 18,502 | [README](arrays/README.md) \u00b7 [agent guide](arrays/AGENTS.md) |\n| [Solar panel-rows](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gm-seus-solar/panels/collection.json) | `GMSEUS_Panels_Final_2025_v2_0.gpkg` | 3,429,157 | [README](panels/README.md) \u00b7 [agent guide](panels/AGENTS.md) |\n\nThe archive also holds the NAIP-only arrays and panel-rows, the panel-rows without quality\ncontrol, the rooftop arrays and two random-forest tables, and the record has a separate\n`LabeledImages.zip` of image chips for deep learning. This mirror carries the two layers the\nREADME calls the \"Final array dataset\" and the \"Final panel-row dataset\". It leaves out the\nrest: the v2.1 README calls the rooftop layer \"intended as an exclusionary resource\", and\nsays that as of v2.0 the training tables and labeled images \"have not been updated beyond\nv1.0\".\n\n## Array area by state\n\nThe total array footprint (`totArea`, m\u00b2: \"total land footprint of panel-rows and the space\nbetween them\", README) by state, straight from the bucket:\n\n```sql\nSELECT STATEFP, count(*) AS arrays,\n       round(sum(totArea) / 1e6, 1) AS area_km2,\n       round(sum(capMWDC)) AS capacity_mw_dc\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gm-seus-solar/arrays/arrays.parquet')\nGROUP BY STATEFP\nORDER BY area_km2 DESC\nLIMIT 10;\n```\n\nMeasured at build time (`State` is the Census postal code of `STATEFP`):\n\n| `STATEFP` | State | Arrays | Array area (km\u00b2) | DC capacity (MW) |\n|---|---|---|---|---|\n| 48 | TX | 531 | 875.4 | 51,004 |\n| 06 | CA | 5,078 | 622.9 | 36,113 |\n| 12 | FL | 382 | 248.6 | 17,260 |\n| 04 | AZ | 648 | 166.5 | 10,021 |\n| 37 | NC | 967 | 146.2 | 10,218 |\n| 13 | GA | 466 | 127.5 | 8,254 |\n| 32 | NV | 196 | 124.6 | 6,001 |\n| 18 | IN | 338 | 98.2 | 7,592 |\n| 51 | VA | 237 | 96.2 | 6,374 |\n| 39 | OH | 300 | 92.9 | 5,590 |\n\nIn all, 3,686 km\u00b2 over 49 values of\n`STATEFP`.\n\n## Uses and limits\n\n- **What it is for.** The request that started this mirror\n  ([portolan-data#206](https://github.com/portolan-sdi/portolan-data/issues/206)): measure the land area of solar, and join arrays to land\n  cover and grid data. `totArea`, `capMWDC` and the outlines support that directly.\n- **Accuracy, as the authors state it.** The v2.0 README gives the installation-year method,\n  \"extending range to 2006\u20132024\", an \"MAE: 1.84 years\" (`instYr` here also holds earlier\n  years, from other sources). The v2.1 README: \"When restricted to arrays verifiable through\n  high-resolution satellite and aerial imagery (hand-delineated spatial data sources and/or\n  containing panel-row information ~ low commission error), the dataset contains 15,835\n  arrays, representing 179 GW<sub>DC</sub> and 3,032 km<sup>2</sup>\". `sourceConf` rates each\n  geometry `high`, `medium` or `low`; filter on it when false positives matter.\n- **Not for.** Rooftop solar (the README's rooftop layer is not mirrored), or reported\n  capacity where `capMWDC` equals the estimate `capMWDCest` (the README: \"gaps filled in by\n  **capMWDCest**\"), or battery storage sizes (see Known gaps).\n\n## Known gaps\n\n- **Battery storage values.** The README lists `storMW`, `storMWh` and `storInstYr`\n  \"from LBNL USS\", but every row holds -9999 in v2.1 (the [arrays agent guide](arrays/AGENTS.md) has the check).\n- **Panel-rows and arrays.** The v2.1 archive pairs the `v2_1` arrays file with the `v2_0` panel-rows file. 76,775 panel-rows name one of\n  314 `arrayID` values that are not in the arrays layer, and\n  1,044 have none.\n- **Undocumented or mislabelled panel columns.** The panel-row `Source` holds array-source\n  names; the outline source the README describes is in `pnlSource`, which the README does not\n  list. `rowAzimuth` runs to 540 degrees.\n- **Coverage.** Commercial- and utility-scale ground-mounted solar in the conterminous United\n  States; the README calls the rooftop layer \"Non-exhaustive\" and rooftop systems are not in\n  these collections.\n- **Estimates fill gaps.** Capacity, installation year, tilt and ground-cover ratio are\n  reported where a source gave them and estimated otherwise; the README describes each\n  estimate.\n\n## The source\n\nThe GM-SEUS team publishes each version on Zenodo under the concept DOI\n[10.5281/zenodo.14827818](https://doi.org/10.5281/zenodo.14827818). This mirror converts\n[v2.1](https://zenodo.org/records/21445384) (published 2026-07-19). The README of v2.1: \"All input\ndatasets and solar panel-row delineation results are up-to-date through November 7th, 2025.\"\nThe processing code is at [github.com/stidjaco/GMSEUS](https://github.com/stidjaco/GMSEUS).\n\n## License and citation\n\nGM-SEUS is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): the Zenodo record's licence field is\n`cc-by-4.0`. This catalog's converted files, styles, the data layer of the thumbnails and the\ndocumentation are shared under CC BY 4.0 too. The thumbnails draw the data over the\nEsri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community; that basemap is Esri's, under Esri's terms, and not covered by CC BY 4.0.\n\nGM-SEUS compiles boundaries from other datasets, each under its own licence. The authors'\n`sourceDataLicenses.xlsx` (in `Documentation.zip` on the record) lists, among others,\nOpenStreetMap under the ODbL and TZ-SAM under CC BY-NC 4.0, and marks each as compliant with\nGM-SEUS. The `Source` column names the dataset each array is attributed to (arrays with\n`newBound = 1` have an outline GM-SEUS re-derived from panel-rows); check that source's terms\nfor reuse beyond CC BY 4.0.\n\nCite the dataset and the article:\n\n> Stid, J., Kendall, A., Rapp, J., James Bingaman, Anctil, A., & Hyndman, D. (2026). GM-SEUS 2025: A harmonized dataset of ground-mounted solar energy in the US with enhanced metadata (Version v2.1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.21445384\n\n> Stid, J.T., Kendall, A.D., Anctil, A., Rapp, J., Bingaman, J.C., Hyndman, D.W. A harmonized dataset of ground-mounted solar energy in the US with enhanced metadata. Sci Data 12, 1586 (2025). https://doi.org/10.1038/s41597-025-05862-4\n\n## Contact\n\nThe mirror is maintained in [portolan-mirrors/gm-seus-solar](https://github.com/portolan-mirrors/gm-seus-solar) and answers\n[portolan-data#206](https://github.com/portolan-sdi/portolan-data/issues/206). Report a problem in its [issue tracker](https://github.com/portolan-mirrors/gm-seus-solar/issues), or write to\nnissim@radiant.earth. Questions about the data itself go to the GM-SEUS authors (the Zenodo record and\nthe [code repository](https://github.com/stidjaco/GMSEUS)).\n",
+  "_review": [
+    "providers: role [producer, licensor] for 'Stid et al. (GM-SEUS team, Michigan State University)' is an AI guess \u2014 Producer is stated; licensor is assumed from their authorship of the CC BY 4.0 Zenodo record.. Verify before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-29T09:18:04+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
