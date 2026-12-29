@@ -1,25 +1,168 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "gebco",
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/gebco",
   "title": "GEBCO global bathymetry and land elevation grids",
-  "description": "Portolan catalog of the GEBCO global grid (elevation of ocean and land, and the Type Identifier grid) at 15 arc-seconds, one item per yearly edition: Cloud Optimized GeoTIFFs, full-resolution pictures, overviews and stac-geoparquet indexes. Public domain (GEBCO terms of use), attribution requested; not for navigation. Contact: nissim@radiant.earth",
-  "keywords": [],
-  "created_at": "2026-12-25T21:54:31.059Z",
-  "updated_at": "2026-12-25T21:54:31.059Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/gebco/"
+  "description": "GEBCO's global terrain model of ocean bathymetry and land elevation, in metres on a 15 arc-second grid, with a companion Type Identifier (TID) grid recording the source type of each cell. This mirror provides the 2025 and 2026 yearly editions as Cloud Optimized GeoTIFFs with preview images and STAC-GeoParquet indexes.",
+  "license": "other",
+  "keywords": [
+    "elevation",
+    "digital-elevation-model",
+    "bathymetry",
+    "topography",
+    "oceanography",
+    "global-coverage",
+    "cloud-optimized-geotiff"
+  ],
+  "providers": [
+    {
+      "name": "General Bathymetric Chart of the Oceans (GEBCO), a joint project of IHO and IOC-UNESCO",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "British Oceanographic Data Centre (Seabed 2030 Global Center)",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Centre for Environmental Data Analysis (CEDA)",
+      "roles": [
+        "host"
+      ]
+    },
+    {
+      "name": "Portolan mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/gebco"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
     }
   },
-  "object_count": 30,
-  "objects_updated_at": "2026-12-25T22:37:25+00:00",
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/gebco/",
+      "type": "image/tiff; application=geotiff",
+      "title": "Dataset files (8 x .tif)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/gebco/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/gebco",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use",
+      "type": "text/html",
+      "title": "Terms of use for the GEBCO Grid (public domain, attribution requested)"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/logo.png",
+      "type": "image/png",
+      "title": "Portolan Mirrors logo (the host's)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+      "type": "text/html",
+      "title": "GEBCO gridded bathymetry data (original source)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/copernicus-dem/catalog.json",
+      "type": "application/json",
+      "title": "Copernicus DEM GLO-30 (land only, 30 m), a Portolan catalog"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gebco/catalog.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/gebco",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/gebco/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/gebco",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa"
+    }
+  ],
+  "ext_bytes": {
+    "tif": 1121040682,
+    "png": 732762,
+    "json": 100922,
+    "parquet": 91937,
+    "md": 23709
+  },
   "total_bytes": 1121990012,
   "exts": {
     "json": 11,
@@ -28,18 +171,34 @@
     "png": 3,
     "parquet": 2
   },
-  "ext_bytes": {
-    "tif": 1121040682,
-    "png": 732762,
-    "json": 100922,
-    "parquet": 91937,
-    "md": 23709
+  "visibility": "public",
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/gebco/"
+    }
   },
-  "store_format": null,
-  "_state": "seed",
+  "data_mode": null,
+  "created_at": "2026-12-25T21:54:31.059Z",
+  "updated_at": "2026-12-25T21:54:31.059Z",
+  "objects_updated_at": "2026-12-25T22:37:25+00:00",
+  "product_id": "gebco",
+  "account_id": "portolan-mirrors",
+  "disabled": false,
+  "object_count": 30,
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:26+00:00"
+  "featured": 0,
+  "readme": "## README.md\n# GEBCO global bathymetry and land elevation grids\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gebco/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/gebco) \u00b7 [Report a problem](https://github.com/portolan-mirrors/gebco/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/gebco)\n\nThe [General Bathymetric Chart of the Oceans](https://www.gebco.net/) (GEBCO), a joint project of the\nInternational Hydrographic Organization and the Intergovernmental Oceanographic Commission\nof UNESCO, publishes a global terrain model for ocean and land every year: elevation in metres\non a 15 arc-second grid, with a Type Identifier (TID) grid that records the source of each\ncell. The Seabed 2030 Global Center at the British Oceanographic Data Centre compiles it and\narchives it at CEDA as netCDF and GeoTIFF tiles, which are not cloud-optimized.\n\nThis catalog makes the grid readable over HTTP, one item per edition (now 2025, 2026):\n\n| Collection | What | Docs |\n|---|---|---|\n| [Elevation](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gebco/elevation/collection.json) | Int16 metres, linked COG checked against BODC's netCDF, plus a full-resolution picture | [README](elevation/README.md), [agent guide](elevation/AGENTS.md) |\n| [TID](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gebco/tid/collection.json) | Source-type codes, Byte COG with GEBCO's colours | [README](tid/README.md), [agent guide](tid/AGENTS.md) |\n\nFor land at 30 m, see the [Copernicus DEM GLO-30 catalog](https://data.source.coop/portolan-mirrors/copernicus-dem/catalog.json).\n\n## License and terms\n\nGEBCO's [terms of use](https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use) say:\n\n> The GEBCO Grid is placed in the public domain and may be used free of charge. Use of the GEBCO Grid indicates that the user accepts the conditions of use and disclaimer information given below.\n\nThey let users copy, publish, distribute, adapt and commercially exploit the grid, and say\nusers must \"Acknowledge the source of The GEBCO Grid\", must \"Not use The GEBCO Grid in a way\nthat suggests any official status or that GEBCO, or the IHO or IOC, endorses any particular\napplication of The GEBCO Grid\", and must \"Not mislead others or misrepresent The GEBCO Grid or\nits source\". The disclaimer:\n\n> The GEBCO Grid should NOT be used for navigation or for any other purpose involving safety at sea.\n\nThe STAC `license` is `other` because public domain has no SPDX identifier; the `license`\nlink points at the terms. The CEDA archive's readme for the same files names the\n[Open Government Licence v3](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/);\nthis catalog follows GEBCO's own terms page.\n\nCite ([the GEBCO_2026 Grid page](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid)):\n\n> GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. NERC EDS British Oceanographic Data Centre NOC. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa\n\n## How this mirror stays current\n\nGEBCO releases a new global grid every year (the 2026 edition came out in\nApril 2026). A weekly GitHub Actions job in the [source repository](https://github.com/portolan-mirrors/gebco)\nreads CEDA's JSON listing of `bodc/gebco/global/`, the size and MD5 of every file of every\nmirrored edition, and the ETag of each linked elevation COG. Nothing is downloaded when\nnothing changed. A new `gebco_<year>` folder, or a changed file, opens an issue that names the\nchange; the rebuild is the documented `tools/convert.py`, `tools/make_visuals.py`,\n`tools/build_catalog.py` sequence (see the repository's AGENTS.md), and a new edition becomes\na new item beside the old ones.\n",
+  "_review": [
+    "license: GEBCO places the grid in the public domain under its own terms of use (https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use), which require source attribution, forbid implying endorsement or misrepresenting the data, and state it should not be used for navigation or safety at sea. The CEDA archive readme for the same files names the Open Government Licence v3.",
+    "providers: role [processor] for 'Portolan mirrors' is an AI guess \u2014 Assumed processor because the portolan-mirrors source repository converts the source files to COGs and builds the catalog.. Verify before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-29T09:15:55+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
