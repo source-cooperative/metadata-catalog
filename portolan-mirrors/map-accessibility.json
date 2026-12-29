@@ -1,26 +1,162 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "map-accessibility",
-  "title": "Malaria Atlas Project travel time and friction surfaces (Portolan mirror)",
-  "description": "Portolan mirror of the Malaria Atlas Project's global accessibility surfaces at 30 arc seconds: travel time to cities (2015), to healthcare (2019, motorized and walking-only), and the three friction surfaces behind them (Weiss et al. 2018, 2020). Lossless COGs, STAC items and documentation. Licence CC BY 3.0 Unported (MAP open access policy). Contact: nissim@radiant.earth",
-  "keywords": [],
-  "created_at": "2026-12-25T14:27:49.911Z",
-  "updated_at": "2026-12-25T14:27:49.911Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/map-accessibility/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/map-accessibility",
+  "title": "Malaria Atlas Project: travel time and friction surfaces",
+  "description": "Global raster surfaces from the Malaria Atlas Project at 30 arc-second (about 1 km) resolution, giving travel time to the nearest city (2015) and to health facilities (2019, motorized and walking-only), plus the three friction (travel speed) surfaces they are computed from. This Portolan mirror provides them as lossless Cloud-Optimized GeoTIFFs with STAC metadata.",
+  "license": "CC-BY-3.0",
+  "keywords": [
+    "travel-time",
+    "accessibility",
+    "friction-surface",
+    "healthcare-access",
+    "global-coverage",
+    "cloud-optimized-geotiff"
+  ],
+  "providers": [
+    {
+      "name": "Malaria Atlas Project",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/map-accessibility"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -60.0,
+          180.0,
+          85.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2015-01-01T00:00:00Z",
+          "2019-01-01T00:00:00Z"
+        ]
+      ]
     }
   },
-  "object_count": 39,
-  "objects_updated_at": "2026-12-25T15:33:44+00:00",
-  "total_bytes": 4088412361,
+  "assets": {
+    "friction": {
+      "href": "https://data.source.coop/portolan-mirrors/map-accessibility/friction/",
+      "type": "image/tiff; application=geotiff",
+      "title": "friction/ (6 \u00d7 .tif)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -180.0,
+        -60.0,
+        180.0,
+        85.0
+      ]
+    },
+    "travel-time": {
+      "href": "https://data.source.coop/portolan-mirrors/map-accessibility/travel-time/",
+      "type": "image/tiff; application=geotiff",
+      "title": "travel-time/ (6 \u00d7 .tif)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -180.0,
+        -60.0,
+        180.0,
+        85.0
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/map-accessibility/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/map-accessibility",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/3.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 3.0 Unported (CC BY 3.0)"
+    },
+    {
+      "rel": "via",
+      "href": "https://malariaatlas.org/project-resources/accessibility-to-healthcare/",
+      "type": "text/html",
+      "title": "MAP project page: Accessibility to Healthcare (downloads)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/map-accessibility/catalog.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/map-accessibility",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/map-accessibility/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/map-accessibility",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "MAP's travel-time colours behind a globe outline (not a MAP logo)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.1038/nature25181"
+    }
+  ],
+  "created_at": "2026-12-25T14:27:49.911Z",
   "exts": {
     "json": 16,
     "tif": 12,
@@ -28,6 +164,27 @@
     "png": 3,
     "parquet": 2
   },
+  "updated_at": "2026-12-25T14:27:49.911Z",
+  "visibility": "public",
+  "data_mode": null,
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
+  "objects_updated_at": "2026-12-25T15:33:44+00:00",
+  "product_id": "map-accessibility",
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/map-accessibility/"
+    }
+  },
+  "account_id": "portolan-mirrors",
+  "disabled": false,
+  "total_bytes": 4088412361,
+  "featured": 0,
+  "object_count": 39,
   "ext_bytes": {
     "tif": 4087554959,
     "png": 656617,
@@ -35,11 +192,13 @@
     "parquet": 62801,
     "md": 26620
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "cataloged_at": "2026-12-28T10:55:38+00:00"
+  "readme": "## README.md\n# Malaria Atlas Project: travel time and friction surfaces\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/map-accessibility/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/map-accessibility) \u00b7 [Report a problem](https://github.com/portolan-mirrors/map-accessibility/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/map-accessibility)\n\nHow long it takes to reach the nearest city or health facility from every square kilometre of land, and the friction surfaces those travel times are computed from. This is a Portolan mirror of the six global surfaces the Malaria Atlas Project (MAP) lists on its [Accessibility to Healthcare](https://malariaatlas.org/project-resources/accessibility-to-healthcare/) page, at 30 arc seconds (about 1 km at the equator). MAP serves them as zips built on request by its GeoServer; this catalog holds lossless COGs of the GeoTIFFs inside, with STAC items, stac-geoparquet indexes, pictures, styles and documentation.\n\n## Collections\n\n| Collection | Items | Docs |\n|---|---|---|\n| [MAP travel time to cities and to healthcare](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/map-accessibility/travel-time/collection.json) | `travel-time-cities-2015`, `travel-time-healthcare-motorized-2019`, `travel-time-healthcare-walking-2019` | [README](travel-time/README.md) \u00b7 [guide](travel-time/AGENTS.md) |\n| [MAP friction surfaces (travel speed)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/map-accessibility/friction/collection.json) | `friction-2015`, `friction-motorized-2019`, `friction-walking-2019` | [README](friction/README.md) \u00b7 [guide](friction/AGENTS.md) |\n\n| Surface | MAP's label (release year) | Reference year | Paper |\n|---|---|---|---|\n| `travel-time-cities-2015` | Travel time to cities (2018) | 2015 | [Weiss et al. (2018)](https://doi.org/10.1038/nature25181) |\n| `travel-time-healthcare-motorized-2019` | Motorized travel time to healthcare (2020) | 2019 | [Weiss et al. (2020)](https://doi.org/10.1038/s41591-020-1059-1) |\n| `travel-time-healthcare-walking-2019` | Walking-only travel time to healthcare (2020) | 2019 | [Weiss et al. (2020)](https://doi.org/10.1038/s41591-020-1059-1) |\n| `friction-2015` | Friction surface (2018) | 2015 | [Weiss et al. (2018)](https://doi.org/10.1038/nature25181) |\n| `friction-motorized-2019` | Motorized friction surface (2020) | 2019 | [Weiss et al. (2020)](https://doi.org/10.1038/s41591-020-1059-1) |\n| `friction-walking-2019` | Walking-only friction surface (2020) | 2019 | [Weiss et al. (2020)](https://doi.org/10.1038/s41591-020-1059-1) |\n\nMAP's page and file names date the healthcare surfaces 2020, the year of the paper. Their reference year is 2019: MAP's records title the friction surfaces \"for a nominal year 2019\" and say the facility lists \"were extracted in mid-2019\". The cities surfaces are \"in 2015\" (the paper's title) and appeared in 2018.\n\n## Quick start: travel time from one village\n\n[Shimshal](https://en.wikipedia.org/wiki/Shimshal), a village in northern Pakistan (36.4366\u00b0 N 75.326\u00b0 E per Wikipedia). Python with `duckdb` and `rasterio`:\n\n```python\nimport duckdb, rasterio\nrows = duckdb.execute(\"\"\"\n    SELECT id, assets.data.href\n    FROM read_parquet('https://data.source.coop/portolan-mirrors/map-accessibility/travel-time/items.parquet')\n    ORDER BY id\"\"\").fetchall()\nlon, lat = 75.326, 36.4366  # Shimshal, Village in northern Pakistan\nfor item_id, href in rows:\n    with rasterio.open(href) as ds:\n        minutes = float(next(ds.sample([(lon, lat)]))[0])\n    print(f\"{item_id}: {minutes:,.0f} min\")\n```\n\n<!-- output -->\n```text\ntravel-time-cities-2015: 432 min\ntravel-time-healthcare-motorized-2019: 85 min\ntravel-time-healthcare-walking-2019: 1,045 min\n```\n\n## Licence\n\n[Creative Commons Attribution 3.0 Unported (CC BY 3.0)](https://creativecommons.org/licenses/by/3.0/), for every surface in both collections. MAP's [open access policy](https://malariaatlas.org/open-access-policy/) says: \"Our maps are available to all users under the \u201cCreative Commons Attribution 3.0 Unported License\u201d and can be downloaded from this site. We ask that any use of these maps provides the correct citation.\" MAP's GeoServer records and its download page state no licence of their own for these layers. Google Earth Engine, which hosts copies of the same surfaces ([`Oxford_MAP_accessibility_to_cities_2015_v1_0`](https://developers.google.com/earth-engine/datasets/catalog/Oxford_MAP_accessibility_to_cities_2015_v1_0), [`Oxford_MAP_friction_surface_2015_v1_0`](https://developers.google.com/earth-engine/datasets/catalog/Oxford_MAP_friction_surface_2015_v1_0), [`Oxford_MAP_accessibility_to_healthcare_2019`](https://developers.google.com/earth-engine/datasets/catalog/Oxford_MAP_accessibility_to_healthcare_2019), [`Oxford_MAP_friction_surface_2019`](https://developers.google.com/earth-engine/datasets/catalog/Oxford_MAP_friction_surface_2019)), lists each as \"licensed under a Creative Commons Attribution 4.0 International License\". This mirror copies MAP's files, so it applies MAP's own statement, the older of the two. Credit MAP and cite the paper of each surface.\n\n## Cite\n\n- Weiss, D. J., Nelson, A., Gibson, H. S., Temperley, W., Peedell, S., Lieber, A., Hancher, M., Poyart, E., Belchior, S., Fullman, N., Mappin, B., Dalrymple, U., Rozier, J., Lucas, T. C. D., Howes, R. E., Tusting, L. S., Kang, S. Y., Cameron, E., Bisanzio, D., Battle, K. E., Bhatt, S. & Gething, P. W. (2018). A global map of travel time to cities to assess inequalities in accessibility in 2015. Nature 553, 333-336. https://doi.org/10.1038/nature25181\n- Weiss, D. J., Nelson, A., Vargas-Ruiz, C. A., Gligori\u0107, K., Bavadekar, S., Gabrilovich, E., Bertozzi-Villa, A., Rozier, J., Gibson, H. S., Shekel, T., Kamath, C., Lieber, A., Schulman, K., Shao, Y., Qarkaxhija, V., Nandi, A. K., Keddie, S. H., Rumisha, S., Amratia, P., Arambepola, R., Chestnutt, E. G., Millar, J. J., Symons, T. L., Cameron, E., Battle, K. E., Bhatt, S. & Gething, P. W. (2020). Global maps of travel time to healthcare facilities. Nature Medicine 26, 1835-1838. https://doi.org/10.1038/s41591-020-1059-1\n\n## How this mirror stays current\n\nA weekly GitHub Actions job ([sync.yml](https://github.com/portolan-mirrors/map-accessibility/blob/main/.github/workflows/sync.yml)) reads MAP's project page and, for each surface, its GeoServer CSW record and WCS coverage description (13 small requests), and compares their SHA-256 with the state this catalog was built from ([sync/state.json](https://data.source.coop/portolan-mirrors/map-accessibility/sync/state.json)). With no change it stops. A changed record, and once a quarter regardless, makes it download the six zips (about 4.1 GB, one at a time) and hash each GeoTIFF. Only a surface whose GeoTIFF changed is converted again, gets a new picture and is uploaded; then the tree is rebuilt, gated and published. A surface MAP adds to its page is reported in the run summary and left out until `tools/surfaces.json` describes it. `updated` on the catalog and collections is the last rebuild.\n\n## Gaps\n\n- MAP's page also links a generic accessibility mapping script in R; it is code, not data, and is not mirrored.\n- MAP publishes no checksums. `map:source_sha256` is computed here from the GeoTIFF inside each zip.\n\nAgents: read [AGENTS.md](AGENTS.md). Data browser and download: [https://source.coop/portolan-mirrors/map-accessibility](https://source.coop/portolan-mirrors/map-accessibility).\n",
+  "_review": [
+    "providers: role [processor] for 'Portolan' is an AI guess \u2014 Assumed the Portolan mirror project (portolan-mirrors) is the processor, since the catalog holds COGs and STAC metadata converted from MAP's GeoTIFFs.. Verify before flipping to _state: reviewed.",
+    "extent.temporal: None (probe sample) widened to ['2015-01-01T00:00:00Z', '2019-01-01T00:00:00Z'] using README-stated coverage ['2015', '2019']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-29T09:21:34+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
