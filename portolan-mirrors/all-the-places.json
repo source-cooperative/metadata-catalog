@@ -1,26 +1,167 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "all-the-places",
-  "title": "All The Places: brand and POI locations (Portolan mirror)",
-  "description": "Portolan catalog of one weekly All The Places run: the store-locator locations its brand spiders scraped, as GeoParquet with the spider and brand tags as columns and every tag kept, PMTiles, and a table of every spider in the run. CC0 1.0 (All The Places' waiver). Contact: nissim@radiant.earth",
-  "keywords": [],
-  "created_at": "2026-12-25T14:14:46.762Z",
-  "updated_at": "2026-12-25T14:14:46.762Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/all-the-places/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/all-the-places",
+  "title": "All The Places: brand and store-locator locations (weekly run)",
+  "description": "Locations of branded businesses such as shops, restaurants, fuel stations and banks, scraped from brand store locators by the open-source All The Places project and mirrored by Portolan as GeoParquet and PMTiles. It holds a single weekly run (2026-12-12-13-32-53) with about 5.9 million locations and a table of all 6,131 spiders in the run, and leaves out brand spiders that declare their own terms.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "points-of-interest",
+    "geoparquet",
+    "pmtiles",
+    "global-coverage",
+    "brand-locations",
+    "web-scraping"
+  ],
+  "providers": [
+    {
+      "name": "All The Places",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/all-the-places"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -82.862752,
+          180.0,
+          83.8112
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-12T00:00:00Z",
+          "2026-12-22T00:00:00Z"
+        ]
+      ]
     }
   },
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/all-the-places/",
+      "type": "application/octet-stream",
+      "title": "Dataset files (1 x .pmtiles)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/all-the-places/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/all-the-places",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.alltheplaces.xyz/",
+      "type": "text/html",
+      "title": "All The Places (original source)"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Map pin over a shop front (catalog icon, not a publisher logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.alltheplaces.xyz/runs/latest.json",
+      "type": "application/json",
+      "title": "All The Places runs/latest.json: the newest finished run, which the sync follows (atp:run_id names the run mirrored here)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "type": "text/html",
+      "title": "Creative Commons CC0 1.0 Universal (public domain dedication)"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/alltheplaces/alltheplaces/blob/5a9a5fdb8266269260401b2b8ffc43bbfbbc8ef0/DATA_FORMAT.md",
+      "type": "text/html",
+      "title": "All The Places data format (DATA_FORMAT.md)"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/alltheplaces/alltheplaces",
+      "type": "text/html",
+      "title": "All The Places spiders (source code, MIT)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.alltheplaces.xyz/runs/history.json",
+      "type": "application/json",
+      "title": "All The Places runs/history.json: every run, including the one mirrored here"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/all-the-places/catalog.json",
+      "type": "text/html",
+      "title": "All The Places: brand and store-locator locations (weekly run) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/all-the-places",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/all-the-places/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/all-the-places",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
   "object_count": 17,
-  "objects_updated_at": "2026-12-25T15:13:36+00:00",
-  "total_bytes": 2829035005,
+  "data_mode": null,
+  "created_at": "2026-12-25T14:14:46.762Z",
+  "visibility": "public",
+  "featured": 0,
+  "product_id": "all-the-places",
   "exts": {
     "md": 6,
     "json": 6,
@@ -28,6 +169,21 @@
     "parquet": 2,
     "pmtiles": 1
   },
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/all-the-places/"
+    }
+  },
+  "objects_updated_at": "2026-12-25T15:13:36+00:00",
+  "account_id": "portolan-mirrors",
+  "updated_at": "2026-12-25T14:14:46.762Z",
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
+  "disabled": false,
   "ext_bytes": {
     "pmtiles": 1849570702,
     "parquet": 978969063,
@@ -35,11 +191,14 @@
     "json": 33960,
     "md": 33074
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "cataloged_at": "2026-12-28T10:55:17+00:00"
+  "total_bytes": 2829035005,
+  "readme": "## README.md\n# All The Places: brand and store-locator locations (weekly run)\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/all-the-places/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/all-the-places) \u00b7 [Report a problem](https://github.com/portolan-mirrors/all-the-places/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/all-the-places)\n\nA [Portolan](https://www.portolan-sdi.org/) mirror of [All The Places](https://www.alltheplaces.xyz/) (ATP), the\nopen-source project that scrapes brand store locators and publishes what it finds under CC0.\nIt holds one run, **2026-12-12-13-32-53** (started 2026-12-12T13:32:53Z, finished\n2026-12-22T20:04:50Z), as cloud-native files: the brand spiders' locations as GeoParquet and\nPMTiles, and a table of every spider in the run.\n\n| Collection | What it holds | Rows |\n|---|---|---|\n| [places](places/README.md) | Branded locations (shops, restaurants, fuel, banks, ...) with the spider and brand tags as columns and every tag in a map | 5,875,058 |\n| [spiders](spiders/README.md) | Every spider file of the run: lineage, collection time, counts, declared terms, and whether it is in places | 6,131 |\n\nStart with the [agent guide](AGENTS.md).\n\n## Quickstart\n\n```sql\nSELECT brand, brand_wikidata, count(*) AS locations\nFROM read_parquet('https://data.source.coop/portolan-mirrors/all-the-places/places/places.parquet')\nWHERE brand IS NOT NULL\nGROUP BY ALL\nORDER BY locations DESC, brand, brand_wikidata\nLIMIT 10;\n```\n\nIts result for this run is in the [places README](places/README.md#quickstart).\n\n## Scope\n\nThe run holds more than brands: government open data, infrastructure such as trees and power\npoles, and national and regional address registers, which can carry licences of their own. This mirror keeps the\nbrand spiders and leaves out the brand spiders that declare terms of their own; the\n[places README](places/README.md#what-is-in-and-what-is-left-out) has the counts.\n\n## How this mirror stays current\n\nATP starts a run about every week ([WEEKLY_RUN.md](https://github.com/alltheplaces/alltheplaces/blob/5a9a5fdb8266269260401b2b8ffc43bbfbbc8ef0/docs/WEEKLY_RUN.md)) and publishes it in\n[`runs/latest.json`](https://data.alltheplaces.xyz/runs/latest.json) when it finishes. A scheduled workflow reads that one\nsmall file each day. When the `run_id` is new it downloads the run, rebuilds both collections,\nuploads them and the metadata, and commits the new metadata; otherwise it stops. The catalog\nholds only the newest run; ATP keeps every earlier one ([`runs/history.json`](https://data.alltheplaces.xyz/runs/history.json)).\nMetadata last regenerated for run `2026-12-12-13-32-53`.\n\n## Licence and contact\n\nATP's README: \"The data generated by our spiders is provided on our website and released under Creative Commons\u2019 CC-0 waiver.\" This mirror keeps CC0 1.0 for the data, styles and\ndocumentation. The thumbnail's basemap is Esri's (see the places README). Maintainer:\nnissim@radiant.earth. Requested in [portolan-data#204](https://github.com/portolan-sdi/portolan-data/issues/204).\n",
+  "_review": [
+    "providers: role [processor] for 'Portolan' is an AI guess \u2014 Assumed from the README describing this as a Portolan mirror that filters the run and rebuilds it as cloud-native files.. Verify before flipping to _state: reviewed.",
+    "extent.temporal: None (probe sample) widened to ['2026-12-12T00:00:00Z', '2026-12-22T00:00:00Z'] using README-stated coverage ['2026-12-12', '2026-12-22']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-30T09:10:45+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
