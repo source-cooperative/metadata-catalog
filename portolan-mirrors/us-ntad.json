@@ -1,16 +1,179 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "us-ntad",
-  "title": "US National Transportation Atlas Database (NTAD) networks (Portolan catalog)",
-  "description": "A Portolan catalog of ten layers of the US Bureau of Transportation Statistics' National Transportation Atlas Database (NTAD): the National Bridge Inventory, the North American Rail Network lines, nodes and mileposts, the National Waterway Network links and nodes, USACE locks and navigation facilities, and the National Transit Map routes and stops. GeoParquet with PMTiles, extracted from the BTS and USACE ArcGIS feature services, with STAC metadata, styles and agent guides; a daily job re-extracts a layer when BTS changes it and keeps the files it replaces as archived versions. Licence: the bridge, rail and waterway network layers are works of the US government, not subject to copyright in the United States; the USACE locks and navigation facilities are publicly available without use restrictions; the National Transit Map routes and stops are under Creative Commons Attribution 3.0 United States (CC BY 3.0 US). Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-25T23:44:21.606Z",
-  "updated_at": "2026-12-25T23:44:21.606Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/us-ntad",
+  "title": "US National Transportation Atlas Database (NTAD): bridges, rail, waterways and transit",
+  "description": "Mirror of ten layers from the US Bureau of Transportation Statistics' National Transportation Atlas Database (NTAD): National Bridge Inventory bridges, North American Rail Network lines, nodes and mileposts, National Waterway Network links and nodes, USACE locks and navigation facilities, and National Transit Map routes and stops. Layers are provided as GeoParquet with PMTiles, re-extracted when the source changes, with replaced files kept as archived versions.",
+  "license": "other",
+  "keywords": [
+    "bridges",
+    "railways",
+    "waterways",
+    "public-transit",
+    "geoparquet",
+    "pmtiles"
+  ],
+  "providers": [
+    {
+      "name": "Bureau of Transportation Statistics (BTS), US Department of Transportation",
+      "roles": [
+        "producer",
+        "host"
+      ]
+    },
+    {
+      "name": "Federal Highway Administration (FHWA)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Federal Railroad Administration (FRA)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "US Army Corps of Engineers (USACE)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/us-ntad"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -56.022126,
+          180.0,
+          72.19972
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/us-ntad/",
+      "type": "application/octet-stream",
+      "title": "Dataset files (10 x .pmtiles)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/us-ntad/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/us-ntad",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "A bridge over rail and water (catalog icon, not a USDOT logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://geodata.bts.gov/",
+      "type": "text/html",
+      "title": "BTS geospatial data portal, home of NTAD (original source)"
+    },
+    {
+      "rel": "related",
+      "href": "https://ngda-transportation-geoplatform.hub.arcgis.com",
+      "type": "text/html",
+      "title": "NGDA Transportation theme hub, which lists the NTAD layers"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/transport/faa_airports/collection.json",
+      "type": "application/json",
+      "title": "FAA airports (us-federal-data), from NTAD Aviation Facilities"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/transport/usace_ports/collection.json",
+      "type": "application/json",
+      "title": "USACE Principal Ports (us-federal-data), the NTAD Principal Ports layer"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/transport/faf5_network/collection.json",
+      "type": "application/json",
+      "title": "Freight Analysis Framework 5 highway network (us-federal-data)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/faa-nasr/catalog.json",
+      "type": "application/json",
+      "title": "FAA NASR airspace, navaids and fixes (faa-nasr)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/catalog.json",
+      "type": "text/html",
+      "title": "US National Transportation Atlas Database (NTAD): bridges, rail, waterways and transit in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/us-ntad",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/us-ntad/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/us-ntad",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -18,15 +181,9 @@
       "prefix": "portolan-mirrors/us-ntad/"
     }
   },
-  "object_count": 83,
-  "objects_updated_at": "2026-12-26T00:04:04+00:00",
-  "total_bytes": 617724776,
-  "exts": {
-    "json": 30,
-    "md": 22,
-    "png": 11,
-    "pmtiles": 10,
-    "parquet": 10
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
   },
   "ext_bytes": {
     "pmtiles": 372270974,
@@ -35,11 +192,30 @@
     "json": 214539,
     "md": 166423
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
+  "visibility": "public",
+  "object_count": 83,
+  "disabled": false,
+  "updated_at": "2026-12-25T23:44:21.606Z",
+  "data_mode": null,
+  "featured": 0,
+  "account_id": "portolan-mirrors",
+  "created_at": "2026-12-25T23:44:21.606Z",
+  "product_id": "us-ntad",
+  "objects_updated_at": "2026-12-26T00:04:04+00:00",
+  "exts": {
+    "json": 30,
+    "md": 22,
+    "png": 11,
+    "pmtiles": 10,
+    "parquet": 10
   },
-  "cataloged_at": "2026-12-28T10:55:52+00:00"
+  "total_bytes": 617724776,
+  "readme": "## README.md\n# US National Transportation Atlas Database (NTAD): bridges, rail, waterways and transit\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/us-ntad) \u00b7 [Report a problem](https://github.com/portolan-mirrors/us-ntad/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/us-ntad)\n\nMirror of ten layers of the US Bureau of Transportation Statistics' [National Transportation Atlas Database](https://geodata.bts.gov/) (NTAD): the National Bridge Inventory, the North American Rail Network lines, nodes and mileposts, the National Waterway Network links and nodes, USACE locks and navigation facilities, and the National Transit Map routes and stops, as GeoParquet with PMTiles. A daily job re-extracts a layer when BTS changes it, and keeps the files it replaces as archived versions. US government works, except the National Transit Map (CC BY 3.0 US). Start with the [agent guide](AGENTS.md).\n\n## Collections\n\n| Collection | Rows | Licence | Docs |\n|---|---|---|---|\n| [National Bridge Inventory (NBI) bridges](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/bridges/collection.json) | 624,193 | other | [README](bridges/README.md) \u00b7 [agent guide](bridges/AGENTS.md) |\n| [North American Rail Network (NARN) lines](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/rail-lines/collection.json) | 302,774 | other | [README](rail-lines/README.md) \u00b7 [agent guide](rail-lines/AGENTS.md) |\n| [North American Rail Network (NARN) nodes](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/rail-nodes/collection.json) | 250,204 | other | [README](rail-nodes/README.md) \u00b7 [agent guide](rail-nodes/AGENTS.md) |\n| [Rail mileposts](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/rail-mileposts/collection.json) | 126,324 | other | [README](rail-mileposts/README.md) \u00b7 [agent guide](rail-mileposts/AGENTS.md) |\n| [National Waterway Network (NWN) links](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/waterway-lines/collection.json) | 6,859 | other | [README](waterway-lines/README.md) \u00b7 [agent guide](waterway-lines/AGENTS.md) |\n| [National Waterway Network (NWN) nodes](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/waterway-nodes/collection.json) | 6,255 | other | [README](waterway-nodes/README.md) \u00b7 [agent guide](waterway-nodes/AGENTS.md) |\n| [Waterway locks (USACE)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/waterway-locks/collection.json) | 234 | other | [README](waterway-locks/README.md) \u00b7 [agent guide](waterway-locks/AGENTS.md) |\n| [Navigation facilities (docks, anchorages, fleeting areas)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/navigation-facilities/collection.json) | 20,574 | other | [README](navigation-facilities/README.md) \u00b7 [agent guide](navigation-facilities/AGENTS.md) |\n| [National Transit Map routes](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/transit-routes/collection.json) | 76,687 | CC-BY-3.0-US | [README](transit-routes/README.md) \u00b7 [agent guide](transit-routes/AGENTS.md) |\n| [National Transit Map stops](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-ntad/transit-stops/collection.json) | 673,251 | CC-BY-3.0-US | [README](transit-stops/README.md) \u00b7 [agent guide](transit-stops/AGENTS.md) |\n\n## The source\n\nThe Bureau of Transportation Statistics (BTS) of the US Department of Transportation publishes\nthe National Transportation Atlas Database on its [geospatial portal](https://geodata.bts.gov/), as the lead\nof the National Geospatial Data Asset (NGDA) Transportation theme. The [NGDA Transportation\nhub](https://ngda-transportation-geoplatform.hub.arcgis.com) lists the layers. Each layer is an ArcGIS FeatureServer; the federal agency\nthat compiles it (FHWA, FRA, USACE, or BTS itself for the National Transit Map) is named as\nits producer. This mirror extracts ten of them, each to one GeoParquet file with PMTiles, and\nnames the source edit date of each in `ntad:source_updated`.\n\n### Layers this catalog leaves out\n\nThe registry already holds some NTAD layers, or the FAA's own versions of them:\n\n| NTAD layer | Where it is |\n|---|---|\n| Aviation Facilities | [FAA airports](https://source.coop/portolan-mirrors/us-federal-data) in us-federal-data uses its locations |\n| Principal Ports | [USACE Principal Ports](https://source.coop/portolan-mirrors/us-federal-data) in us-federal-data |\n| Runways | Not mirrored: an aviation layer, outside the networks this catalog covers; [faa-nasr](https://source.coop/portolan-mirrors/faa-nasr) holds the FAA's own airspace and navaids |\n| Freight Analysis Framework network | [FAF5 network](https://source.coop/portolan-mirrors/us-federal-data) in us-federal-data |\n| Intermodal freight facilities, Intermodal Passenger Connectivity Database, and the BETA hazard exposure layers | Not mirrored: outside the bridge, rail, waterway and transit networks this catalog covers |\n\nRelated catalogs:\n\n- [FAA airports (us-federal-data), from NTAD Aviation Facilities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/transport/faa_airports/collection.json)\n- [USACE Principal Ports (us-federal-data), the NTAD Principal Ports layer](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/transport/usace_ports/collection.json)\n- [Freight Analysis Framework 5 highway network (us-federal-data)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/us-federal-data/transport/faf5_network/collection.json)\n- [FAA NASR airspace, navaids and fixes (faa-nasr)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/faa-nasr/catalog.json)\n\n## How this mirror stays current\n\nA scheduled GitHub Actions job ([`sync.yml`](https://github.com/portolan-mirrors/us-ntad/blob/main/.github/workflows/sync.yml))\nruns daily. It reads each layer's `editingInfo.dataLastEditDate` and row count (three small\nrequests per layer, no rows). A layer whose edit date moved, and whose current version is at\nleast seven days old, is extracted again, one page at a time. When the rows hash the same as\nthe current version and its columns (names and types) are the same, nothing is published. Otherwise the outgoing files are archived under\n`<collection>/versions/<date>/` (never overwritten), the new files replace the current ones,\nand the metadata is published and committed. A run that fails opens an issue.\n\n## License\n\nEach collection's `license` and `ntad:licence_text` (the quoted statement) follow its BTS\nitem's licence field, except the two National Waterway Network layers, whose field holds no\nlicence (below):\n\n- National Bridge Inventory and the three rail layers: \"This NTAD dataset is a work of the United States government as defined in 17 U.S.C. \u00a7 101 and as such are not protected by any U.S. copyrights. This work is available for unrestricted public use.\"\n- Waterway locks and navigation facilities: \"This data set is publicly available without any use restrictions; however, this data set was developed for use at a national scale and may not be appropriate for use in local scale mapping.\"\n- National Waterway Network links and nodes: their licence field holds a sentence of the\n  description instead of a licence. They are works of USACE and BTS, US government agencies,\n  and are treated as the other NTAD layers are. See the agent guides.\n- National Transit Map routes and stops: [Creative Commons Attribution 3.0 United\n  States](https://creativecommons.org/licenses/by/3.0/us/). Credit BTS and the participating agencies.\n\nUS government works are [not subject to copyright in the United States](https://www.usa.gov/government-copyright).\nThe thumbnails draw the data over the Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community; that basemap is Esri's, under Esri's\nterms.\n\n## Contact\n\nThe mirror is maintained in [portolan-mirrors/us-ntad](https://github.com/portolan-mirrors/us-ntad). Report a\nproblem in its [issue tracker](https://github.com/portolan-mirrors/us-ntad/issues), or write to nissim@radiant.earth. Questions about the data\nitself go to the NTAD team at BTS (NTAD@dot.gov, as the item descriptions give it).\n",
+  "_review": [
+    "license: Mixed by layer: the bridge and rail layers are US government works available for unrestricted public use; USACE locks and navigation facilities are publicly available without use restrictions; National Waterway Network layers state no licence at source and are treated by the mirror as US government works; National Transit Map routes and stops are CC-BY-3.0-US (credit BTS and participating agencies)."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-30T09:14:50+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
