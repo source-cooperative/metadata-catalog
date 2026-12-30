@@ -1,34 +1,860 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "faa-nasr",
-  "title": "FAA NASR airspace, navaids and fixes (Portolan catalog)",
-  "description": "A Portolan catalog of the US Federal Aviation Administration's 28-day National Airspace System Resources (NASR) subscription: Class B, C, D and E airspace, special use airspace (restricted, prohibited, warning, alert, MOA and national security areas), navigational aids and fixes, one effective cycle at a time. GeoParquet with PMTiles, converted from the FAA's shapefile, CSV and AIXM 5.0 files, with STAC metadata, styles and agent guides, rebuilt by a scheduled job when a new cycle takes effect. A work of the US government, in the public domain in the United States. Not for navigation. Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-25T14:10:42.444Z",
-  "updated_at": "2026-12-25T14:10:42.444Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/faa-nasr/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/faa-nasr",
+  "title": "FAA NASR airspace, navaids and fixes",
+  "description": "A mirror of the US Federal Aviation Administration's 28-day National Airspace System Resources (NASR) subscription, covering Class B, C, D and E airspace, special use airspace, navigational aids and airspace fixes. Provided as GeoParquet with PMTiles, one AIRAC cycle at a time (cycle effective 2026-12-24), with earlier cycles kept as archived versions.",
+  "keywords": [
+    "aviation",
+    "airspace",
+    "navigation-aids",
+    "geoparquet",
+    "pmtiles",
+    "administrative-boundaries"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Federal Aviation Administration, Aeronautical Information Services",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/faa-nasr"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -14.6306,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1965-01-01T00:00:00Z",
+          "2030-12-31T23:59:59Z"
+        ]
+      ]
     }
   },
-  "object_count": 42,
-  "objects_updated_at": "2026-12-25T15:45:24+00:00",
-  "total_bytes": 442879489,
-  "exts": {
-    "json": 13,
-    "md": 10,
-    "pmtiles": 5,
-    "parquet": 5,
-    "png": 5,
-    "zip": 4
+  "summaries": {
+    "item_count": 80465
   },
+  "assets": {
+    "class-airspace": {
+      "href": "https://data.source.coop/portolan-mirrors/faa-nasr/class-airspace/class-airspace.parquet",
+      "type": "application/x-parquet",
+      "title": "class-airspace.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "source_index",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ident",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "upper_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "upper_val",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "upper_uom",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "upper_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lower_desc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lower_val",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lower_uom",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lower_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "local_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "class",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mil_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "comm_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "level",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sector",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "onshore",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "exclusion",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "wkhr_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "wkhr_rmk",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dst",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gmtoffset",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "eff_date",
+          "type": "DATE"
+        },
+        {
+          "name": "geometry_repaired",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4269')",
+          "description": "[geometry] Airspace geometry in EPSG:4269"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box of each airspace feature"
+        }
+      ],
+      "table:row_count": 5625
+    },
+    "fixes": {
+      "href": "https://data.source.coop/portolan-mirrors/faa-nasr/fixes/fixes.parquet",
+      "type": "application/x-parquet",
+      "title": "fixes.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "fix_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "icao_region_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] State code of the fix"
+        },
+        {
+          "name": "country_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Country code of the fix"
+        },
+        {
+          "name": "fix_id_old",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "charting_remark",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fix_use_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "artcc_id_high",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "artcc_id_low",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pitch_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "catch_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sua_atcaa_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "min_recep_alt",
+          "type": "BIGINT"
+        },
+        {
+          "name": "compulsory",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "charts",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "eff_date",
+          "type": "DATE"
+        },
+        {
+          "name": "navaid_radials",
+          "type": "STRUCT(nav_id VARCHAR, nav_type VARCHAR, bearing DOUBLE, \"distance\" DOUBLE)[]"
+        },
+        {
+          "name": "charting_types",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Fix location (OGC:CRS84)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box of each fix"
+        }
+      ],
+      "table:row_count": 70170
+    },
+    "navaids": {
+      "href": "https://data.source.coop/portolan-mirrors/faa-nasr/navaids/navaids.parquet",
+      "type": "application/x-parquet",
+      "title": "navaids.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "nav_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nav_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] State code"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR",
+          "description": "[placename] City associated with the navaid"
+        },
+        {
+          "name": "country_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Country code"
+        },
+        {
+          "name": "nav_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state_name",
+          "type": "VARCHAR",
+          "description": "[placename] State name"
+        },
+        {
+          "name": "region_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "country_name",
+          "type": "VARCHAR",
+          "description": "[placename] Country name"
+        },
+        {
+          "name": "fan_marker",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "owner",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "operator",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nas_use_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "public_use_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ndb_class_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "oper_hours",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "high_alt_artcc_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "high_artcc_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "low_alt_artcc_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "low_artcc_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "survey_accuracy_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tacan_dme_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tacan_dme_lat_deg",
+          "type": "BIGINT"
+        },
+        {
+          "name": "tacan_dme_lat_min",
+          "type": "BIGINT"
+        },
+        {
+          "name": "tacan_dme_lat_sec",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tacan_dme_lat_hemis",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tacan_dme_lat_decimal",
+          "type": "DOUBLE",
+          "description": "[latlon] TACAN/DME latitude in decimal degrees"
+        },
+        {
+          "name": "tacan_dme_long_deg",
+          "type": "BIGINT"
+        },
+        {
+          "name": "tacan_dme_long_min",
+          "type": "BIGINT"
+        },
+        {
+          "name": "tacan_dme_long_sec",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "tacan_dme_long_hemis",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tacan_dme_long_decimal",
+          "type": "DOUBLE",
+          "description": "[latlon] TACAN/DME longitude in decimal degrees"
+        },
+        {
+          "name": "elev",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mag_varn",
+          "type": "BIGINT"
+        },
+        {
+          "name": "mag_varn_hemis",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mag_varn_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "simul_voice_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pwr_output",
+          "type": "BIGINT"
+        },
+        {
+          "name": "auto_voice_id_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mnt_cat_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "voice_call",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "chan",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "freq",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mkr_ident",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mkr_shape",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mkr_brg",
+          "type": "BIGINT"
+        },
+        {
+          "name": "alt_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dme_ssv",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "low_nav_on_high_chart_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "z_mkr_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fss_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fss_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fss_hours",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "notam_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "quad_ident",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pitch_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "catch_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sua_atcaa_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "restriction_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hiwas_flag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "eff_date",
+          "type": "DATE"
+        },
+        {
+          "name": "remarks",
+          "type": "STRUCT(tab_name VARCHAR, ref_col_name VARCHAR, ref_col_seq_no BIGINT, remark VARCHAR)[]"
+        },
+        {
+          "name": "checkpoints",
+          "type": "STRUCT(air_gnd_code VARCHAR, brg BIGINT, altitude BIGINT, chk_desc VARCHAR, arpt_id VARCHAR, state_chk_code VARCHAR)[]"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Navaid location (OGC:CRS84)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box of each navaid"
+        }
+      ],
+      "table:row_count": 1600
+    },
+    "special-use-airspace": {
+      "href": "https://data.source.coop/portolan-mirrors/faa-nasr/special-use-airspace/special-use-airspace.parquet",
+      "type": "application/x-parquet",
+      "title": "special-use-airspace.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1535
+    },
+    "special-use-airspace/versions/2026-12-24": {
+      "href": "https://data.source.coop/portolan-mirrors/faa-nasr/special-use-airspace/versions/2026-12-24/special-use-airspace.parquet",
+      "type": "application/x-parquet",
+      "title": "special-use-airspace.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1535
+    }
+  },
+  "table:columns": [
+    {
+      "name": "source_file",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "airspace_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "designator",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "sua_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "saa_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "administrative_area",
+      "type": "VARCHAR",
+      "description": "[placename] Administrative area of the airspace"
+    },
+    {
+      "name": "city",
+      "type": "VARCHAR",
+      "description": "[placename] City associated with the airspace"
+    },
+    {
+      "name": "sequence_number",
+      "type": "INTEGER"
+    },
+    {
+      "name": "component_index",
+      "type": "INTEGER"
+    },
+    {
+      "name": "component_count",
+      "type": "INTEGER"
+    },
+    {
+      "name": "operation",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "operation_sequence",
+      "type": "INTEGER"
+    },
+    {
+      "name": "upper_limit",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "upper_limit_uom",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "upper_limit_reference",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "upper_limit_note",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "upper_ft",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "lower_limit",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "lower_limit_uom",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "lower_limit_reference",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "lower_limit_note",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "lower_ft",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "minimum_limit",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "minimum_limit_uom",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "minimum_limit_reference",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "minimum_limit_note",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "maximum_limit",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "maximum_limit_uom",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "maximum_limit_reference",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "maximum_limit_note",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "horizontal_projection_from",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "conditional_exclusion",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "conditional_exclusion_note",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "legal_definition_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "legal_definition",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "activity",
+      "type": "VARCHAR[]"
+    },
+    {
+      "name": "status_activation",
+      "type": "VARCHAR[]"
+    },
+    {
+      "name": "traffic_allowed",
+      "type": "VARCHAR[]"
+    },
+    {
+      "name": "working_hours",
+      "type": "VARCHAR[]"
+    },
+    {
+      "name": "daylight_savings",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "valid_from",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "usage",
+      "type": "JSON"
+    },
+    {
+      "name": "eff_date",
+      "type": "DATE"
+    },
+    {
+      "name": "geometry_repaired",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "[geometry] Airspace geometry (OGC:CRS84)"
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+      "description": "[geometry] Bounding box of each airspace feature"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/faa-nasr/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/faa-nasr",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Airspace rings around a runway (catalog icon, not an FAA logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/",
+      "type": "text/html",
+      "title": "FAA 28-day NASR subscription (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "U.S. government works are not subject to copyright in the United States (17 U.S.C. 105)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/faa-nasr/catalog.json",
+      "type": "text/html",
+      "title": "FAA NASR airspace, navaids and fixes in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/faa-nasr",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/faa-nasr/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/faa-nasr",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
+  "created_at": "2026-12-25T14:10:42.444Z",
+  "object_count": 42,
+  "product_id": "faa-nasr",
+  "account_id": "portolan-mirrors",
+  "disabled": false,
+  "updated_at": "2026-12-25T14:10:42.444Z",
   "ext_bytes": {
     "parquet": 163382203,
     "zip": 160223189,
@@ -37,11 +863,33 @@
     "json": 90962,
     "md": 69203
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
+  "exts": {
+    "json": 13,
+    "md": 10,
+    "pmtiles": 5,
+    "parquet": 5,
+    "png": 5,
+    "zip": 4
   },
-  "cataloged_at": "2026-12-28T10:55:25+00:00"
+  "visibility": "public",
+  "data_mode": null,
+  "total_bytes": 442879489,
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/faa-nasr/"
+    }
+  },
+  "featured": 0,
+  "objects_updated_at": "2026-12-25T15:45:24+00:00",
+  "readme": "## README.md\n# FAA NASR airspace, navaids and fixes\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/faa-nasr/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/faa-nasr) \u00b7 [Report a problem](https://github.com/portolan-mirrors/faa-nasr/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/faa-nasr)\n\nMirror of the US Federal Aviation Administration's 28-day [NASR subscription](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/): Class B, C, D and E airspace, special use airspace, navaids and fixes, as GeoParquet with PMTiles, one cycle at a time (now the cycle effective 2026-12-24). Earlier cycles are kept as archived versions. A work of the US government, in the public domain in the United States. Not for navigation: one 28-day cycle, for analysis and mapping, with no NOTAMs and no temporary flight restrictions. Start with the [agent guide](AGENTS.md).\n\n## Collections\n\n| Collection | Rows | Docs |\n|---|---|---|\n| [Class B, C, D and E airspace](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/faa-nasr/class-airspace/collection.json) | 5,625 | [README](class-airspace/README.md) \u00b7 [agent guide](class-airspace/AGENTS.md) |\n| [Special use airspace (restricted, prohibited, warning, alert, MOA, NSA)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/faa-nasr/special-use-airspace/collection.json) | 1,535 | [README](special-use-airspace/README.md) \u00b7 [agent guide](special-use-airspace/AGENTS.md) |\n| [Navigational aids (VOR, VORTAC, TACAN, DME, NDB)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/faa-nasr/navaids/collection.json) | 1,600 | [README](navaids/README.md) \u00b7 [agent guide](navaids/AGENTS.md) |\n| [Airspace fixes (waypoints and reporting points)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/faa-nasr/fixes/collection.json) | 70,170 | [README](fixes/README.md) \u00b7 [agent guide](fixes/AGENTS.md) |\n\n## The source\n\nThe FAA's Aeronautical Information Services publish the National Airspace System Resources\n(NASR) subscription every 28 days, on the AIRAC cycle. Each cycle has a [page](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/2026-12-24)\nwith the files; the FAA lists the next cycle there about four weeks before it takes effect. This\nmirror converts four of them: the Class B, C, D and E airspace shapefile, the special activity\nairspace files in AIXM 5.0, and the navaid and fix CSV groups. It holds the cycle in effect\n(**2026-12-24**), and a daily job switches to the next cycle on its effective date. Airports\nare not here: the [us-federal-data](https://source.coop/portolan-mirrors/us-federal-data) catalog\nmirrors FAA airports.\n\nThe source zips are copied beside the data, under `<collection>/sources/<cycle>/`, because\nnfdc.faa.gov does not send the CORS headers a browser needs.\n\n## License\n\nU.S. government works are not subject to copyright in the United States (17 U.S.C. 105); see [usa.gov](https://www.usa.gov/government-copyright). The FAA's subscription page states no\nlicence of its own. Credit: U.S. Federal Aviation Administration, Aeronautical Information Services. The thumbnails draw the data over the\nEsri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community; that basemap is Esri's, under Esri's terms.\n\n## Contact\n\nThe mirror is maintained in [portolan-mirrors/faa-nasr](https://github.com/portolan-mirrors/faa-nasr). Report a\nproblem in its [issue tracker](https://github.com/portolan-mirrors/faa-nasr/issues), or write to nissim@radiant.earth. Questions about the data\nitself go to the FAA's Aeronautical Information Services.\n",
+  "_review": [
+    "license: AI returned 'unknown' (README does not state a license). Verify with publisher before flipping to _state: reviewed.",
+    "providers: role [producer, licensor] for 'U.S. Federal Aviation Administration, Aeronautical Information Services' is an AI guess \u2014 The README credits the FAA as publisher and source; the licensor role is assumed, since it states the work is public domain.. Verify before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-30T09:10:23+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
