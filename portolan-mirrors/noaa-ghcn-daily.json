@@ -1,32 +1,539 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "noaa-ghcn-daily",
-  "title": "NOAA GHCN-Daily (Portolan mirror)",
-  "description": "Cloud-native Portolan catalog of NOAA's Global Historical Climatology Network - Daily: a GeoParquet and PMTiles table of every station with its element coverage and first and last years, plus STAC collections over NODD's by_year and by_station Parquet in s3://noaa-ghcn-pds, linked in place with ETag MD5 checksums and a stac-geoparquet index; no daily record is copied. Data: NOAA NCEI, CC0 1.0 per NOAA's Registry of Open Data statement; cite doi:10.7289/V5D21VHZ. Not endorsed by NOAA. Contact: nissim@radiant.earth. Source: https://github.com/portolan-mirrors/noaa-ghcn-daily",
-  "keywords": [],
-  "created_at": "2026-12-25T04:43:45.902Z",
-  "updated_at": "2026-12-25T04:43:45.902Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/noaa-ghcn-daily/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/noaa-ghcn-daily",
+  "title": "NOAA GHCN-Daily station records",
+  "description": "A Portolan mirror catalog of NOAA's Global Historical Climatology Network - Daily (GHCN-Daily), an archive of daily weather observations from land stations worldwide, with records starting in 1763. It includes a GeoParquet and PMTiles station table and STAC indexes that link in place to NOAA's by-year and by-station Parquet files on AWS, without copying the daily records.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "weather-stations",
+    "climate",
+    "daily-observations",
+    "temperature",
+    "precipitation",
+    "weather",
+    "snow",
+    "ghcn-daily",
+    "noaa",
+    "meteorology",
+    "ncei",
+    "time-series",
+    "global-coverage",
+    "geoparquet",
+    "pmtiles"
+  ],
+  "providers": [
+    {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "NOAA Open Data Dissemination (NODD) program",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/noaa-ghcn-daily"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.9947,
+          -90.0,
+          179.7414,
+          83.65
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1750-01-01T00:00:00Z",
+          "2026-12-31T23:59:59Z"
+        ]
+      ]
     }
   },
+  "summaries": {
+    "item_count": 1076369
+  },
+  "assets": {
+    "daily-by-station/index": {
+      "href": "https://data.source.coop/portolan-mirrors/noaa-ghcn-daily/daily-by-station/index/network=0/",
+      "type": "application/x-parquet",
+      "title": "daily-by-station/index",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] STAC item geometry for the station (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] STAC item bounding box"
+        },
+        {
+          "name": "links",
+          "type": "\"NULL\"[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(DAPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DWPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DATX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDTX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DATN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDTN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDSF STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDFG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DASF STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PGTM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT01 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT03 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT04 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT06 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT08 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT09 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT16 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT18 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT05 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT07 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))|STRUCT(DAPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TOBS STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT01 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT03 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT04 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT05 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDMV STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT06 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT11 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT10 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MXPN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DAEV STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DAWM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), EVAP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDEV STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDWM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT08 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT07 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MNPN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT14 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT16 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT09 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), AWND STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DASF STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDSF STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESF STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT18 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN01 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN02 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN03 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX01 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX02 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX03 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN32 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX32 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX22 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN52 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX52 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDFG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN11 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN12 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN13 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN51 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX11 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX12 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX13 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX51 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN31 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX31 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDF2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDF5 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSF2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSF5 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT02 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT17 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACMH STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACSH STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), FRGT STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), THIC STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDF1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSF1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN33 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN35 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX33 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX35 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), FMTM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PGTM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDFM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT15 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN53 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN55 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX53 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX55 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT13 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PSUN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TSUN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN54 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX54 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN34 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN36 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX34 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX36 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN22 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN72 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN81 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN82 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN83 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX72 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX81 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX82 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX83 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN56 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX56 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN14 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX14 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ADPT STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ASLP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ASTP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), AWBT STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), RHAV STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), RHMN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), RHMX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT12 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT19 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT21 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT22 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV03 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX21 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN61 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX61 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN21 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN23 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX23 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DATN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN57 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX57 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX15 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX17 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))|STRUCT(DAPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESF STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT04 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))|STRUCT(PGTM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDFG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT03 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT08 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT16 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACMH STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACSH STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ADPT STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ASLP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ASTP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), AWBT STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), AWND STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DAEV STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DAWM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), EVAP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), FMTM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDEV STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDWM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MNPN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MXPN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PSUN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), RHAV STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), RHMN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), RHMX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TOBS STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TSUN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDF1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDF2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDF5 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDFM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDMV STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSF1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSF2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSF5 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT01 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT05 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT10 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT13 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT14 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV20 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT04 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT06 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT07 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT09 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT18 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT02 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT22 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT19 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), THIC STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT11 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DAPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT12 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), FRGB STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), FRGT STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), GAHT STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT21 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT15 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT17 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV01 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV03 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFI STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV07 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DASF STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDSF STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACMC STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACSC STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), FRTH STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDFI STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN32 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN52 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX32 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX52 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN02 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX02 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN33 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN53 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX33 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX53 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN12 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX12 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN51 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN03 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX03 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV18 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN01 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX01 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))|STRUCT(PRCP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TOBS STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), AWDR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), AWND STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFI STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))|STRUCT(PRCP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACMH STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACSH STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), AWND STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PGTM STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDFG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT01 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT02 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT03 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT04 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT08 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT09 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT12 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT14 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT16 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT17 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT18 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT22 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), THIC STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDF1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSF1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT05 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT07 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT10 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT11 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT19 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DAPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))|STRUCT(PRCP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))|STRUCT(PRCP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDPR STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))|STRUCT(PRCP STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))|STRUCT(TAVG STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        }
+      ],
+      "description": "10 files sampled for this table"
+    },
+    "daily-by-year": {
+      "href": "https://data.source.coop/portolan-mirrors/noaa-ghcn-daily/daily-by-year/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] STAC item footprint for the yearly partition (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] STAC item bounding box"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(TMAX_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DAPR_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DWPR_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDPR_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT01_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT04_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DASF_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDSF_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT03_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT05_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT06_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT08_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT11_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT14_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT16_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT17_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT18_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT09_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDMV_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DATN_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DATX_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDTN_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDTX_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TOBS_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT10_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDFG_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT07_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), EVAP_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_3 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_4 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT02_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_5 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TOBS_1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_6 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_7 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_8 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), GAHT_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_9 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MXPN_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), THIC_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_10 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_3 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD_1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_3 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_11 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DAEV_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDEV_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), DAWM_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MDWM_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_3 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_12 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TOBS_2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_13 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_4 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_4 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_14 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_4 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_15 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), FRGB_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), FRGT_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), FRTH_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PGTM_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_16 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_5 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD_2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD_3 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD_4 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_5 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_5 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFG_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_17 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_18 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_6 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD_5 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD_6 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG_1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), MNPN_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_19 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_6 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_6 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_7 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TOBS_3 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESD_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_7 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_7 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD_7 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_20 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_21 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_8 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_22 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_8 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_23 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_9 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_9 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACMH_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACSH_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PSUN_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TSUN_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDF1_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDFI_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDFM_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSF1_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFI_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSFM_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), PRCP_24 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG_2 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT15_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT21_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_10 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_10 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG_3 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT22_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), AWND_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), FMTM_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN01_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN02_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN03_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN11_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN12_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN13_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN31_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN32_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN33_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN51_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN52_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN53_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN61_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN72_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN81_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN82_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN83_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX01_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX02_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX03_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX11_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX12_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX13_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX31_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX32_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX33_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX51_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX52_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX53_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX61_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX72_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX81_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX82_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX83_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN21_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN22_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN23_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX21_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX22_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX23_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_11 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT12_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG_4 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT19_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDF2_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WDF5_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSF2_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WSF5_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACMC_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ACSC_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WT13_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), AWDR_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV01_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV03_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV07_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV18_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WV20_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMIN_11 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESF_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TAVG_5 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN54_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN55_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX54_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX55_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TOBS_4 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), TMAX_12 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNWD_8 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN34_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN35_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX34_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX35_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ADPT_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ASLP_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), ASTP_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), AWBT_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), RHAV_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), RHMN_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), RHMX_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN36_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_8 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_9 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_10 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX14_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN14_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX15_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX17_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX36_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN56_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX56_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SN57_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SX57_0 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), WESD_1 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), SNOW_11 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:columns",
+          "type": "STRUCT(\"name\" VARCHAR, \"type\" VARCHAR, description VARCHAR)[]"
+        }
+      ],
+      "table:row_count": 264
+    },
+    "stations": {
+      "href": "https://data.source.coop/portolan-mirrors/noaa-ghcn-daily/stations/stations.parquet",
+      "type": "application/x-parquet",
+      "title": "stations.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "country_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Country code of the station"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[placename] Country name"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": "[admin_code] State or province code"
+        },
+        {
+          "name": "state_name",
+          "type": "VARCHAR",
+          "description": "[placename] State or province name"
+        },
+        {
+          "name": "network_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "network",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "elevation_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "gsn",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "hcn_crn",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "wmo_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "first_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "last_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "record_years",
+          "type": "INTEGER"
+        },
+        {
+          "name": "element_count",
+          "type": "INTEGER"
+        },
+        {
+          "name": "elements",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "has_temperature",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "prcp_first_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "prcp_last_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "snow_first_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "snow_last_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "snwd_first_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "snwd_last_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "tmax_first_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "tmax_last_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "tmin_first_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "tmin_last_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "by_station_files",
+          "type": "INTEGER"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Station point location (OGC:CRS84)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box of the station geometry"
+        }
+      ],
+      "table:row_count": 133041
+    },
+    "sync": {
+      "href": "https://data.source.coop/portolan-mirrors/noaa-ghcn-daily/sync/listing.parquet",
+      "type": "application/x-parquet",
+      "title": "listing.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "layout",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "key",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "station",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "element",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "batch",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "part",
+          "type": "INTEGER"
+        },
+        {
+          "name": "size",
+          "type": "BIGINT"
+        },
+        {
+          "name": "etag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "last_modified",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 810112
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/noaa-ghcn-daily/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/noaa-ghcn-daily",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "GHCN-Daily catalog icon"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "type": "text/html",
+      "title": "GHCN-Daily product page at NOAA NCEI"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons CC0 1.0 Universal Public Domain Dedication"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.7289/V5D21VHZ",
+      "type": "text/html",
+      "title": "GHCN-Daily, Version 3 (dataset DOI)"
+    },
+    {
+      "rel": "related",
+      "href": "https://registry.opendata.aws/noaa-ghcn/",
+      "type": "text/html",
+      "title": "NOAA GHCN-Daily on the Registry of Open Data on AWS, with the CC0 statement"
+    },
+    {
+      "rel": "related",
+      "href": "https://doi.org/10.1175/JTECH-D-11-00103.1",
+      "type": "text/html",
+      "title": "Menne et al. (2012), An Overview of the GHCN-Daily Database"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/NOAA-Big-Data-Program/nodd-data-docs/blob/main/GHCN-D/Readme.md",
+      "type": "text/html",
+      "title": "NODD notes on the by_year and by_station Parquet layout"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00861;view=xml",
+      "type": "application/xml",
+      "title": "NCEI ISO 19115-2 metadata record gov.noaa.ncdc:C00861"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/noaa-ghcn-daily/catalog.json",
+      "type": "text/html",
+      "title": "NOAA GHCN-Daily station records in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/noaa-ghcn-daily",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/noaa-ghcn-daily/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/noaa-ghcn-daily",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.7289/V5D21VHZ"
+    }
+  ],
   "object_count": 392,
-  "objects_updated_at": "2026-12-25T05:22:46+00:00",
-  "total_bytes": 109766011,
+  "product_id": "noaa-ghcn-daily",
   "exts": {
     "json": 312,
     "md": 62,
     "parquet": 13,
     "png": 4,
     "pmtiles": 1
+  },
+  "created_at": "2026-12-25T04:43:45.902Z",
+  "updated_at": "2026-12-25T04:43:45.902Z",
+  "data_mode": null,
+  "featured": 0,
+  "disabled": false,
+  "total_bytes": 109766011,
+  "objects_updated_at": "2026-12-25T05:22:46+00:00",
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
   },
   "ext_bytes": {
     "parquet": 74599051,
@@ -35,11 +542,22 @@
     "png": 1119811,
     "md": 128551
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
+  "account_id": "portolan-mirrors",
+  "visibility": "public",
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/noaa-ghcn-daily/"
+    }
   },
-  "cataloged_at": "2026-12-28T10:55:42+00:00"
+  "readme": "## README.md\n# NOAA GHCN-Daily station records\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/noaa-ghcn-daily/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/noaa-ghcn-daily) \u00b7 [Report a problem](https://github.com/portolan-mirrors/noaa-ghcn-daily/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/noaa-ghcn-daily)\n\nThe [Global Historical Climatology Network - Daily](https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily)\n(GHCN-Daily) is NOAA's archive of daily weather observations from land\nstations. NOAA's National Centers for Environmental Information (NCEI) merge\nrecords from national weather services, volunteer networks and historical\narchives, run one suite of quality checks over them, and update the archive\nas new reports arrive. The record starts in 1763. According to the [AWS registry entry](https://registry.opendata.aws/noaa-ghcn/),\nabout two thirds of the stations measure precipitation only.\n<!-- claim-check: precipitation-only share is near two thirds\nSELECT share FROM (SELECT avg(CASE WHEN has_temperature THEN 0 ELSE 1 END) AS share\n  FROM read_parquet('https://data.source.coop/portolan-mirrors/noaa-ghcn-daily/stations/stations.parquet'))\nWHERE share NOT BETWEEN 0.6 AND 0.75\n-->\n\nThis catalog mirrors GHCN-Daily without copying it. The daily records stay\nin the Parquet files that NOAA's Open Data Dissemination (NODD) program\npublishes in `s3://noaa-ghcn-pds` on the Registry of Open Data on AWS. The\ncatalog adds what that bucket lacks: a station table you can map and filter,\nand indexes that give the exact URL, size and MD5 of every Parquet file.\n\n| Collection | What it holds | Docs |\n|---|---|---|\n| [GHCN-Daily stations](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/noaa-ghcn-daily/stations/collection.json) | One GeoParquet row per station: location, elevation, networks, the elements it records, and first and last year of data. Point tiles and three styles. | [README](stations/README.md) \u00b7 [AGENTS](stations/AGENTS.md) |\n| [GHCN-Daily records by year](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/noaa-ghcn-daily/daily-by-year/collection.json) | NOAA's year-and-element Parquet partitions, one STAC item per year, grouped by decade. Use it for many stations over a period. | [README](daily-by-year/README.md) \u00b7 [AGENTS](daily-by-year/AGENTS.md) |\n| [GHCN-Daily records by station](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/noaa-ghcn-daily/daily-by-station/collection.json) | NOAA's station-and-element Parquet partitions, indexed by station. Use it for one station's whole record. | [README](daily-by-station/README.md) \u00b7 [AGENTS](daily-by-station/AGENTS.md) |\n\nAgents and scripts should start at [AGENTS.md](AGENTS.md), which has the join\nkey, the units and the tested queries.\n\n## Quickstart\n\nThe mean July maximum temperature at New York's Central Park (station\n`USW00094728`) over the 1991 to 2020 normals period, read from NOAA's file\nover HTTPS. The first statement looks up the file URL in this catalog's\nstation index:\n\n```sql\nSET VARIABLE tmax_url = (\n  SELECT assets.TMAX.href\n  FROM read_parquet('https://data.source.coop/portolan-mirrors/noaa-ghcn-daily/daily-by-station/index/network=W/items.parquet')\n  WHERE id = 'USW00094728');\nSELECT round(avg(DATA_VALUE) / 10, 1) AS mean_july_tmax_c, count(*) AS days\nFROM read_parquet(getvariable('tmax_url'))\nWHERE DATE BETWEEN '19910101' AND '20201231'\n  AND substr(DATE, 5, 2) = '07'\n  AND Q_FLAG IS NULL;\n```\n\nThis returned 29.5 \u00b0C over 930 days when it was tested: every July day of\nthe 30 years has a value that passed NOAA's checks. TMAX is stored in tenths\nof degrees C, so the query divides by 10.\n<!-- claim-check: the Central Park July mean is near 29.5 C over 930 days\nSELECT m FROM (SELECT avg(DATA_VALUE) / 10 AS m, count(*) AS n\n  FROM read_parquet('s3://noaa-ghcn-pds/parquet/by_station/STATION=USW00094728/ELEMENT=TMAX/*.parquet')\n  WHERE DATE BETWEEN '19910101' AND '20201231' AND substr(DATE, 5, 2) = '07' AND Q_FLAG IS NULL)\nWHERE m NOT BETWEEN 29.0 AND 30.0 OR n <> 930\n-->\n\n## What it is for, and what it is not\n\nNCEI's [metadata record](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml) says GHCN-Daily \"was developed to\nmeet the needs of climate analysis and monitoring studies that require data\nat a sub-monthly time resolution (e.g., assessments of the frequency of heavy\nrainfall, heat wave duration, etc.)\".\n\nThe same record sets the limit: \"GHCNd data have not been homogenized to\naccount for the potential artifacts associated with the various reporting\npractices at stations\", and the stations \"were not managed to meet the\ndesired standards for climate monitoring\". A station move, a new instrument\nor a change of observing time can shift a series without any flag. Do not\nread a trend straight off one station's raw record: check it against\nneighbouring stations, or use a homogenized product. The quality flags catch\nbad values, not such shifts.\n\nCoverage follows national networks, not climate. The station table shows\nwhere the stations are and how long each record runs; check it before you\ntreat an area as well observed.\n\n## License and citation\n\nNOAA states on the [Registry of Open Data on AWS](https://registry.opendata.aws/noaa-ghcn/)\nthat NOAA data disseminated through NODD is available under the\n[CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/legalcode).\nNOAA requests attribution for unaltered data and does not permit anyone to\nstate or imply endorsement by or affiliation with NOAA. This catalog is not\naffiliated with NOAA. NCEI asks users to cite the dataset as Menne, M.J., et\nal. (2012): Global Historical Climatology Network - Daily (GHCN-Daily),\nVersion 3, [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ), with the\nversion used and the access date, and the overview article\n[Menne et al. (2012)](https://doi.org/10.1175/JTECH-D-11-00103.1).\n\n## Provenance\n\nProducer: NOAA NCEI. Parquet conversion and hosting of the records: NOAA\nNODD on AWS (`s3://noaa-ghcn-pds`, us-east-1). Catalog host: Portolan\nMirrors on Source Cooperative (contact nissim@radiant.earth). The station\ntable is built from NOAA's `ghcnd-stations.txt` and `ghcnd-inventory.txt`.\nThe indexes are built from the bucket listing, and each file checksum is the\nobject's MD5 ETag. A scheduled job in the\n[source repository](https://github.com/portolan-mirrors/noaa-ghcn-daily)\nlists the bucket every day and republishes only what changed. Each\ncollection's `updated` field records the last sync that changed it.\n",
+  "_review": [
+    "providers: role [producer, licensor] for 'NOAA National Centers for Environmental Information (NCEI)' is an AI guess \u2014 Producer is stated; licensor is assumed, since the README attributes the CC0 statement to NOAA generally.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor, host] for 'Portolan Mirrors' is an AI guess \u2014 The README names it as catalog host; processor is assumed from its station table and file indexes.. Verify before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-31T09:09:01+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
