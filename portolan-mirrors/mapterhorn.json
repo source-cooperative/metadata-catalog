@@ -1,33 +1,148 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "mapterhorn",
-  "title": "Mapterhorn terrain tiles (Portolan mirror)",
-  "description": "Cloud-native Portolan catalog of Mapterhorn Terrain, open global elevation merged from national lidar surveys and Copernicus GLO-30, as terrarium-encoded WebP tiles in PMTiles. The planet archive (zoom 0-12) and every high-zoom subpyramid (zoom 13-18) are linked in place on download.mapterhorn.com; nothing is copied. Adds STAC metadata, a stac-geoparquet item index, an elevation COG decoded at zoom 6, source footprints with licences (GeoParquet), MapLibre hillshade and 3D terrain styles, and docs. Licence: per source (CC BY, open government licences, public domain and others); see attribution.md and https://mapterhorn.com/attribution. Contact: nissim@radiant.earth. Source: https://github.com/portolan-mirrors/mapterhorn",
-  "keywords": [],
-  "created_at": "2026-12-25T00:46:51.691Z",
-  "updated_at": "2026-12-25T00:46:51.691Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/mapterhorn/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/mapterhorn",
+  "title": "Mapterhorn terrain tiles",
+  "description": "Global terrain elevation tiles from Mapterhorn, merging national lidar surveys and other open elevation models over a Copernicus GLO-30 base, encoded as terrarium WebP tiles in PMTiles archives. This Portolan mirror links the archives in place and adds STAC metadata, an item index, a decoded zoom-6 elevation GeoTIFF and source footprints with their licences.",
+  "license": "other",
+  "keywords": [
+    "elevation",
+    "digital-elevation-model",
+    "topography",
+    "global-coverage",
+    "pmtiles",
+    "lidar",
+    "remote-sensing",
+    "cloud-optimized-geotiff",
+    "geoparquet"
+  ],
+  "providers": [
+    {
+      "name": "Mapterhorn",
+      "roles": [
+        "producer",
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Copernicus (GLO-30 DEM)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/mapterhorn"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -85.0511288,
+          180.0,
+          85.0511288
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
     }
   },
-  "object_count": 712,
-  "objects_updated_at": "2026-12-25T09:47:56+00:00",
-  "total_bytes": 402191786,
-  "exts": {
-    "json": 545,
-    "md": 161,
-    "png": 3,
-    "parquet": 2,
-    "tif": 1
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/mapterhorn/",
+      "type": "image/tiff; application=geotiff",
+      "title": "Dataset files (1 x .tif)",
+      "roles": [
+        "data"
+      ]
+    }
   },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/mapterhorn/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/mapterhorn",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://mapterhorn.com/attribution/",
+      "type": "text/html",
+      "title": "Mapterhorn attribution: every source dataset and its licence"
+    },
+    {
+      "rel": "license",
+      "href": "./attribution.md",
+      "type": "text/markdown",
+      "title": "Per-source licence table in this catalog"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/mapterhorn/catalog.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/mapterhorn",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/mapterhorn/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/mapterhorn",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Catalog icon: hillshade of the Matterhorn massif from Mapterhorn Terrain (tools/render_thumbnails.py)"
+    }
+  ],
   "ext_bytes": {
     "tif": 396567828,
     "json": 2295581,
@@ -35,11 +150,42 @@
     "png": 1296446,
     "md": 162505
   },
-  "store_format": null,
-  "_state": "seed",
+  "product_id": "mapterhorn",
+  "visibility": "public",
+  "objects_updated_at": "2026-12-25T09:47:56+00:00",
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/mapterhorn/"
+    }
+  },
+  "exts": {
+    "json": 545,
+    "md": 161,
+    "png": 3,
+    "parquet": 2,
+    "tif": 1
+  },
+  "disabled": false,
+  "featured": 0,
+  "updated_at": "2026-12-25T00:46:51.691Z",
+  "data_mode": null,
+  "account_id": "portolan-mirrors",
+  "object_count": 712,
+  "total_bytes": 402191786,
+  "created_at": "2026-12-25T00:46:51.691Z",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:39+00:00"
+  "readme": "## README.md\n# Mapterhorn terrain tiles (Portolan mirror)\n\n[Open in the data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/mapterhorn/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/mapterhorn) \u00b7 [Report a problem](https://github.com/portolan-mirrors/mapterhorn/issues) \u00b7 [Hosting repository on Source Cooperative](https://source.coop/portolan-mirrors/mapterhorn)\n\nA [Portolan](https://www.portolan-sdi.org/) catalog of\n[Mapterhorn](https://mapterhorn.com) Terrain: open global elevation that\nMapterhorn merges from national lidar surveys and other open elevation models\nover the [Copernicus GLO-30](https://source.coop/portolan-mirrors/copernicus-dem)\nbase, and serves as terrarium-encoded WebP tiles in\n[PMTiles](https://docs.protomaps.com/pmtiles/) archives.\n\nThis catalog is metadata-first. Every archive is linked in place on\nMapterhorn's download server, `download.mapterhorn.com`; no tile is copied.\nThe catalog adds STAC metadata, an item index, a decoded elevation overview,\nsource footprints with their licences, MapLibre styles and documentation.\n\n| Collection | Docs | What it holds |\n|---|---|---|\n| [terrain](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/mapterhorn/terrain/collection.json) | [README](terrain/README.md) | `planet.pmtiles` (zoom 0 to 12) and one item per high-zoom subpyramid (zoom 13 and finer), the `items.parquet` index, and `elevation-z6.tif`, an elevation GeoTIFF decoded from the planet archive. |\n| [coverage](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/mapterhorn/coverage/collection.json) | [README](coverage/README.md) | `sources.parquet`, one footprint per source dataset with its producer and licence, and Mapterhorn's `coverage.pmtiles`. |\n\n## Licence\n\nThere is no single licence. Mapterhorn adds none of its own, and each source\nkeeps its own terms: Creative Commons licences, national open government\nlicences, public domain works and others. The STAC `license` field is\ntherefore `other`. [attribution.md](attribution.md) lists every source with\nits licence and licence PDF, and Mapterhorn's own list is at\n[mapterhorn.com/attribution](https://mapterhorn.com/attribution/). Attribute\nthe sources you show; Mapterhorn asks for, but does not require, a credit to\nthe project itself ([FAQ](https://mapterhorn.com/faq)).\n\n## Provenance\n\n- Producer: [Mapterhorn](https://mapterhorn.com), an open-source project\n  ([code](https://github.com/mapterhorn/mapterhorn), BSD-3-Clause) that\n  builds the tiles from the sources in [attribution.md](attribution.md).\n- Host of this catalog: Portolan Mirrors, nissim@radiant.earth. The metadata\n  is built by the scripts in the\n  [source repository](https://github.com/portolan-mirrors/mapterhorn) from\n  Mapterhorn's `download_urls.json`, `attribution.json`, `mirrorstatus.json`\n  and `coverage.pmtiles`.\n- Checksums: each terrain archive's `file:checksum` is the md5sum Mapterhorn\n  publishes in `download_urls.json`, as a multihash; this mirror did not\n  download those archives to check them. `coverage.pmtiles` has no published\n  checksum, so the sync downloads it and records its sha256.\n  The derived files carry the sha256 of the bytes this mirror built.\n- Updates: a weekly job probes the download server and rebuilds the catalog\n  when a new release appears. Each collection's `updated` is the time of the\n  last sync, and `mapterhorn:version` names the release.\n\n## Start here\n\nRead the [agent guide](AGENTS.md). It shows how to decode a pixel's\nelevation, find the archive for a place, and find the licences that apply to\nan area.\n",
+  "_review": [
+    "license: No single licence: each source dataset keeps its own terms (Creative Commons, national open government licences, public domain and others). Per-source licences are listed in attribution.md and at https://mapterhorn.com/attribution/.",
+    "providers: role [producer] for 'Copernicus (GLO-30 DEM)' is an AI guess \u2014 The README names Copernicus GLO-30 as the base elevation model; the producer role is inferred from that.. Verify before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-31T09:11:48+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
