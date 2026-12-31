@@ -1,16 +1,838 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "nbac-canada",
-  "title": "National Burned Area Composite (NBAC), Canada (Portolan catalog)",
-  "description": "A Portolan catalog of Natural Resources Canada's National Burned Area Composite (NBAC): the wildfire perimeters mapped in Canada for every fire year since 1972 as GeoParquet partitioned by year, with PMTiles and styles by fire year, cause and mapping source, and the NBAC Most Recent Burn rasters (30 m and 250 m) as cloud-optimized GeoTIFFs. STAC metadata with stac-geoparquet item indexes, checksums, an overview, thumbnails and agent guides. Converted from the CWFIS downloads (https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/) with the attributes and pixel values unchanged. Licence: Open Government Licence - Canada. Source: Natural Resources Canada, Canadian Forest Service. Synced weekly from CWFIS. Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-25T05:04:17.223Z",
-  "updated_at": "2026-12-25T05:04:17.223Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/nbac-canada",
+  "title": "National Burned Area Composite (NBAC), Canada",
+  "description": "A mirror of Natural Resources Canada's National Burned Area Composite (NBAC), containing wildfire perimeters mapped in Canada for every fire year from 1972 to 2026. It provides GeoParquet polygons partitioned by year, with attributes such as fire cause, mapping source, dates, area and severity, plus vector tiles and Most Recent Burn rasters as cloud-optimized GeoTIFFs.",
+  "license": "OGL-Canada-2.0",
+  "keywords": [
+    "wildfire",
+    "natural-hazards",
+    "burned-area",
+    "forest",
+    "land-cover",
+    "time-series",
+    "geoparquet",
+    "cloud-optimized-geotiff",
+    "pmtiles"
+  ],
+  "providers": [
+    {
+      "name": "Natural Resources Canada, Canadian Forest Service",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/nbac-canada"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -150.6299313,
+          36.1164049,
+          -31.5701458,
+          74.3501837
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1972-01-01T00:00:00Z",
+          "2026-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "item_count": 53615
+  },
+  "assets": {
+    "1972": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1972/nbac_1972.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1972.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 334
+    },
+    "1973": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1973/nbac_1973.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1973.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 516
+    },
+    "1974": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1974/nbac_1974.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1974.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 375
+    },
+    "1975": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1975/nbac_1975.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1975.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 298
+    },
+    "1976": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1976/nbac_1976.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1976.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1548
+    },
+    "1977": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1977/nbac_1977.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1977.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1132
+    },
+    "1978": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1978/nbac_1978.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1978.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 497
+    },
+    "1979": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1979/nbac_1979.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1979.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1053
+    },
+    "1980": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1980/nbac_1980.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1980.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 528
+    },
+    "1981": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1981/nbac_1981.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1981.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 452
+    },
+    "1982": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1982/nbac_1982.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1982.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 362
+    },
+    "1983": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1983/nbac_1983.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1983.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 403
+    },
+    "1984": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1984/nbac_1984.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1984.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 387
+    },
+    "1985": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1985/nbac_1985.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1985.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 411
+    },
+    "1986": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1986/nbac_1986.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1986.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 363
+    },
+    "1987": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1987/nbac_1987.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1987.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 567
+    },
+    "1988": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1988/nbac_1988.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1988.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 563
+    },
+    "1989": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1989/nbac_1989.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1989.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1262
+    },
+    "1990": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1990/nbac_1990.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1990.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 532
+    },
+    "1991": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1991/nbac_1991.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1991.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 610
+    },
+    "1992": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1992/nbac_1992.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1992.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 355
+    },
+    "1993": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1993/nbac_1993.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1993.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 384
+    },
+    "1994": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1994/nbac_1994.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1994.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 732
+    },
+    "1995": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1995/nbac_1995.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1995.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 806
+    },
+    "1996": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1996/nbac_1996.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1996.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 909
+    },
+    "1997": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1997/nbac_1997.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1997.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 387
+    },
+    "1998": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1998/nbac_1998.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1998.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1277
+    },
+    "1999": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=1999/nbac_1999.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_1999.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 931
+    },
+    "2000": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2000/nbac_2000.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2000.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 807
+    },
+    "2001": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2001/nbac_2001.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2001.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 832
+    },
+    "2002": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2002/nbac_2002.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2002.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 854
+    },
+    "2003": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2003/nbac_2003.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2003.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1168
+    },
+    "2004": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2004/nbac_2004.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2004.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 909
+    },
+    "2005": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2005/nbac_2005.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2005.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 953
+    },
+    "2006": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2006/nbac_2006.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2006.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1583
+    },
+    "2007": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2007/nbac_2007.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2007.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1179
+    },
+    "2008": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2008/nbac_2008.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2008.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1259
+    },
+    "2009": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2009/nbac_2009.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2009.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1221
+    },
+    "2010": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2010/nbac_2010.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2010.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1594
+    },
+    "2011": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2011/nbac_2011.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2011.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 857
+    },
+    "2012": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2012/nbac_2012.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2012.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1431
+    },
+    "2013": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2013/nbac_2013.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2013.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1456
+    },
+    "2014": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2014/nbac_2014.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2014.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1174
+    },
+    "2015": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2015/nbac_2015.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2015.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1698
+    },
+    "2016": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2016/nbac_2016.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2016.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 962
+    },
+    "2017": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2017/nbac_2017.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2017.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1534
+    },
+    "2018": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2018/nbac_2018.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2018.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1707
+    },
+    "2019": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2019/nbac_2019.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2019.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 900
+    },
+    "2020": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2020/nbac_2020.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2020.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 675
+    },
+    "2021": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2021/nbac_2021.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2021.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1710
+    },
+    "2022": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2022/nbac_2022.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2022.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1467
+    },
+    "2023": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2023/nbac_2023.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2023.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 2227
+    },
+    "2024": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2024/nbac_2024.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2024.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1932
+    },
+    "2025": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2025/nbac_2025.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2025.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1934
+    },
+    "2026": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2026/nbac_2026.parquet",
+      "type": "application/x-parquet",
+      "title": "nbac_2026.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1563
+    },
+    "items": {
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] STAC item footprint (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR, title VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, description VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"table:primary_geometry\" VARCHAR, \"table:row_count\" BIGINT), \"source\" STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, description VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nbac:release",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nbac:version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 55
+    }
+  },
+  "table:columns": [
+    {
+      "name": "YEAR",
+      "type": "INTEGER"
+    },
+    {
+      "name": "NFIREID",
+      "type": "INTEGER"
+    },
+    {
+      "name": "BASRC",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "FIREMAPS",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "FIREMAPM",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "FIRECAUS",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "HS_SDATE",
+      "type": "DATE"
+    },
+    {
+      "name": "HS_EDATE",
+      "type": "DATE"
+    },
+    {
+      "name": "AG_SDATE",
+      "type": "DATE"
+    },
+    {
+      "name": "AG_EDATE",
+      "type": "DATE"
+    },
+    {
+      "name": "CAPDATE",
+      "type": "DATE"
+    },
+    {
+      "name": "SIZE_HA",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ADJ_FLAG",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "ADMIN_NAME",
+      "type": "VARCHAR",
+      "description": "[placename] Administrative area name"
+    },
+    {
+      "name": "ADMIN_DIV",
+      "type": "VARCHAR",
+      "description": "[admin_code] Administrative division"
+    },
+    {
+      "name": "PRESCRIBED",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "SEV_UNCHD",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "SEV_LOW",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "SEV_MOD",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "SEV_HIGH",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "SEV_NODATA",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "VERSION",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "GID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('EPSG:3978')",
+      "description": "[geometry] Burned area perimeter (EPSG:3978)"
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/nbac-canada/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/nbac-canada",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Catalog icon (drawn for this mirror, not an NRCan logo)"
+    },
+    {
+      "rel": "license",
+      "href": "https://open.canada.ca/en/open-government-licence-canada",
+      "type": "text/html",
+      "title": "Open Government Licence - Canada"
+    },
+    {
+      "rel": "via",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/",
+      "type": "text/html",
+      "title": "CWFIS download folder for NBAC (original source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/catalog.json",
+      "type": "text/html",
+      "title": "National Burned Area Composite (NBAC), Canada in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/nbac-canada/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.1071/WF19201"
+    }
+  ],
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -18,9 +840,7 @@
       "prefix": "portolan-mirrors/nbac-canada/"
     }
   },
-  "object_count": 148,
-  "objects_updated_at": "2026-12-25T12:08:09+00:00",
-  "total_bytes": 2000806720,
+  "visibility": "public",
   "exts": {
     "json": 68,
     "parquet": 56,
@@ -29,6 +849,19 @@
     "tif": 2,
     "pmtiles": 1
   },
+  "account_id": "portolan-mirrors",
+  "total_bytes": 2000806720,
+  "disabled": false,
+  "featured": 0,
+  "product_id": "nbac-canada",
+  "data_mode": null,
+  "object_count": 148,
+  "updated_at": "2026-12-25T05:04:17.223Z",
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
+  "created_at": "2026-12-25T05:04:17.223Z",
   "ext_bytes": {
     "parquet": 1331984358,
     "tif": 351947683,
@@ -37,11 +870,10 @@
     "json": 275224,
     "md": 74499
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "cataloged_at": "2026-12-28T10:55:40+00:00"
+  "objects_updated_at": "2026-12-25T12:08:09+00:00",
+  "readme": "## README.md\n# National Burned Area Composite (NBAC), Canada\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/nbac-canada) \u00b7 [Report a problem](https://github.com/portolan-mirrors/nbac-canada/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/nbac-canada)\n\nA mirror of Natural Resources Canada's [National Burned Area Composite](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2) (NBAC): the wildfire perimeters mapped in Canada for every fire year since 1972, as GeoParquet partitioned by year with vector tiles, and the 30 m Most Recent Burn raster as a cloud-optimized GeoTIFF. Converted from the CWFIS downloads with the attributes and pixel values unchanged, under the Open Government Licence - Canada. Read the [agent guide](AGENTS.md) first.\n\n| Collection | Documentation |\n|---|---|\n| [NBAC burned area polygons, one partition per fire year](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/burned-areas/collection.json) | [README](burned-areas/README.md) \u00b7 [AGENTS.md](burned-areas/AGENTS.md) |\n| [NBAC Most Recent Burn raster (30 m)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/collection.json) | [README](most-recent-burn/README.md) \u00b7 [AGENTS.md](most-recent-burn/AGENTS.md) |\n\nThe polygons cover fire years 1972 to 2026, one GeoParquet partition and one STAC\nitem per year, grouped in decade subcatalogs. The raster gives the year each place last burned.\n\n## License and citation\n\n[Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada) (`OGL-Canada-2.0`), as NRCan's metadata states under Legal constraints. Attribution: Contains information licensed under the Open Government Licence - Canada. Source: Natural Resources Canada, Canadian Forest Service, National Burned Area Composite (NBAC).\n\nNRCan asks that you acknowledge the source with this citation ([metadata record](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2)):\n\n> Canadian Forest Service. National Burned Area Composite (NBAC). Natural Resources Canada, Canadian Forest Service, Northern Forestry Centre, Edmonton, Alberta. https://cwfis.cfs.nrcan.gc.ca\n\nThe methods are described in:\n\n- Hall, R.J.; Skakun, R.S.; Metsaranta, J.M.; Landry, R.; Fraser, R.H.; Raymond, D.A.; Gartrell, J.M.; Decker, V. and Little, J.M. (2020). Generating annual estimates of forest fire disturbance in Canada: the National Burned Area Composite. International Journal of Wildland Fire. [doi:10.1071/WF19201](https://doi.org/10.1071/WF19201)\n- Skakun, R.; Castilla, G.; Jain P. (2024). Mapping wildfires in Canada with Landsat MSS to extend the National Burned Area Composite (NBAC) time series back to 1972. International Journal of Wildland Fire, 33, WF24138. [doi:10.1071/WF24138](https://doi.org/10.1071/WF24138)\n- Skakun, R.; Castilla, G.; Metsaranta, J.; Whitman, E.; Rodrigue, S.; Little, J.; Groenewegen, K.; Coyle, M. (2022). Extending the National Burned Area Composite Time Series of Wildfires in Canada. Remote Sensing, 14, 3050. [doi:10.3390/rs14133050](https://doi.org/10.3390/rs14133050)\n- Skakun, R.S.; Whitman, E.; Little, J.M.; and Parisien, M.-A. (2021). Area burned adjustments to historical wildland fires in Canada. Environmental Research Letters 16 064014. [doi:10.1088/1748-9326/abfb2c](https://doi.org/10.1088/1748-9326/abfb2c)\n\n## About this mirror\n\nBuilt and kept current by [portolan-mirrors/nbac-canada](https://github.com/portolan-mirrors/nbac-canada): a weekly job\nchecks the CWFIS listing and rebuilds only the fire years and the raster NRCan replaced (see\n[How this mirror stays current](https://github.com/portolan-mirrors/nbac-canada#how-this-mirror-stays-current)). Contact:\nnissim@radiant.earth. Report a problem in the [issue tracker](https://github.com/portolan-mirrors/nbac-canada/issues).\n",
+  "_state": "drafted",
+  "cataloged_at": "2026-12-31T09:16:36+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
