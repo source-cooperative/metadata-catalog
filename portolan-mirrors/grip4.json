@@ -1,34 +1,483 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "grip4",
-  "title": "GRIP4: Global Roads Inventory Project (Portolan mirror)",
-  "description": "Portolan mirror of GRIP4 (PBL Netherlands Environmental Assessment Agency, GLOBIO; Meijer et al. 2018): the global road network as region-partitioned GeoParquet with PMTiles, and the 5 arc-minute road density grids as COGs. Publisher statement: CC0; roads from OpenStreetMap (GP_RSI 54) are ODbL. Contact: nissim@radiant.earth",
-  "keywords": [],
-  "created_at": "2026-12-25T14:42:10.772Z",
-  "updated_at": "2026-12-25T14:42:10.772Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/grip4/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/grip4",
+  "title": "GRIP4: Global Roads Inventory Project",
+  "description": "GRIP4 (Global Roads Inventory Project) is a global road network from PBL Netherlands Environmental Assessment Agency, harmonised from nearly 60 source datasets, with derived road density grids at 5 arc-minute resolution. This Portolan mirror holds the roads as GeoParquet partitioned into seven download regions, with PMTiles map tiles, and the density grids as Cloud-Optimized GeoTIFFs.",
+  "license": "CC0-1.0 AND ODbL-1.0",
+  "keywords": [
+    "roads",
+    "road-density",
+    "global-coverage",
+    "geoparquet",
+    "pmtiles",
+    "cloud-optimized-geotiff"
+  ],
+  "providers": [
+    {
+      "name": "PBL Netherlands Environmental Assessment Agency",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/grip4"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2018-05-23T00:00:00Z",
+          "2018-05-23T00:00:00Z"
+        ]
+      ]
     }
   },
-  "object_count": 58,
-  "objects_updated_at": "2026-12-25T15:36:22+00:00",
-  "total_bytes": 6715901059,
-  "exts": {
-    "json": 26,
-    "tif": 13,
-    "parquet": 9,
-    "md": 6,
-    "png": 3,
-    "pmtiles": 1
+  "summaries": {
+    "item_count": 25758467
   },
+  "assets": {
+    "road-density": {
+      "href": "https://data.source.coop/portolan-mirrors/grip4/road-density/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "renders",
+          "type": "STRUCT(\"default\" STRUCT(title VARCHAR, assets VARCHAR[], rescale BIGINT[][], colormap_name VARCHAR, nodata DOUBLE))"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, \"type\" VARCHAR, title VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, title VARCHAR, description VARCHAR, \"type\" VARCHAR, roles VARCHAR[], bands STRUCT(nodata DOUBLE, data_type VARCHAR, \"statistics\" STRUCT(mean DOUBLE, minimum DOUBLE, maximum DOUBLE, stddev DOUBLE, valid_percent DOUBLE), unit VARCHAR, \"raster:spatial_resolution\" BIGINT)[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Grid item bounding box"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Grid item footprint (CRS84)"
+        }
+      ],
+      "table:row_count": 7
+    },
+    "roads/africa": {
+      "href": "https://data.source.coop/portolan-mirrors/grip4/roads/africa/africa.parquet",
+      "type": "application/x-parquet",
+      "title": "africa.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1532578
+    },
+    "roads/central-south-america": {
+      "href": "https://data.source.coop/portolan-mirrors/grip4/roads/central-south-america/central-south-america.parquet",
+      "type": "application/x-parquet",
+      "title": "central-south-america.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 3083547
+    },
+    "roads/europe": {
+      "href": "https://data.source.coop/portolan-mirrors/grip4/roads/europe/europe.parquet",
+      "type": "application/x-parquet",
+      "title": "europe.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 8786966
+    },
+    "roads": {
+      "href": "https://data.source.coop/portolan-mirrors/grip4/roads/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "grip:region",
+          "type": "BIGINT"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, \"type\" VARCHAR, title VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, title VARCHAR, description VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"table:row_count\" BIGINT, \"table:primary_geometry\" VARCHAR))"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Regional item bounding box"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Regional item footprint (CRS84)"
+        }
+      ],
+      "table:row_count": 7
+    },
+    "roads/middle-east-central-asia": {
+      "href": "https://data.source.coop/portolan-mirrors/grip4/roads/middle-east-central-asia/middle-east-central-asia.parquet",
+      "type": "application/x-parquet",
+      "title": "middle-east-central-asia.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1354055
+    },
+    "roads/north-america": {
+      "href": "https://data.source.coop/portolan-mirrors/grip4/roads/north-america/north-america.parquet",
+      "type": "application/x-parquet",
+      "title": "north-america.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 5360526
+    },
+    "roads/oceania": {
+      "href": "https://data.source.coop/portolan-mirrors/grip4/roads/oceania/oceania.parquet",
+      "type": "application/x-parquet",
+      "title": "oceania.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 396271
+    },
+    "roads/south-east-asia": {
+      "href": "https://data.source.coop/portolan-mirrors/grip4/roads/south-east-asia/south-east-asia.parquet",
+      "type": "application/x-parquet",
+      "title": "south-east-asia.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 5244510
+    }
+  },
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "BIGINT"
+    },
+    {
+      "name": "GP_RTP",
+      "type": "INTEGER"
+    },
+    {
+      "name": "GP_REX",
+      "type": "INTEGER"
+    },
+    {
+      "name": "GP_RAV",
+      "type": "INTEGER"
+    },
+    {
+      "name": "GP_RRG",
+      "type": "INTEGER"
+    },
+    {
+      "name": "GP_RCY",
+      "type": "INTEGER"
+    },
+    {
+      "name": "GP_RSE",
+      "type": "INTEGER"
+    },
+    {
+      "name": "GP_RSI",
+      "type": "INTEGER"
+    },
+    {
+      "name": "GP_RSY",
+      "type": "INTEGER"
+    },
+    {
+      "name": "gp_gripreg",
+      "type": "SMALLINT",
+      "description": "[admin_code] GRIP region code"
+    },
+    {
+      "name": "Shape_Length",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "length_m",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "road_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "road_existence",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "road_availability",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "road_region",
+      "type": "VARCHAR",
+      "description": "[placename] Region of the road"
+    },
+    {
+      "name": "road_surface",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country",
+      "type": "VARCHAR",
+      "description": "[placename] Country of the road"
+    },
+    {
+      "name": "source_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source_category",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "[geometry] Road feature geometry (CRS84)"
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+      "description": "[geometry] Road feature bounding box"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/grip4/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/grip4",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "A road network motif (drawn for this mirror, not a PBL or GLOBIO logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.globio.info/download-grip-dataset",
+      "type": "text/html",
+      "title": "GRIP global roads database download page (GLOBIO, PBL): original source"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.6420961",
+      "type": "text/html",
+      "title": "DOI of GRIP4 on Zenodo (record 6420961)"
+    },
+    {
+      "rel": "related",
+      "href": "https://zenodo.org/records/6420961",
+      "type": "text/html",
+      "title": "Zenodo record 6420961: GRIP4, Version 4 - 2018"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://doi.org/10.1088/1748-9326/aabd42",
+      "type": "text/html",
+      "title": "Meijer et al. (2018), Environmental Research Letters 13 064006"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "type": "text/html",
+      "title": "CC0 1.0, as the publisher states: \"GRIP4 is provided under a Creative Commons License (CC-0) and is free to use.\""
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Database License 1.0: OpenStreetMap-derived roads (GP_RSI 54), \u00a9 OpenStreetMap contributors"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/catalog.json",
+      "type": "text/html",
+      "title": "GRIP4: Global Roads Inventory Project in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/grip4",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/grip4/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/grip4",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.6420961"
+    }
+  ],
+  "data_mode": null,
   "ext_bytes": {
     "parquet": 3517127576,
     "pmtiles": 3179728555,
@@ -37,11 +486,41 @@
     "json": 96140,
     "md": 43924
   },
-  "store_format": null,
-  "_state": "seed",
+  "featured": 0,
+  "product_id": "grip4",
+  "created_at": "2026-12-25T14:42:10.772Z",
+  "total_bytes": 6715901059,
+  "object_count": 58,
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/grip4/"
+    }
+  },
+  "exts": {
+    "json": 26,
+    "tif": 13,
+    "parquet": 9,
+    "md": 6,
+    "png": 3,
+    "pmtiles": 1
+  },
+  "visibility": "public",
+  "disabled": false,
+  "updated_at": "2026-12-25T14:42:10.772Z",
+  "objects_updated_at": "2026-12-25T15:36:22+00:00",
+  "account_id": "portolan-mirrors",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:33+00:00"
+  "readme": "## README.md\n# GRIP4: Global Roads Inventory Project\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/grip4) \u00b7 [Report a problem](https://github.com/portolan-mirrors/grip4/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/grip4)\n\nA Portolan mirror of GRIP4, the [Global Roads Inventory Project](https://www.globio.info/download-grip-dataset) of PBL Netherlands Environmental Assessment Agency (Meijer et al. 2018): a global road network harmonised from nearly 60 source datasets, and the road density grids derived from it. The publisher ships the roads as zipped file geodatabases and the grids as ASCII grids; this mirror holds them as GeoParquet partitioned by the publisher's seven download regions, with map tiles, and as COGs.\n\n| Collection | Id | What a row or item is |\n|---|---|---|\n| [GRIP4 roads](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/roads/collection.json) ([README](roads/README.md)) | `roads` | one road feature; one item per download region |\n| [GRIP4 road density grids](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/road-density/collection.json) ([README](road-density/README.md)) | `road-density` | one grid: total, the five road types, land area |\n\nRow counts are `table:row_count` on the roads collection, regenerated at every sync. Start with the [agent guide](AGENTS.md).\n\n## Licence\n\nThe publisher states: \"GRIP4 is provided under a Creative Commons License (CC-0) and is free to use.\" GRIP4 also includes roads from OpenStreetMap, which are \u00a9 OpenStreetMap contributors under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). This mirror records both: `other` with links to CC0 1.0 and the ODbL on the roads, `CC0-1.0` on the grids, and the OpenStreetMap credit in every `attribution`. See the [roads README](roads/README.md#licence-and-openstreetmap).\n\n## Citation\n\nMeijer, J.R., Huijbregts, M.A.J., Schotten, C.G.J. and Schipper, A.M. (2018): Global patterns of current and future road infrastructure. Environmental Research Letters, 13-064006. Data: [Zenodo, DOI 10.5281/zenodo.6420961](https://doi.org/10.5281/zenodo.6420961).\n\n## How this mirror stays current\n\nGRIP4 was published in 2018. A [scheduled workflow](https://github.com/portolan-mirrors/grip4/blob/main/.github/workflows/sync.yml) asks Zenodo once a week for the newest version of the GRIP concept record and compares the md5 of every file this mirror reads. When one moves, it rebuilds the affected data and republishes; otherwise it does nothing. See the [repository README](https://github.com/portolan-mirrors/grip4#how-this-mirror-stays-current).\n",
+  "_review": [
+    "license: The publisher states GRIP4 is CC0, but it includes OpenStreetMap roads (\u00a9 OpenStreetMap contributors) under ODbL. The mirror records the roads as 'other' with links to both licences and the density grids as CC0-1.0, with OpenStreetMap credit in every attribution."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2026-12-31T09:12:38+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
