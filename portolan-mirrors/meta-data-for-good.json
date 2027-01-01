@@ -1,26 +1,876 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "meta-data-for-good",
-  "title": "Meta Data for Good: canopy height, HRSL population and electrical grid (Portolan catalog)",
-  "description": "A Portolan catalog of three open datasets from Data for Good at Meta, all CC BY 4.0: the global canopy height maps made with the World Resources Institute (CHMv2 at 1 m with its 10 m derivative, and CHMv1 with its 1/4000 degree statistics), the High Resolution Settlement Layer population COGs made with CIESIN (seven layers), and the modelled electrical distribution grid of six African countries from HDX. The canopy height and HRSL rasters stay in Meta's bucket on the AWS Open Data Registry. This product holds STAC-GeoParquet tile indexes, the CHMv2 observation-date polygons as GeoParquet, overview COGs, footprint PMTiles, the electrical grid converted to GeoParquet, PMTiles and COGs, STAC metadata and agent guides. Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-25T00:29:59.550Z",
-  "updated_at": "2026-12-25T00:29:59.550Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/meta-data-for-good/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/meta-data-for-good",
+  "title": "Meta Data for Good: canopy height, population and electrical grid",
+  "description": "A Portolan catalog of three open datasets from Data for Good at Meta: global canopy height maps made with the World Resources Institute (versions 1 and 2), High Resolution Settlement Layer population maps made with CIESIN, and modelled electrical distribution grid maps for six African countries. It includes tile indexes, overview rasters, footprint tiles and the converted grid data, while most canopy height and population rasters are linked in place in external buckets.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "canopy-height",
+    "forest",
+    "demographics",
+    "electricity",
+    "meta",
+    "data-for-good",
+    "cloud-optimized-geotiff",
+    "geoparquet",
+    "land-cover",
+    "energy",
+    "electrical-grid",
+    "global-coverage"
+  ],
+  "providers": [
+    {
+      "name": "Data for Good at Meta",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "World Resources Institute",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "CIESIN",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/meta-data-for-good"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -60.0,
+          180.0,
+          83.2364265
+        ],
+        [
+          -180.0,
+          -60.0,
+          180.0,
+          83.2364265
+        ],
+        [
+          -8.5144043,
+          -17.9996316,
+          35.9472656,
+          13.7847365
+        ],
+        [
+          -180.0,
+          -55.9854167,
+          179.8201389,
+          71.3306944
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2002-03-01T00:00:00Z",
+          "2023-04-06T03:04:10Z"
+        ],
+        [
+          "2002-03-01T00:00:00Z",
+          "2020-08-31T23:59:59Z"
+        ],
+        [
+          "2019-01-24T00:00:00Z",
+          "2019-03-19T23:59:59Z"
+        ],
+        [
+          "2021-04-16T04:07:15Z",
+          "2023-04-06T03:04:10Z"
+        ]
+      ]
     }
   },
+  "summaries": {
+    "item_count": 378801
+  },
+  "assets": {
+    "canopy-height/chm-v1-downsampled/index": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/canopy-height/chm-v1-downsampled/index/lat_top=-10/",
+      "type": "application/x-parquet",
+      "title": "canopy-height/chm-v1-downsampled/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Tile footprint, EPSG:4326"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Tile bounding box"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(avg STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT), median STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT), p95 STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT), stdev STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT), cover STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT), cover5m STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT), count STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT), count5m STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT), clouds STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lat_tile",
+          "type": "DOUBLE",
+          "description": "[latlon] Latitude position of the tile"
+        },
+        {
+          "name": "lon_left",
+          "type": "DOUBLE",
+          "description": "[latlon] Left-edge longitude of the tile"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "dated",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        }
+      ],
+      "description": "10 files sampled for this table"
+    },
+    "canopy-height/chm-v2/index": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/canopy-height/chm-v2/index/qk=03/",
+      "type": "application/x-parquet",
+      "title": "canopy-height/chm-v2/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Tile footprint, EPSG:4326"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Tile bounding box"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(chm STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"observation-dates\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "quadkey",
+          "type": "VARCHAR",
+          "description": "[spatial_index] Quadkey of the tile"
+        },
+        {
+          "name": "gsd",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "acquisition_dates",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "acquisition_date_shares",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "dated",
+          "type": "BOOLEAN"
+        }
+      ],
+      "description": "9 files sampled for this table"
+    },
+    "canopy-height/chm-v2": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/canopy-height/chm-v2/tiles.parquet",
+      "type": "application/x-parquet",
+      "title": "tiles.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "tile",
+          "type": "VARCHAR",
+          "description": "[spatial_index] Tile identifier, presumed to be a quadkey"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Observation-date polygons, CRS84"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Polygon bounding box"
+        }
+      ],
+      "table:row_count": 213109
+    },
+    "electrical-grid/grid-cells/cote-divoire": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/electrical-grid/grid-cells/cote-divoire/cote-divoire.parquet",
+      "type": "application/x-parquet",
+      "title": "cote-divoire.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 22856
+    },
+    "electrical-grid/grid-cells/dr-congo": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/electrical-grid/grid-cells/dr-congo/dr-congo.parquet",
+      "type": "application/x-parquet",
+      "title": "dr-congo.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 16740
+    },
+    "electrical-grid/grid-cells": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/electrical-grid/grid-cells/",
+      "type": "application/x-parquet",
+      "title": "electrical-grid/grid-cells",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[admin_code] Country code"
+        },
+        {
+          "name": "country_name",
+          "type": "VARCHAR",
+          "description": "[placename] Country name"
+        },
+        {
+          "name": "quadkey",
+          "type": "VARCHAR",
+          "description": "[spatial_index] Quadkey of the grid cell"
+        },
+        {
+          "name": "grid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')|GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Grid cell or item footprint geometry"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"source\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    },
+    "electrical-grid/grid-cells/malawi": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/electrical-grid/grid-cells/malawi/malawi.parquet",
+      "type": "application/x-parquet",
+      "title": "malawi.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 7865
+    },
+    "electrical-grid/grid-cells/nigeria": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/electrical-grid/grid-cells/nigeria/nigeria.parquet",
+      "type": "application/x-parquet",
+      "title": "nigeria.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 56637
+    },
+    "electrical-grid/grid-cells/uganda": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/electrical-grid/grid-cells/uganda/uganda.parquet",
+      "type": "application/x-parquet",
+      "title": "uganda.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 10243
+    },
+    "electrical-grid/grid-cells/zambia": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/electrical-grid/grid-cells/zambia/zambia.parquet",
+      "type": "application/x-parquet",
+      "title": "zambia.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 19028
+    },
+    "electrical-grid/grid-rasters": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/electrical-grid/grid-rasters/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Raster bounding box"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Raster footprint, EPSG:4326"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, nodata DOUBLE, data_type VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"source\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[admin_code] Country of the raster"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "renders",
+          "type": "STRUCT(grid STRUCT(title VARCHAR, assets VARCHAR[], colormap STRUCT(\"1\" BIGINT[]), nodata DOUBLE))"
+        }
+      ],
+      "table:row_count": 6
+    },
+    "population-density/hrsl-children-under-five/index": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/population-density/hrsl-children-under-five/index/lat_south=-10/",
+      "type": "application/x-parquet",
+      "title": "population-density/hrsl-children-under-five/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Tile footprint, EPSG:4326"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Tile bounding box"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"csv\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hrsl:version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lat_tile",
+          "type": "BIGINT",
+          "description": "[latlon] Latitude position of the tile"
+        },
+        {
+          "name": "lon_tile",
+          "type": "BIGINT",
+          "description": "[latlon] Longitude position of the tile"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        }
+      ],
+      "description": "10 files sampled for this table"
+    },
+    "population-density/hrsl-youth-15-24/index": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/population-density/hrsl-youth-15-24/index/lat_south=-50/",
+      "type": "application/x-parquet",
+      "title": "population-density/hrsl-youth-15-24/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Tile footprint, EPSG:4326"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Tile bounding box"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"csv\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hrsl:version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lat_tile",
+          "type": "BIGINT",
+          "description": "[latlon] Latitude position of the tile"
+        },
+        {
+          "name": "lon_tile",
+          "type": "BIGINT",
+          "description": "[latlon] Longitude position of the tile"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        }
+      ],
+      "description": "10 files sampled for this table"
+    },
+    "_sync": {
+      "href": "https://data.source.coop/portolan-mirrors/meta-data-for-good/_sync/",
+      "type": "application/x-parquet",
+      "title": "_sync",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "tile",
+          "type": "VARCHAR",
+          "description": "[spatial_index] Tile identifier, presumed to be a quadkey"
+        },
+        {
+          "name": "etag",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "file_size",
+          "type": "BIGINT"
+        },
+        {
+          "name": "file_sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "n_polygons",
+          "type": "INTEGER"
+        },
+        {
+          "name": "acq_dates",
+          "type": "DATE[]"
+        },
+        {
+          "name": "date_shares",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "first_date",
+          "type": "DATE"
+        },
+        {
+          "name": "last_date",
+          "type": "DATE"
+        },
+        {
+          "name": "vertices_source",
+          "type": "BIGINT"
+        },
+        {
+          "name": "vertices_simplified",
+          "type": "BIGINT"
+        },
+        {
+          "name": "key",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "2 files sampled for this table"
+    }
+  },
+  "table:columns": [
+    {
+      "name": "country",
+      "type": "VARCHAR",
+      "description": "[admin_code] Country code"
+    },
+    {
+      "name": "country_name",
+      "type": "VARCHAR",
+      "description": "[placename] Country name"
+    },
+    {
+      "name": "quadkey",
+      "type": "VARCHAR",
+      "description": "[spatial_index] Quadkey of the grid cell"
+    },
+    {
+      "name": "grid",
+      "type": "BIGINT"
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('OGC:CRS84')",
+      "description": "[geometry] Grid cell geometry, CRS84"
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+      "description": "[geometry] Cell bounding box"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/meta-data-for-good/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/meta-data-for-good",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Catalog icon"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/meta-data-for-good/catalog.json",
+      "type": "text/html",
+      "title": "Meta Data for Good in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/meta-data-for-good",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/meta-data-for-good/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/meta-data-for-good",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "disabled": false,
   "object_count": 458,
-  "objects_updated_at": "2026-12-25T11:42:32+00:00",
-  "total_bytes": 12317655563,
+  "data_mode": null,
   "exts": {
     "json": 204,
     "parquet": 176,
@@ -29,6 +879,22 @@
     "png": 14,
     "pmtiles": 12
   },
+  "created_at": "2026-12-25T00:29:59.550Z",
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/meta-data-for-good/"
+    }
+  },
+  "featured": 0,
+  "product_id": "meta-data-for-good",
+  "updated_at": "2026-12-25T00:29:59.550Z",
+  "account_id": "portolan-mirrors",
   "ext_bytes": {
     "parquet": 11760312014,
     "tif": 414496991,
@@ -37,11 +903,16 @@
     "json": 569950,
     "md": 114950
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "cataloged_at": "2026-12-28T10:55:39+00:00"
+  "visibility": "public",
+  "objects_updated_at": "2026-12-25T11:42:32+00:00",
+  "total_bytes": 12317655563,
+  "readme": "## README.md\n# Meta Data for Good: canopy height, population and electrical grid\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/meta-data-for-good/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/meta-data-for-good) \u00b7 [Report a problem](https://github.com/portolan-mirrors/meta-data-for-good/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/meta-data-for-good)\n\n> Agents and scripts: read [AGENTS.md](AGENTS.md) first.\n\nA Portolan catalog of three open datasets from Data for Good at Meta: the global canopy height maps made with the World Resources Institute (versions 1 and 2), the High Resolution Settlement Layer population maps made with CIESIN, and the modelled electrical distribution grid of six African countries. All are CC BY 4.0.\n\n| Catalog | Holds | Docs |\n|---|---|---|\n| [Canopy height (Meta and WRI)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/meta-data-for-good/canopy-height/catalog.json) | CHMv2 (213,109 tiles), its 10 m derivative, CHMv1 (56,145 tiles) and CHMv1 statistics | [README](canopy-height/README.md) |\n| [Population density, HRSL (Meta and CIESIN)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/meta-data-for-good/population-density/catalog.json) | Seven HRSL layers, 237 tiles each | [README](population-density/README.md) |\n| [Electrical distribution grid maps, six African countries](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/meta-data-for-good/electrical-grid/catalog.json) | Grid cells as GeoParquet and PMTiles, and six COGs | [README](electrical-grid/README.md) |\n\n## What this catalog hosts\n\nThe canopy height and HRSL files stay in Meta's public bucket on the Registry of Open Data\non AWS (`s3://dataforgood-fb-data`, us-east-1), except the CHMv2 COGs, which are linked in\n[Taylor Geospatial Engine Labs' copy](https://source.coop/tge-labs/meta-chm-v2) on Source Cooperative because Meta's\nbucket sends no CORS headers. This catalog links the files in place and hosts\nSTAC-GeoParquet indexes of every tile, overview COGs, footprint tiles, styles and\ndocumentation, plus two conversions: the CHMv2 observation-date polygons and CHMv1's\nacquisition-date raster. The electrical grid data comes from HDX and is converted in full.\n\n## How this catalog stays current\n\nA [weekly job](https://github.com/portolan-mirrors/meta-data-for-good/blob/main/.github/workflows/sync.yml) lists the publisher's prefixes,\nTGE's copy of the CHMv2 tiles and the HDX record, and compares them with the state of the\nlast build. While TGE's copy lags Meta's bucket, it holds the CHMv2 collections back and\nreports the lag as an issue. It rebuilds only the\ncollections whose files changed, and reports a new product or version as an issue rather\nthan adding it. See the [source repository](https://github.com/portolan-mirrors/meta-data-for-good#how-this-mirror-stays-current).\n\n## License\n\nCC BY 4.0, [legal code](https://creativecommons.org/licenses/by/4.0/legalcode), for all three datasets, as the AWS registry entries\nand the HDX record state.\n\n## Maintainer\n\n[Portolan Mirrors](https://source.coop/portolan-mirrors/meta-data-for-good), nissim@radiant.earth. Report problems in the\n[issue tracker](https://github.com/portolan-mirrors/meta-data-for-good/issues).\n",
+  "_review": [
+    "providers: role [producer, licensor] for 'Data for Good at Meta' is an AI guess \u2014 Producer is stated; licensor is assumed because the README gives CC BY 4.0 for Meta's datasets without naming a licensor.. Verify before flipping to _state: reviewed.",
+    "summaries.item_count: parts overlap, so this is max(part), not the sum \u2014 canopy-height/ 378801, electrical-grid/ 266750, population-density/ 345. Sum them only once the parts are known to be disjoint."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-01T09:22:15+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
