@@ -1,26 +1,161 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "light-every-night",
-  "title": "Light Every Night: nightly VIIRS DNB radiance (Portolan catalog)",
-  "description": "A Portolan catalog of the World Bank's Light Every Night archive of nightly VIIRS Day/Night Band radiance (Suomi NPP 2012-2025, Suomi NPP reprocessed files 2012-2017, NOAA-20 2023-2025): 949,534 granules, one STAC-GeoParquet row each, in monthly partitions. The granule COGs (about 400 TB) stay in the World Bank's public AWS bucket s3://globalnightlight and are linked in place. This product holds the STAC-GeoParquet indexes, overview COGs, STAC metadata and agent guides. Data: World Bank, CC BY 4.0 (the World Bank's open data licence). Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-26T02:10:25.126Z",
-  "updated_at": "2026-12-26T02:10:25.126Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/light-every-night/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/light-every-night",
+  "title": "Light Every Night: nightly VIIRS DNB radiance (World Bank)",
+  "description": "Nightly VIIRS Day/Night Band nighttime light radiance from the World Bank's Light Every Night archive, covering Suomi NPP (including a reprocessed file set) and NOAA-20 orbital granules. This mirror is a Portolan catalog with a STAC-GeoParquet index (one row per granule), overview COGs and STAC metadata, and links to the granule COGs in the World Bank's public AWS bucket. The archive's DMSP-OLS data is not indexed.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "nighttime-lights",
+    "remote-sensing",
+    "satellite-imagery",
+    "time-series",
+    "global-coverage",
+    "cloud-optimized-geotiff",
+    "geoparquet",
+    "noaa",
+    "meteorology"
+  ],
+  "providers": [
+    {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "University of Michigan",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "World Bank",
+      "roles": [
+        "licensor",
+        "host"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/light-every-night"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -85.0511288,
+          180.0,
+          85.0511288
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2012-01-01T00:00:00Z",
+          "2025-12-01T00:00:00Z"
+        ]
+      ]
     }
   },
-  "object_count": 601,
-  "objects_updated_at": "2026-12-26T02:18:16+00:00",
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/light-every-night/",
+      "type": "image/tiff; application=geotiff",
+      "title": "Dataset files (3 x .tif)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/light-every-night/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/light-every-night",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Light Every Night: city lights on a dark globe"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "type": "text/html",
+      "title": "World Bank Terms of Use for Datasets"
+    },
+    {
+      "rel": "related",
+      "href": "https://worldbank.github.io/OpenNightLights/wb-light-every-night-readme.html",
+      "type": "text/html",
+      "title": "World Bank - Light Every Night readme"
+    },
+    {
+      "rel": "related",
+      "href": "https://registry.opendata.aws/wb-light-every-night/",
+      "type": "text/html",
+      "title": "Light Every Night in the Registry of Open Data on AWS"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/light-every-night/catalog.json",
+      "type": "text/html",
+      "title": "This catalog in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/light-every-night",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/light-every-night/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    }
+  ],
   "total_bytes": 1347731540,
+  "updated_at": "2026-12-26T02:10:25.126Z",
+  "objects_updated_at": "2026-12-26T02:18:16+00:00",
   "exts": {
     "json": 285,
     "parquet": 255,
@@ -28,6 +163,7 @@
     "png": 4,
     "tif": 3
   },
+  "account_id": "portolan-mirrors",
   "ext_bytes": {
     "tif": 748161364,
     "parquet": 596762080,
@@ -35,11 +171,30 @@
     "png": 766518,
     "md": 67077
   },
-  "store_format": null,
-  "_state": "seed",
+  "object_count": 601,
+  "data_mode": null,
+  "created_at": "2026-12-26T02:10:25.126Z",
+  "featured": 0,
+  "product_id": "light-every-night",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:37+00:00"
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/light-every-night/"
+    }
+  },
+  "disabled": false,
+  "visibility": "public",
+  "readme": "## README.md\n# Light Every Night: nightly VIIRS DNB radiance\n\nA Portolan catalog of the World Bank's [Light Every Night](https://worldbank.github.io/OpenNightLights/wb-light-every-night-readme.html) archive. The World Bank\ndescribes it as \"a comprehensive data repository of nighttime light satellite imagery\", whose\nVIIRS part is the nightly Day/Night Band data \"in ~6 minute orbital segments, or aggregates, for\nevery day (night)\". This catalog indexes every VIIRS granule in the bucket as STAC-GeoParquet,\none row per granule, so a query can pick the nights and places it needs and open only those COGs.\nThe DMSP-OLS part of the archive is not indexed here.\n\n| Collection | Id | Months | Granules | Linked files |\n|---|---|---|---|---|\n| [VIIRS Day/Night Band nightly radiance, Suomi NPP](./viirs-dnb-npp/README.md) | `viirs-dnb-npp` | 2012-04 to 2025-12 | 611,636 | 278.9 TB |\n| [VIIRS Day/Night Band nightly radiance, Suomi NPP, reprocessed files (adlc_rp2)](./viirs-dnb-npp-reprocessed/README.md) | `viirs-dnb-npp-reprocessed` | 2012-01 to 2017-03 | 237,061 | 85.0 TB |\n| [VIIRS Day/Night Band nightly radiance, NOAA-20](./viirs-dnb-noaa20/README.md) | `viirs-dnb-noaa20` | 2023-06 to 2025-08 | 100,837 | 35.3 TB |\n\n## Licence\n\nCC-BY-4.0. The World Bank's [Data Blog](https://blogs.worldbank.org/en/opendata/light-every-night-new-nighttime-light-data-set-and-tools-development) says the archive \"is published under the\nWorld Bank's open data license\", and the [AWS registry entry](https://github.com/awslabs/open-data-registry/blob/main/datasets/wb-light-every-night.yaml) gives\n`License: \"[World Bank Open Database License (ODbL)](https://creativecommons.org/licenses/by/4.0/)\"`,\nwhose link is CC BY 4.0, the licence of the World Bank's\n[Terms of Use for Datasets](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). The `license` field of the World Bank's STAC root\nsays `MIT`. This catalog uses CC BY 4.0 because the World Bank's own statements name its open\ndata licence. Attribute: \"World Bank Light Every Night: VIIRS DNB data from NOAA NCEI, processed to COG and STAC by the University of Michigan.\"\n\n## Provenance\n\nA mirror. The granule files stay where the World Bank publishes them, `s3://globalnightlight`\non the [Registry of Open Data on AWS](https://registry.opendata.aws/wb-light-every-night/), and every row links them in place. This\ncatalog hosts only the indexes, the overviews, the STAC metadata and the documentation. It is\nbuilt from the bucket listing and the COG headers by the scripts in\n[the source repository](https://github.com/portolan-mirrors/light-every-night). Where the World Bank wrote STAC (1.0.0-beta.2), the rows keep\nits item ids and link its item JSON; the extent of each row is read from the COG header, which\ngives the same box as the World Bank's item. The AWS registry entry states\n`UpdateFrequency: Quarterly`; a weekly job relists the bucket and rebuilds the months that\nchanged ([how this mirror stays current](https://github.com/portolan-mirrors/light-every-night#how-this-mirror-stays-current)). The\ncross-origin probe of the World Bank's host is in [docs/cors.md](https://github.com/portolan-mirrors/light-every-night/blob/main/docs/cors.md).\nContact: nissim@radiant.earth.\n\n## Known issues\n\n- The World Bank's item JSON gives longitudes past 180 for granules across the antimeridian (for example a bbox from 172 to 256). The rows here split those footprints at 180; `proj:bbox` keeps the grid's own extent.\n- The vflag bit layout in Table 3 of the readme does not hold for recent files. In the sampled granules of 2020-06 and 2024-06, the cloud bits (3-4) and the zero-lunar bit (5) are 0 in every valid pixel, and bits 25 to 29, which Table 3 does not list, are set in every valid pixel; the 2015-05 granules do use bits 3 to 5. A cloud screen built from Table 3 passes every pixel of the recent files. The overviews use no flags. The counts are in [docs/vflag-check.md](https://github.com/portolan-mirrors/light-every-night/blob/main/docs/vflag-check.md) (`tools/check_vflag.py`).\n- Files whose names repeat `.co` (such as `rade9.co.co.tif`) are left out of the index. The readme does not describe them and the World Bank's STAC does not link them. `tools/stats.json` counts them per prefix (`skipped_files`).\n- The STAC root gives the licence as MIT. The AWS Open Data registry entry gives the World Bank's open data licence and links CC BY 4.0; see the licence section of the README.\n\n## Access\n\nThe granules over San Juan, Puerto Rico on 22 September 2017, with no download:\n\n```sql\nINSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;\nSELECT id, datetime, assets.radiance.href AS radiance\nFROM read_parquet('https://data.source.coop/portolan-mirrors/light-every-night/viirs-dnb-npp/index/month=2017-09/items.parquet')\nWHERE datetime >= TIMESTAMPTZ '2017-09-22 00:00:00+00' AND datetime < TIMESTAMPTZ '2017-09-23 00:00:00+00'\n  AND bbox.xmin <= -66.1 AND bbox.xmax >= -66.1 AND bbox.ymin <= 18.47 AND bbox.ymax >= 18.47\n  AND ST_Intersects(geometry, ST_Point(-66.1, 18.47));\n```\n\nBrowse it in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/light-every-night/catalog.json).\n",
+  "_review": [
+    "extent.temporal: None (probe sample) widened to ['2012-01-01T00:00:00Z', '2025-12-01T00:00:00Z'] using README-stated coverage ['2012-01', '2025-12']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-01T09:31:58+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
