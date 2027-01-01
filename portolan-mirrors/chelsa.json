@@ -1,32 +1,151 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "chelsa",
-  "title": "CHELSA V2.1 climatologies (Portolan mirror)",
-  "description": "Cloud-native Portolan catalog of CHELSA V2.1, the 30 arc second (about 1 km) global climatologies by Karger et al. at WSL: monthly climatologies for 1981-2010, the bioclimatic and derived variables, and the CMIP6 futures (five ISIMIP3b models, three scenarios, three periods) as three STAC collections with stac-geoparquet item indexes, MD5 checksums, variable docs with units, scale and offset, and overview COGs. Items link WSL's COGs in place on the SWITCH object store (bucket chelsa02); only the one non-COG file (swb) is published as a lossless COG copy. Data by WSL, CC0 1.0; cite Karger et al. (2017) https://doi.org/10.1038/sdata.2017.122 and https://doi.org/10.16904/envidat.228.v2.1. Contact: nissim@radiant.earth. Source: https://github.com/portolan-mirrors/chelsa",
-  "keywords": [],
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/chelsa",
+  "title": "CHELSA V2.1 climatologies",
+  "description": "CHELSA V2.1 is a global climate dataset at 30 arc seconds (about 1 km), downscaled from the ERA5 reanalysis and, for future periods, bias-adjusted CMIP6 models. It includes observed monthly climatologies, bioclimatic and derived variables, and CMIP6-based future projections covering periods from 1941 to 2100. This Portolan mirror provides STAC catalogs that link to the original GeoTIFFs, with item indexes, variable documentation and map overviews.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "climate",
+    "bioclimatic-variables",
+    "climate-projections",
+    "cmip6",
+    "climate-modeling",
+    "downscaling",
+    "global-coverage",
+    "cloud-optimized-geotiff"
+  ],
+  "providers": [
+    {
+      "name": "Swiss Federal Institute for Forest, Snow and Landscape Research WSL",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "SWITCH",
+      "roles": [
+        "host"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/chelsa"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0001389,
+          -90.0001389,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1941-01-01T00:00:00Z",
+          "2100-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/chelsa/",
+      "type": "image/tiff; application=geotiff",
+      "title": "Dataset files (7 x .tif)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/chelsa/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/chelsa",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/chelsa/catalog.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/chelsa",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/chelsa/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/chelsa",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/logo.png",
+      "type": "image/png",
+      "title": "Portolan Mirrors logo (the host's)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.16904/envidat.228.v2.1"
+    }
+  ],
+  "objects_updated_at": "2026-12-25T09:03:40+00:00",
   "created_at": "2026-12-24T23:48:29.812Z",
-  "updated_at": "2026-12-24T23:48:29.812Z",
-  "visibility": "public",
+  "object_count": 3157,
+  "total_bytes": 325415553,
+  "data_mode": null,
   "disabled": false,
   "featured": 0,
-  "data_mode": null,
+  "updated_at": "2026-12-24T23:48:29.812Z",
+  "product_id": "chelsa",
+  "account_id": "portolan-mirrors",
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
       "is_primary": true,
       "prefix": "portolan-mirrors/chelsa/"
     }
-  },
-  "object_count": 3157,
-  "objects_updated_at": "2026-12-25T09:03:40+00:00",
-  "total_bytes": 325415553,
-  "exts": {
-    "json": 2587,
-    "md": 556,
-    "tif": 7,
-    "png": 4,
-    "parquet": 3
   },
   "ext_bytes": {
     "tif": 305932505,
@@ -35,11 +154,20 @@
     "md": 316456,
     "png": 218481
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
+  "visibility": "public",
+  "exts": {
+    "json": 2587,
+    "md": 556,
+    "tif": 7,
+    "png": 4,
+    "parquet": 3
   },
-  "cataloged_at": "2026-12-28T10:55:19+00:00"
+  "readme": "## README.md\n# CHELSA V2.1 climatologies\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/chelsa/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/chelsa) \u00b7 [Report a problem](https://github.com/portolan-mirrors/chelsa/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/chelsa)\n\n[CHELSA](https://www.chelsa-climate.org/) (Climatologies at high resolution for the earth's land surface areas) is a global climate dataset at 30 arc seconds, about 1 km, made by Dirk N. Karger and colleagues at the Swiss Federal Institute for Forest, Snow and Landscape Research WSL by downscaling the ERA5 reanalysis and, for the future, bias-adjusted CMIP6 models. It is free of use restrictions (CC0). This catalog is a Portolan mirror of version 2.1, the current version: STAC items that link WSL's GeoTIFFs in place, item indexes, variable documentation and map overviews. No GeoTIFF is copied, except a lossless COG copy of each file that is not cloud-optimized upstream (`swb`).\n\n| Collection | Items | GeoTIFFs | Periods | Docs |\n|---|---:|---:|---|---|\n| [CHELSA V2.1 monthly climatologies (observed)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/chelsa/monthly-climatologies/collection.json) | 11 | 132 | 1981-2010 | [README](monthly-climatologies/README.md) \u00b7 [agent guide](monthly-climatologies/AGENTS.md) |\n| [CHELSA V2.1 bioclimatic and derived variables (observed)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/chelsa/bioclim/collection.json) | 86 | 86 | 1941-1970, 1981-2010, 1991-2020 | [README](bioclim/README.md) \u00b7 [agent guide](bioclim/AGENTS.md) |\n| [CHELSA V2.1 CMIP6 futures (ISIMIP3b, 2011-2100)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/chelsa/cmip6/collection.json) | 2,205 | 4,185 | 2011-2040, 2041-2070, 2071-2100 | [README](cmip6/README.md) \u00b7 [agent guide](cmip6/AGENTS.md) |\n\nCounts are generated from the bucket listing. The annual and monthly time series in the same bucket are not mirrored yet. Read the [agent guide](AGENTS.md) before you query.\n\n## License and citation\n\n[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), from WSL ([EnviDat](https://www.envidat.ch/dataset/chelsa-climatologies)). WSL asks for two citations, which each collection README gives in full: the paper (Karger et al. 2017, Scientific Data, https://doi.org/10.1038/sdata.2017.122) and the dataset (https://doi.org/10.16904/envidat.228.v2.1).\n\n## Maintenance\n\nBuilt and kept current by the scripts in the [source repository](https://github.com/portolan-mirrors/chelsa). A weekly job lists WSL's bucket and republishes only when a GeoTIFF was added, replaced or removed. Contact: [nissim@radiant.earth](mailto:nissim@radiant.earth).\n",
+  "_review": [
+    "extent.temporal: None (probe sample) widened to ['1941-01-01T00:00:00Z', '2100-01-01T00:00:00Z'] using README-stated coverage ['1941', '2100']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-01T09:22:43+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
