@@ -1,33 +1,2629 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "os-opendata",
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/os-opendata",
   "title": "Ordnance Survey OpenData (Great Britain)",
-  "description": "Portolan mirror of eleven Ordnance Survey OpenData products (Open Zoomstack, Open Roads, Boundary-Line, Open UPRN, Open USRN, Terrain 50, Open Rivers, Code-Point Open, Open Names, Open Built Up Areas, Open Greenspace) as GeoParquet, PMTiles and COG, under the Open Government Licence v3.0. Contains OS data \u00a9 Crown copyright and database right 2026. Catalog: https://data.source.coop/portolan-mirrors/os-opendata/catalog.json. Source: https://github.com/portolan-mirrors/os-opendata",
-  "keywords": [],
-  "created_at": "2026-12-25T07:50:37.578Z",
-  "updated_at": "2026-12-25T07:50:37.578Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/os-opendata/"
+  "description": "A mirror of eleven Ordnance Survey OpenData products forming Great Britain's open base map, including roads, rivers, administrative and electoral boundaries, postcodes, place names, built-up areas, greenspace, terrain, and UPRN/USRN identifiers. Data is converted to GeoParquet in British National Grid, PMTiles and COG, with OS column names and values unchanged.",
+  "license": "OGL-UK-3.0",
+  "keywords": [
+    "administrative-boundaries",
+    "topography",
+    "elevation",
+    "hydrography",
+    "hydrology",
+    "points-of-interest",
+    "building-footprints",
+    "geoparquet",
+    "pmtiles",
+    "vector-tiles"
+  ],
+  "providers": [
+    {
+      "name": "Ordnance Survey",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/os-opendata"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -9.2306537,
+          49.8168025,
+          2.7018608,
+          60.8654959
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-07-22T07:18:17Z",
+          "2026-12-01T11:05:21Z"
+        ],
+        [
+          "2026-10-01T09:47:18Z",
+          "2026-10-01T09:47:18Z"
+        ],
+        [
+          "2026-12-01T11:05:21Z",
+          "2026-12-01T11:05:21Z"
+        ]
+      ]
     }
   },
-  "object_count": 193,
-  "objects_updated_at": "2026-12-25T09:52:42+00:00",
+  "summaries": {
+    "item_count": 27651690
+  },
+  "assets": {
+    "boundary-line/boundary_line_ceremonial_counties": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/boundary_line_ceremonial_counties/boundary_line_ceremonial_counties.parquet",
+      "type": "application/x-parquet",
+      "title": "boundary_line_ceremonial_counties.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 91
+    },
+    "boundary-line/boundary_line_historic_counties": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/boundary_line_historic_counties/boundary_line_historic_counties.parquet",
+      "type": "application/x-parquet",
+      "title": "boundary_line_historic_counties.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 95
+    },
+    "boundary-line/community_ward": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/community_ward/community_ward.parquet",
+      "type": "application/x-parquet",
+      "title": "community_ward.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Community",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "File_Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 1698
+    },
+    "boundary-line/country_region": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/country_region/country_region.parquet",
+      "type": "application/x-parquet",
+      "title": "country_region.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 2699
+    },
+    "boundary-line/county": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/county/county.parquet",
+      "type": "application/x-parquet",
+      "title": "county.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "Name",
+          "type": "VARCHAR",
+          "description": "[placename] County name"
+        },
+        {
+          "name": "Area_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "File_Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Feature_Serial_Number",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Collection_Serial_Number",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Global_Polygon_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Admin_Unit_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Census_Code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Census area code"
+        },
+        {
+          "name": "Hectares",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Non_Inland_Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Area_Type_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Type_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Non_Area_Type_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Non_Area_Type_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')",
+          "description": "[geometry] County boundary in EPSG:27700"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 22
+    },
+    "boundary-line/county_electoral_division": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/county_electoral_division/county_electoral_division.parquet",
+      "type": "application/x-parquet",
+      "title": "county_electoral_division.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1398
+    },
+    "boundary-line/district_borough_unitary": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/district_borough_unitary/district_borough_unitary.parquet",
+      "type": "application/x-parquet",
+      "title": "district_borough_unitary.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "Name",
+          "type": "VARCHAR",
+          "description": "[placename] District, borough or unitary authority name"
+        },
+        {
+          "name": "Area_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "File_Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Feature_Serial_Number",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Collection_Serial_Number",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Global_Polygon_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Admin_Unit_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Census_Code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Census area code"
+        },
+        {
+          "name": "Hectares",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Non_Inland_Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Area_Type_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Type_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Non_Area_Type_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Non_Area_Type_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')",
+          "description": "[geometry] Authority boundary in EPSG:27700"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 350
+    },
+    "boundary-line/district_borough_unitary_ward": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/district_borough_unitary_ward/district_borough_unitary_ward.parquet",
+      "type": "application/x-parquet",
+      "title": "district_borough_unitary_ward.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 6633
+    },
+    "boundary-line/english_region": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/english_region/english_region.parquet",
+      "type": "application/x-parquet",
+      "title": "english_region.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 9
+    },
+    "boundary-line/greater_london_const": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/greater_london_const/greater_london_const.parquet",
+      "type": "application/x-parquet",
+      "title": "greater_london_const.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 14
+    },
+    "boundary-line/high_water": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/high_water/high_water.parquet",
+      "type": "application/x-parquet",
+      "title": "high_water.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "Feature_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Feature_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "File_Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Feature_Serial_Number",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Global_Link_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 32850
+    },
+    "boundary-line/historic_european_region": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/historic_european_region/historic_european_region.parquet",
+      "type": "application/x-parquet",
+      "title": "historic_european_region.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 2742
+    },
+    "boundary-line": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, description VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"table:row_count\" BIGINT))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "os:version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:columns",
+          "type": "STRUCT(\"name\" VARCHAR, \"type\" VARCHAR, description VARCHAR)[]"
+        }
+      ],
+      "table:row_count": 18,
+      "bbox": [
+        -9.2306537,
+        49.8181994,
+        2.7018608,
+        60.8654959
+      ],
+      "item_count": 99099
+    },
+    "boundary-line/parish": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/parish/parish.parquet",
+      "type": "application/x-parquet",
+      "title": "parish.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "Name",
+          "type": "VARCHAR",
+          "description": "[placename] Parish name"
+        },
+        {
+          "name": "Area_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "File_Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Feature_Serial_Number",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Collection_Serial_Number",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Global_Polygon_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Admin_Unit_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Census_Code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Census area code"
+        },
+        {
+          "name": "Hectares",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Non_Inland_Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Area_Type_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Type_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Non_Area_Type_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Non_Area_Type_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 14259
+    },
+    "boundary-line/polling_districts_england": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/polling_districts_england/polling_districts_england.parquet",
+      "type": "application/x-parquet",
+      "title": "polling_districts_england.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "PD_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "County",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Distric_Bo",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Ward",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Parish",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 31631
+    },
+    "boundary-line/scotland_and_wales_const": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/scotland_and_wales_const/scotland_and_wales_const.parquet",
+      "type": "application/x-parquet",
+      "title": "scotland_and_wales_const.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 89
+    },
+    "boundary-line/scotland_and_wales_region": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/scotland_and_wales_region/scotland_and_wales_region.parquet",
+      "type": "application/x-parquet",
+      "title": "scotland_and_wales_region.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 2547
+    },
+    "boundary-line/unitary_electoral_division": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/unitary_electoral_division/unitary_electoral_division.parquet",
+      "type": "application/x-parquet",
+      "title": "unitary_electoral_division.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1322
+    },
+    "boundary-line/westminster_const": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/boundary-line/westminster_const/westminster_const.parquet",
+      "type": "application/x-parquet",
+      "title": "westminster_const.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "Name",
+          "type": "VARCHAR",
+          "description": "[placename] Westminster constituency name"
+        },
+        {
+          "name": "Area_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "File_Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Feature_Serial_Number",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Collection_Serial_Number",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Global_Polygon_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Admin_Unit_ID",
+          "type": "INTEGER"
+        },
+        {
+          "name": "Census_Code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Census area code"
+        },
+        {
+          "name": "Hectares",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Non_Inland_Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Area_Type_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Area_Type_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Non_Area_Type_Code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Non_Area_Type_Description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 632
+    },
+    "open-zoomstack/airports": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/airports/airports.parquet",
+      "type": "application/x-parquet",
+      "title": "airports.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 44
+    },
+    "open-zoomstack/boundaries": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/boundaries/boundaries.parquet",
+      "type": "application/x-parquet",
+      "title": "boundaries.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 29
+    },
+    "open-zoomstack/contours": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/contours/contours.parquet",
+      "type": "application/x-parquet",
+      "title": "contours.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "height",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 984647
+    },
+    "open-zoomstack/district_buildings": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/district_buildings/district_buildings.parquet",
+      "type": "application/x-parquet",
+      "title": "district_buildings.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 2792573
+    },
+    "open-zoomstack/etl": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/etl/etl.parquet",
+      "type": "application/x-parquet",
+      "title": "etl.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 3416
+    },
+    "open-zoomstack/foreshore": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/foreshore/foreshore.parquet",
+      "type": "application/x-parquet",
+      "title": "foreshore.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 35723
+    },
+    "open-zoomstack/greenspace": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/greenspace/greenspace.parquet",
+      "type": "application/x-parquet",
+      "title": "greenspace.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 182023
+    },
+    "open-zoomstack": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, description VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"table:row_count\" BIGINT))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "os:version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:columns",
+          "type": "STRUCT(\"name\" VARCHAR, \"type\" VARCHAR, description VARCHAR)[]"
+        }
+      ],
+      "table:row_count": 21,
+      "bbox": [
+        -9.2305667,
+        49.8168025,
+        2.6954786,
+        60.8654103
+      ],
+      "item_count": 27651690
+    },
+    "open-zoomstack/land": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/land/land.parquet",
+      "type": "application/x-parquet",
+      "title": "land.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 47699
+    },
+    "open-zoomstack/local_buildings": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/local_buildings/local_buildings.parquet",
+      "type": "application/x-parquet",
+      "title": "local_buildings.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "uuid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 15267189
+    },
+    "open-zoomstack/rail": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/rail/rail.parquet",
+      "type": "application/x-parquet",
+      "title": "rail.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 115421
+    },
+    "open-zoomstack/railway_stations": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/railway_stations/railway_stations.parquet",
+      "type": "application/x-parquet",
+      "title": "railway_stations.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 3576
+    },
+    "open-zoomstack/roads_local": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/roads_local/roads_local.parquet",
+      "type": "application/x-parquet",
+      "title": "roads_local.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 3294272
+    },
+    "open-zoomstack/roads_national": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/roads_national/roads_national.parquet",
+      "type": "application/x-parquet",
+      "title": "roads_national.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 123480
+    },
+    "open-zoomstack/roads_regional": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/roads_regional/roads_regional.parquet",
+      "type": "application/x-parquet",
+      "title": "roads_regional.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 349899
+    },
+    "open-zoomstack/sites": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/sites/sites.parquet",
+      "type": "application/x-parquet",
+      "title": "sites.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 37926
+    },
+    "open-zoomstack/surfacewater": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/surfacewater/surfacewater.parquet",
+      "type": "application/x-parquet",
+      "title": "surfacewater.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 532580
+    },
+    "open-zoomstack/urban_areas": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/urban_areas/urban_areas.parquet",
+      "type": "application/x-parquet",
+      "title": "urban_areas.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 5600
+    },
+    "open-zoomstack/waterlines": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/waterlines/waterlines.parquet",
+      "type": "application/x-parquet",
+      "title": "waterlines.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 2551158
+    },
+    "open-zoomstack/woodland": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/woodland/woodland.parquet",
+      "type": "application/x-parquet",
+      "title": "woodland.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 1324414
+    },
+    "code-point-open": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/code-point-open/code-point-open.parquet",
+      "type": "application/x-parquet",
+      "title": "code-point-open.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "postcode",
+          "type": "VARCHAR",
+          "description": "[zipcode] GB postcode"
+        },
+        {
+          "name": "positional_quality_indicator",
+          "type": "INTEGER"
+        },
+        {
+          "name": "country_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Country code"
+        },
+        {
+          "name": "nhs_regional_ha_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "nhs_ha_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "admin_county_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Administrative county code"
+        },
+        {
+          "name": "admin_district_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Administrative district code"
+        },
+        {
+          "name": "admin_ward_code",
+          "type": "VARCHAR",
+          "description": "[admin_code] Administrative ward code"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')",
+          "description": "[geometry] Postcode point in EPSG:27700"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 1749385
+    },
+    "open-built-up-areas": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-built-up-areas/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, description VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"table:row_count\" BIGINT))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "os:version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:columns",
+          "type": "STRUCT(\"name\" VARCHAR, \"type\" VARCHAR, description VARCHAR)[]"
+        }
+      ],
+      "table:row_count": 3
+    },
+    "open-built-up-areas/os_open_built_up_areas": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-built-up-areas/os_open_built_up_areas/os_open_built_up_areas.parquet",
+      "type": "application/x-parquet",
+      "title": "os_open_built_up_areas.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "gsscode",
+          "type": "VARCHAR",
+          "description": "[admin_code] GSS code of the built-up area"
+        },
+        {
+          "name": "name1_text",
+          "type": "VARCHAR",
+          "description": "[placename] Built-up area name"
+        },
+        {
+          "name": "name1_language",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name2_text",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name2_language",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "areahectares",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry_area_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')",
+          "description": "[geometry] Built-up area geometry in EPSG:27700"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 8716
+    },
+    "open-built-up-areas/os_open_built_up_extents": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-built-up-areas/os_open_built_up_extents/os_open_built_up_extents.parquet",
+      "type": "application/x-parquet",
+      "title": "os_open_built_up_extents.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "relatedtogsscode",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name1_text",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name1_language",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name2_text",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name2_language",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "areahectares",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry_area_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 8716
+    },
+    "open-built-up-areas/os_open_non_built_up_extents": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-built-up-areas/os_open_non_built_up_extents/os_open_non_built_up_extents.parquet",
+      "type": "application/x-parquet",
+      "title": "os_open_non_built_up_extents.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "relatedtogsscode",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name1_text",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name1_language",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name2_text",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name2_language",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "areahectares",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry_area_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 8258
+    },
+    "open-greenspace/access_point": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-greenspace/access_point/access_point.parquet",
+      "type": "application/x-parquet",
+      "title": "access_point.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "access_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ref_to_greenspace_site",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 356527
+    },
+    "open-greenspace/greenspace_site": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-greenspace/greenspace_site/greenspace_site.parquet",
+      "type": "application/x-parquet",
+      "title": "greenspace_site.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "function",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "distinctive_name_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "distinctive_name_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "distinctive_name_3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "distinctive_name_4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')",
+          "description": "[geometry] Greenspace site geometry in EPSG:27700"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 166448
+    },
+    "open-greenspace": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-greenspace/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, description VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"table:row_count\" BIGINT))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "os:version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:columns",
+          "type": "STRUCT(\"name\" VARCHAR, \"type\" VARCHAR, description VARCHAR)[]"
+        }
+      ],
+      "table:row_count": 2
+    },
+    "open-names": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-names/open-names.parquet",
+      "type": "application/x-parquet",
+      "title": "open-names.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "names_uri",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name1",
+          "type": "VARCHAR",
+          "description": "[placename] Primary name of the named feature"
+        },
+        {
+          "name": "name1_lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name2_lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "local_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "most_detail_view_res",
+          "type": "INTEGER"
+        },
+        {
+          "name": "least_detail_view_res",
+          "type": "INTEGER"
+        },
+        {
+          "name": "mbr_xmin",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mbr_ymin",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mbr_xmax",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mbr_ymax",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "postcode_district",
+          "type": "VARCHAR",
+          "description": "[zipcode] Postcode district"
+        },
+        {
+          "name": "postcode_district_uri",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "populated_place",
+          "type": "VARCHAR",
+          "description": "[placename] Associated populated place"
+        },
+        {
+          "name": "populated_place_uri",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "populated_place_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "district_borough",
+          "type": "VARCHAR",
+          "description": "[placename] District or borough name"
+        },
+        {
+          "name": "district_borough_uri",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "district_borough_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_unitary",
+          "type": "VARCHAR",
+          "description": "[placename] County or unitary authority name"
+        },
+        {
+          "name": "county_unitary_uri",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "county_unitary_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR",
+          "description": "[placename] Region name"
+        },
+        {
+          "name": "region_uri",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[placename] Country name"
+        },
+        {
+          "name": "country_uri",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "related_spatial_object",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "same_as_dbpedia",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "same_as_geonames",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')",
+          "description": "[geometry] Feature location in EPSG:27700"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 3050396
+    },
+    "open-rivers/hydro_node": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-rivers/hydro_node/hydro_node.parquet",
+      "type": "application/x-parquet",
+      "title": "hydro_node.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hydro_node_category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 198460
+    },
+    "open-rivers": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-rivers/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, description VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"table:row_count\" BIGINT))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "os:version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:columns",
+          "type": "STRUCT(\"name\" VARCHAR, \"type\" VARCHAR, description VARCHAR)[]"
+        }
+      ],
+      "table:row_count": 2
+    },
+    "open-rivers/watercourse_link": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-rivers/watercourse_link/watercourse_link.parquet",
+      "type": "application/x-parquet",
+      "title": "watercourse_link.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "flow_direction",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "length",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "fictitious",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "form",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "watercourse_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "watercourse_name_alternative",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "start_node",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_node",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')",
+          "description": "[geometry] Watercourse geometry in EPSG:27700"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 193722
+    },
+    "open-roads": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-roads/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, title VARCHAR, description VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"table:row_count\" BIGINT))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "os:version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:columns",
+          "type": "STRUCT(\"name\" VARCHAR, \"type\" VARCHAR, description VARCHAR)[]"
+        }
+      ],
+      "table:row_count": 3
+    },
+    "open-roads/motorway_junction": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-roads/motorway_junction/motorway_junction.parquet",
+      "type": "application/x-parquet",
+      "title": "motorway_junction.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "junction_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 668
+    },
+    "open-roads/road_link": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-roads/road_link/road_link.parquet",
+      "type": "application/x-parquet",
+      "title": "road_link.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fictitious",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "road_classification",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_function",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "form_of_way",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_classification_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_1_lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_2_lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_structure",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "length",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "length_uom",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "loop",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "primary_route",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "trunk_road",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "start_node",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_node",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_number_toid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_name_toid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')",
+          "description": "[geometry] Road link geometry in EPSG:27700"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 3980725
+    },
+    "open-roads/road_node": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-roads/road_node/road_node.parquet",
+      "type": "application/x-parquet",
+      "title": "road_node.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "form_of_road_node",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 3364565
+    },
+    "open-uprn": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-uprn/open-uprn.parquet",
+      "type": "application/x-parquet",
+      "title": "open-uprn.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "UPRN",
+          "type": "BIGINT"
+        },
+        {
+          "name": "X_COORDINATE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Y_COORDINATE",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "LATITUDE",
+          "type": "DOUBLE",
+          "description": "[latlon] Latitude of the UPRN point, paired with LONGITUDE"
+        },
+        {
+          "name": "LONGITUDE",
+          "type": "DOUBLE",
+          "description": "[latlon] Longitude of the UPRN point, paired with LATITUDE"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')",
+          "description": "[geometry] UPRN point in EPSG:27700"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 41756118
+    },
+    "open-usrn": {
+      "href": "https://data.source.coop/portolan-mirrors/os-opendata/open-usrn/open-usrn.parquet",
+      "type": "application/x-parquet",
+      "title": "open-usrn.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "usrn",
+          "type": "BIGINT"
+        },
+        {
+          "name": "street_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:27700')",
+          "description": "[geometry] Street geometry in EPSG:27700"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+        }
+      ],
+      "table:row_count": 1773769
+    }
+  },
+  "table:columns": [
+    {
+      "name": "Name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Area_Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Area_Description",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "File_Name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Feature_Serial_Number",
+      "type": "INTEGER"
+    },
+    {
+      "name": "Collection_Serial_Number",
+      "type": "INTEGER"
+    },
+    {
+      "name": "Global_Polygon_ID",
+      "type": "INTEGER"
+    },
+    {
+      "name": "Admin_Unit_ID",
+      "type": "INTEGER"
+    },
+    {
+      "name": "Census_Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Hectares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Non_Inland_Area",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Area_Type_Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Area_Type_Description",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Non_Area_Type_Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Non_Area_Type_Description",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('EPSG:27700')"
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/os-opendata/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Grid square with contours and a road (not an Ordnance Survey logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.ordnancesurvey.co.uk/products/open-data",
+      "type": "text/html",
+      "title": "OS OpenData on the Ordnance Survey website (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.os.uk/downloads/v1/products",
+      "type": "application/json",
+      "title": "OS Downloads API product list"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "related",
+      "href": "https://storage.googleapis.com/carto-open-catalogs/scotland-sdi/main/catalog.json",
+      "type": "application/json",
+      "title": "Scotland SDI catalog (Portolan registry)"
+    },
+    {
+      "rel": "related",
+      "href": "https://storage.googleapis.com/carto-open-catalogs/wales-datamapwales/main/catalog.json",
+      "type": "application/json",
+      "title": "DataMapWales catalog (Portolan registry)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/catalog.json",
+      "type": "text/html",
+      "title": "Ordnance Survey OpenData (Great Britain) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/os-opendata/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/os-opendata",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "created_at": "2026-12-25T07:50:37.578Z",
+  "updated_at": "2026-12-25T07:50:37.578Z",
   "total_bytes": 12640274798,
-  "exts": {
-    "json": 85,
-    "parquet": 59,
-    "md": 24,
-    "png": 12,
-    "pmtiles": 10,
-    "tif": 3
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
   },
   "ext_bytes": {
     "parquet": 6405363132,
@@ -37,11 +2633,38 @@
     "json": 478497,
     "md": 202719
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
+  "disabled": false,
+  "exts": {
+    "json": 85,
+    "parquet": 59,
+    "md": 24,
+    "png": 12,
+    "pmtiles": 10,
+    "tif": 3
   },
-  "cataloged_at": "2026-12-28T10:55:45+00:00"
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/os-opendata/"
+    }
+  },
+  "object_count": 193,
+  "account_id": "portolan-mirrors",
+  "visibility": "public",
+  "featured": 0,
+  "objects_updated_at": "2026-12-25T09:52:42+00:00",
+  "product_id": "os-opendata",
+  "data_mode": null,
+  "readme": "## README.md\n# Ordnance Survey OpenData (Great Britain)\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/os-opendata) \u00b7 [Report a problem](https://github.com/portolan-mirrors/os-opendata/issues) \u00b7 [Hosting page](https://source.coop/portolan-mirrors/os-opendata)\n\nLicense: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). OS: \"The terms and conditions on which the OS OpenData Download products are made available are contained within the Open Government Licence\" ([terms](https://docs.os.uk/os-downloads/resources/site-resources/terms-and-conditions)). Attribution: **Contains OS data \u00a9 Crown copyright and database right**, with the year of the release. Code-Point Open and OS Open Names carry Royal Mail and National Statistics lines as well. Each collection's `attribution` is the statement from OS's `licence.txt` for that product; Open Zoomstack's download has none, so its attribution is OS's general statement with the release year.\n\nMirror of [Ordnance Survey OpenData](https://www.ordnancesurvey.co.uk/products/open-data), Great Britain's national open base map: OS Open Zoomstack, Open Roads, Boundary-Line, Open UPRN, Open USRN, Terrain 50, Open Rivers, Code-Point Open, Open Names, Open Built Up Areas and Open Greenspace, converted from the OS Downloads API to GeoParquet (in British National Grid), PMTiles and COG with OS's column names and values unchanged, under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Each collection records the OS version it holds and is refreshed when OS publishes a new one. Start with the [agent guide](AGENTS.md).\n\nOS describes OS OpenData as \"a portfolio of free digital geospatial datasets covering Great Britain, available for unrestricted, free commercial and personal reuse under the Open Government Licence (OGL)\" ([OS OpenData](https://www.ordnancesurvey.co.uk/products/open-data)). The products here are the base layers most other British public data is mapped against: the road and river networks, administrative and electoral boundaries, postcodes, place names, built-up areas, greenspace and terrain, and the UPRN and USRN identifiers that address and street records use.\n\n## Collections\n\n| Collection | OS version | Size | OS update frequency | Docs |\n|---|---|---|---|---|\n| [OS Open Zoomstack](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-zoomstack/collection.json) | 2026-12 | 21 layers | This product is updated every six months in June and December. | [README](open-zoomstack/README.md) \u00b7 [AGENTS.md](open-zoomstack/AGENTS.md) |\n| [OS Open Roads](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-roads/collection.json) | 2026-10 | 3 layers | This product is updated every six months in April and October. | [README](open-roads/README.md) \u00b7 [AGENTS.md](open-roads/AGENTS.md) |\n| [Boundary-Line](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/boundary-line/collection.json) | 2026-10 | 18 layers | Boundary-Line is updated and released twice a year, in May and October. | [README](boundary-line/README.md) \u00b7 [AGENTS.md](boundary-line/AGENTS.md) |\n| [OS Open UPRN](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-uprn/collection.json) | 2026-12 | 41,756,118 rows | This product is updated every six weeks, in-line with the AddressBase Epoch dates | [README](open-uprn/README.md) \u00b7 [AGENTS.md](open-uprn/AGENTS.md) |\n| [OS Terrain 50](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/terrain-50/collection.json) | 2026-07 | 1 COG | This product is updated annually in July. | [README](terrain-50/README.md) \u00b7 [AGENTS.md](terrain-50/AGENTS.md) |\n| [OS Open Rivers](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-rivers/collection.json) | 2026-10 | 2 layers | This product is updated every six months in April and October. | [README](open-rivers/README.md) \u00b7 [AGENTS.md](open-rivers/AGENTS.md) |\n| [OS Open USRN](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-usrn/collection.json) | 2026-12 | 1,773,769 rows | This product is updated monthly. | [README](open-usrn/README.md) \u00b7 [AGENTS.md](open-usrn/AGENTS.md) |\n| [Code-Point Open](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/code-point-open/collection.json) | 2026-11 | 1,749,385 rows | This product is updated quarterly in February, May, August and November. | [README](code-point-open/README.md) \u00b7 [AGENTS.md](code-point-open/AGENTS.md) |\n| [OS Open Names](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-names/collection.json) | 2026-10 | 3,050,396 rows | This product is updated quarterly in January, April, July, October. | [README](open-names/README.md) \u00b7 [AGENTS.md](open-names/AGENTS.md) |\n| [OS Open Built Up Areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-built-up-areas/collection.json) | 2026-04 | 3 layers | This product is updated every two years. | [README](open-built-up-areas/README.md) \u00b7 [AGENTS.md](open-built-up-areas/AGENTS.md) |\n| [OS Open Greenspace](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/os-opendata/open-greenspace/collection.json) | 2026-10 | 2 layers | This product is updated every six months in April and October. | [README](open-greenspace/README.md) \u00b7 [AGENTS.md](open-greenspace/AGENTS.md) |\n\nEvery vector file is GeoParquet in EPSG:27700 (British National Grid, metres), so layers join on geometry without reprojecting; see [AGENTS.md](AGENTS.md) for the joins.\n\n## Not mirrored\n\nOS also lists these open products on the Downloads API; they are outside this catalog's scope (raster maps, products OS publishes for other agencies, and the large detailed vector sets): 1:250 000 Scale Colour Raster, GB Overview Maps, MiniScale, OS OpenMap - Local, OS VectorMap District, OS Open Linked Identifiers, OS Open TOID, and the British Geological Survey products the API also lists. None needs a key or a login.\n\n## Related catalogs\n\n- [Scotland SDI catalog (Portolan registry)](https://browser.portolan-sdi.org/#/external/storage.googleapis.com/carto-open-catalogs/scotland-sdi/main/catalog.json)\n- [DataMapWales catalog (Portolan registry)](https://browser.portolan-sdi.org/#/external/storage.googleapis.com/carto-open-catalogs/wales-datamapwales/main/catalog.json)\n\n## Provenance\n\n- Producer: [Ordnance Survey](https://www.ordnancesurvey.co.uk/products/open-data), through the [OS Downloads API](https://api.os.uk/downloads/v1/products).\n- Host: Portolan Mirrors (nissim@radiant.earth), from the [source repository](https://github.com/portolan-mirrors/os-opendata).\n- The mirror checks every product's version each day and rebuilds only the products that changed; see [How this mirror stays current](https://github.com/portolan-mirrors/os-opendata#how-this-mirror-stays-current).\n",
+  "_review": [
+    "license: Open Government Licence v3.0. Attribution required: \"Contains OS data \u00a9 Crown copyright and database right\" with the release year; Code-Point Open and OS Open Names also carry Royal Mail and National Statistics attribution lines.",
+    "providers: role [producer, licensor] for 'Ordnance Survey' is an AI guess \u2014 Producer is stated; licensor is assumed from the Crown copyright attribution and OS's terms under the Open Government Licence.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor, host] for 'Portolan Mirrors' is an AI guess \u2014 README names Portolan Mirrors as host; processor is inferred from its conversion of the OS downloads into cloud-native formats.. Verify before flipping to _state: reviewed.",
+    "summaries.item_count: parts overlap, so this is max(part), not the sum \u2014 boundary-line/ 99099, open-zoomstack/ 27651690. Sum them only once the parts are known to be disjoint."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-01T09:31:39+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
