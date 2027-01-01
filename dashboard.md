@@ -1,25 +1,25 @@
 # Source Cooperative catalog — status
 
-_Updated 2026-12-31 09:24 UTC by the nightly pipeline._
+_Updated 2027-01-01 09:33 UTC by the nightly pipeline._
 
-**551 datasets cataloged**  ·  **174 queued for next run**  ·  last run handled **10**
+**561 datasets cataloged**  ·  **164 queued for next run**  ·  last run handled **10**
 
 ## Last run
 
 <details><summary>✅ drafted — 10 datasets</summary>
 
-| repo                                                                                                         |
-| ------------------------------------------------------------------------------------------------------------ |
-| [portolan-mirrors/amsterdam-transit](https://source.coop/portolan-mirrors/amsterdam-transit)                 |
-| [portolan-mirrors/global-human-modification](https://source.coop/portolan-mirrors/global-human-modification) |
-| [portolan-mirrors/grip4](https://source.coop/portolan-mirrors/grip4)                                         |
-| [portolan-mirrors/mapterhorn](https://source.coop/portolan-mirrors/mapterhorn)                               |
-| [portolan-mirrors/nbac-canada](https://source.coop/portolan-mirrors/nbac-canada)                             |
-| [portolan-mirrors/noaa-ghcn-daily](https://source.coop/portolan-mirrors/noaa-ghcn-daily)                     |
-| [portolan-mirrors/ogim](https://source.coop/portolan-mirrors/ogim)                                           |
-| [portolan-mirrors/thuenen-theo](https://source.coop/portolan-mirrors/thuenen-theo)                           |
-| [portolan-mirrors/usda-cdl](https://source.coop/portolan-mirrors/usda-cdl)                                   |
-| [portolan-mirrors/usgs-comcat](https://source.coop/portolan-mirrors/usgs-comcat)                             |
+| repo                                                                                                     |
+| -------------------------------------------------------------------------------------------------------- |
+| [portolan-mirrors/arcep-mon-reseau-mobile](https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile) |
+| [portolan-mirrors/chelsa](https://source.coop/portolan-mirrors/chelsa)                                   |
+| [portolan-mirrors/climate-trace](https://source.coop/portolan-mirrors/climate-trace)                     |
+| [portolan-mirrors/global-soil-salinity](https://source.coop/portolan-mirrors/global-soil-salinity)       |
+| [portolan-mirrors/ibtracs](https://source.coop/portolan-mirrors/ibtracs)                                 |
+| [portolan-mirrors/landfire](https://source.coop/portolan-mirrors/landfire)                               |
+| [portolan-mirrors/light-every-night](https://source.coop/portolan-mirrors/light-every-night)             |
+| [portolan-mirrors/meta-data-for-good](https://source.coop/portolan-mirrors/meta-data-for-good)           |
+| [portolan-mirrors/os-opendata](https://source.coop/portolan-mirrors/os-opendata)                         |
+| [portolan-mirrors/pgc-dems](https://source.coop/portolan-mirrors/pgc-dems)                               |
 
 </details>
 
@@ -28,25 +28,25 @@ _Updated 2026-12-31 09:24 UTC by the nightly pipeline._
 
 | run                                                                                                    | outcome | drafted | redraft | resets | failed | queued | cataloged |
 | ------------------------------------------------------------------------------------------------------ | ------- | ------: | ------: | -----: | -----: | -----: | --------: |
+| [2027-01-01](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/53117168822) | ✅       |      10 |         |        |        |    154 |       561 |
 | [2026-12-31](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/52936599558) | ✅       |      10 |         |        |        |    164 |       551 |
 | [2026-12-30](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/52718011264) | ✅       |      10 |         |        |        |    174 |       541 |
 | [2026-12-29](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/52488850236) | ✅       |      10 |         |        |        |    184 |       531 |
 | [2026-12-28](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/52265584650) | ✅       |      10 |         |        |        |    194 |       521 |
 | [2026-12-27](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/52084846557) | ❌       |         |         |        |        |    146 |       511 |
 | [2026-12-26](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/51924953326) | ❌       |         |         |        |        |    146 |       511 |
-| [2026-12-25](https://github.com/source-cooperative/metadata-catalog-pipeline/actions/runs/51759969225) | ❌       |         |         |        |        |    146 |       511 |
 
 ## Persistent failures
 
-**3 datasets failing**  ·  3 open issues  ·  oldest **99d**  ·  **3** ≥30d  ·  [all open issues](https://github.com/source-cooperative/metadata-catalog/issues?q=is%3Aissue+is%3Aopen+label%3Aprobe-failure)
+**3 datasets failing**  ·  3 open issues  ·  oldest **100d**  ·  **3** ≥30d  ·  [all open issues](https://github.com/source-cooperative/metadata-catalog/issues?q=is%3Aissue+is%3Aopen+label%3Aprobe-failure)
 
 <details><summary>the 3 open issues, oldest first</summary>
 
 | repo                                                                         | age (d) |                                                                     issue |
 | ---------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------------: |
-| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                   |      99 | [#166](https://github.com/source-cooperative/metadata-catalog/issues/166) |
-| [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline) |      55 | [#169](https://github.com/source-cooperative/metadata-catalog/issues/169) |
-| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                 |      40 | [#172](https://github.com/source-cooperative/metadata-catalog/issues/172) |
+| [alukach/firesmoke](https://source.coop/alukach/firesmoke)                   |     100 | [#166](https://github.com/source-cooperative/metadata-catalog/issues/166) |
+| [portolan/portolan-pipeline](https://source.coop/portolan/portolan-pipeline) |      56 | [#169](https://github.com/source-cooperative/metadata-catalog/issues/169) |
+| [ftw/benchmark-data](https://source.coop/ftw/benchmark-data)                 |      41 | [#172](https://github.com/source-cooperative/metadata-catalog/issues/172) |
 
 </details>
 
@@ -171,11 +171,11 @@ _Each bucket links to its datasets under [Datasets per category](#datasets-per-c
 
 | group                       | agg count | agg bytes | count |    bytes |
 | --------------------------- | --------: | --------: | ----: | -------: |
-| [CATALOGED](#cataloged)     |       497 |    6.5 PB |       |          |
-|   drafted                   |           |           |   497 |   6.5 PB |
-| [BACKLOG](#backlog)         |        39 |  380.2 TB |       |          |
+| [CATALOGED](#cataloged)     |       507 |    6.5 PB |       |          |
+|   drafted                   |           |           |   507 |   6.5 PB |
+| [BACKLOG](#backlog)         |        29 |  380.1 TB |       |          |
 |   in s3, not yet seeded     |           |           |     6 | 370.0 TB |
-|   not-yet-cataloged         |           |           |    32 |  10.1 TB |
+|   not-yet-cataloged         |           |           |    22 |  10.0 TB |
 |   no_probe .hdf             |           |           |     1 |  71.4 MB |
 | [SKIPPED](#skipped)         |       350 |    6.4 PB |       |          |
 |   unlisted                  |           |           |   215 |   6.4 PB |
@@ -192,7 +192,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 
 ### CATALOGED
 
-<details><summary>drafted — 497 datasets (6.5 PB)</summary>
+<details><summary>drafted — 507 datasets (6.5 PB)</summary>
 
 | repo                                                                                                                                                 |    bytes |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------: |
@@ -355,8 +355,10 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [tge-labs/mgrs](https://source.coop/tge-labs/mgrs)                                                                                                   |  45.6 GB |
 | [cboettig/coastwatch](https://source.coop/cboettig/coastwatch)                                                                                       |  44.9 GB |
 | [planet/skyscraper](https://source.coop/planet/skyscraper)                                                                                           |  44.6 GB |
+| [portolan-mirrors/global-soil-salinity](https://source.coop/portolan-mirrors/global-soil-salinity)                                                   |  42.1 GB |
 | [portolan-mirrors/firms-catalog](https://source.coop/portolan-mirrors/firms-catalog)                                                                 |  41.3 GB |
 | [portolan-mirrors/global-surface-water](https://source.coop/portolan-mirrors/global-surface-water)                                                   |  41.1 GB |
+| [portolan-mirrors/landfire](https://source.coop/portolan-mirrors/landfire)                                                                           |  39.9 GB |
 | [tsnow03/antarctic-landsat8-sea-surface-temp](https://source.coop/tsnow03/antarctic-landsat8-sea-surface-temp)                                       |  39.9 GB |
 | [portolan-mirrors/unosat](https://source.coop/portolan-mirrors/unosat)                                                                               |  36.5 GB |
 | [ftw/ftw-grid](https://source.coop/ftw/ftw-grid)                                                                                                     |  33.0 GB |
@@ -400,6 +402,8 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [zluo43/citibike](https://source.coop/zluo43/citibike)                                                                                               |  14.1 GB |
 | [ganzk/vodca](https://source.coop/ganzk/vodca)                                                                                                       |  13.4 GB |
 | [cboettig/mesic](https://source.coop/cboettig/mesic)                                                                                                 |  12.9 GB |
+| [portolan-mirrors/os-opendata](https://source.coop/portolan-mirrors/os-opendata)                                                                     |  12.6 GB |
+| [portolan-mirrors/meta-data-for-good](https://source.coop/portolan-mirrors/meta-data-for-good)                                                       |  12.3 GB |
 | [cboettig/usgs-wbd](https://source.coop/cboettig/usgs-wbd)                                                                                           |  12.1 GB |
 | [opengeos/geolibre](https://source.coop/opengeos/geolibre)                                                                                           |  11.9 GB |
 | [planet/agroforestry-individual-tree-detection-india](https://source.coop/planet/agroforestry-individual-tree-detection-india)                       |  11.3 GB |
@@ -417,6 +421,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [eco4cast/neon4cast-scores](https://source.coop/eco4cast/neon4cast-scores)                                                                           |   7.7 GB |
 | [nlebovits/moldova-geodata](https://source.coop/nlebovits/moldova-geodata)                                                                           |   7.3 GB |
 | [clarkcga/multi-temporal-crop-classification](https://source.coop/clarkcga/multi-temporal-crop-classification)                                       |   7.2 GB |
+| [portolan-mirrors/arcep-mon-reseau-mobile](https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile)                                             |   6.8 GB |
 | [fiboa/japan](https://source.coop/fiboa/japan)                                                                                                       |   6.7 GB |
 | [portolan-mirrors/grip4](https://source.coop/portolan-mirrors/grip4)                                                                                 |   6.7 GB |
 | [pacificspatial/vegetation-jp](https://source.coop/pacificspatial/vegetation-jp)                                                                     |   6.7 GB |
@@ -446,6 +451,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [fused/hex](https://source.coop/fused/hex)                                                                                                           |   3.6 GB |
 | [tristangruppwri/cadastral](https://source.coop/tristangruppwri/cadastral)                                                                           |   3.6 GB |
 | [clay/clay-model-v0-embeddings](https://source.coop/clay/clay-model-v0-embeddings)                                                                   |   3.6 GB |
+| [portolan-mirrors/climate-trace](https://source.coop/portolan-mirrors/climate-trace)                                                                 |   3.6 GB |
 | [nlebovits/tylertoo-brazil-demo](https://source.coop/nlebovits/tylertoo-brazil-demo)                                                                 |   3.6 GB |
 | [fiboa/at-crop](https://source.coop/fiboa/at-crop)                                                                                                   |   3.4 GB |
 | [fiboa/es-cm](https://source.coop/fiboa/es-cm)                                                                                                       |   3.4 GB |
@@ -462,6 +468,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [geographyis/wb-gad](https://source.coop/geographyis/wb-gad)                                                                                         |   2.8 GB |
 | [cboettig/usgs-sagebrush](https://source.coop/cboettig/usgs-sagebrush)                                                                               |   2.8 GB |
 | [cboettig/rivers](https://source.coop/cboettig/rivers)                                                                                               |   2.7 GB |
+| [portolan-mirrors/pgc-dems](https://source.coop/portolan-mirrors/pgc-dems)                                                                           |   2.7 GB |
 | [smartmaps/dem1a](https://source.coop/smartmaps/dem1a)                                                                                               |   2.6 GB |
 | [carbonplan/virtual-datasets](https://source.coop/carbonplan/virtual-datasets)                                                                       |   2.6 GB |
 | [portolan-mirrors/ogim](https://source.coop/portolan-mirrors/ogim)                                                                                   |   2.6 GB |
@@ -500,6 +507,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [fiboa/estonia-ec](https://source.coop/fiboa/estonia-ec)                                                                                             |   1.4 GB |
 | [cboettig/ca-dac](https://source.coop/cboettig/ca-dac)                                                                                               |   1.4 GB |
 | [rodreras/mec-colombia-100k-2024](https://source.coop/rodreras/mec-colombia-100k-2024)                                                               |   1.3 GB |
+| [portolan-mirrors/light-every-night](https://source.coop/portolan-mirrors/light-every-night)                                                         |   1.3 GB |
 | [cboettig/swap](https://source.coop/cboettig/swap)                                                                                                   |   1.3 GB |
 | [nlebovits/tylertoo-benchmarks](https://source.coop/nlebovits/tylertoo-benchmarks)                                                                   |   1.3 GB |
 | [boston-university/bu-glance](https://source.coop/boston-university/bu-glance)                                                                       |   1.2 GB |
@@ -567,6 +575,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [fiboa/es-md](https://source.coop/fiboa/es-md)                                                                                                       | 356.3 MB |
 | [fiboa/slovenia](https://source.coop/fiboa/slovenia)                                                                                                 | 354.6 MB |
 | [earthgenome/storm-events-db](https://source.coop/earthgenome/storm-events-db)                                                                       | 336.6 MB |
+| [portolan-mirrors/chelsa](https://source.coop/portolan-mirrors/chelsa)                                                                               | 325.4 MB |
 | [addresscloud/epc](https://source.coop/addresscloud/epc)                                                                                             | 302.5 MB |
 | [hackl/euroflood-index](https://source.coop/hackl/euroflood-index)                                                                                   | 300.6 MB |
 | [cboettig/cdfw](https://source.coop/cboettig/cdfw)                                                                                                   | 295.2 MB |
@@ -579,6 +588,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [portolan-mirrors/resolve-ecoregions-2017](https://source.coop/portolan-mirrors/resolve-ecoregions-2017)                                             | 241.1 MB |
 | [smartmaps/nagasaki-mago](https://source.coop/smartmaps/nagasaki-mago)                                                                               | 220.7 MB |
 | [fiboa/es-pv](https://source.coop/fiboa/es-pv)                                                                                                       | 203.7 MB |
+| [portolan-mirrors/ibtracs](https://source.coop/portolan-mirrors/ibtracs)                                                                             | 203.6 MB |
 | [mdsumner/tas-transport-web](https://source.coop/mdsumner/tas-transport-web)                                                                         | 203.5 MB |
 | [fiboa/us-ca-scm](https://source.coop/fiboa/us-ca-scm)                                                                                               | 201.6 MB |
 | [cboettig/calenviroscreen](https://source.coop/cboettig/calenviroscreen)                                                                             | 194.2 MB |
@@ -711,7 +721,7 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 
 </details>
 
-<details><summary>not-yet-cataloged — 32 datasets (10.1 TB)</summary>
+<details><summary>not-yet-cataloged — 22 datasets (10.0 TB)</summary>
 
 | repo                                                                                                               |    bytes |
 | ------------------------------------------------------------------------------------------------------------------ | -------: |
@@ -723,30 +733,20 @@ _Each entry expands to the datasets counted in it (collapsed by default)._
 | [epoch/hansen-global-forest-change](https://source.coop/epoch/hansen-global-forest-change)                         | 154.5 GB |
 | [opengeos/wetland-atlas](https://source.coop/opengeos/wetland-atlas)                                               | 143.8 GB |
 | [portolan-mirrors/dlr-wsf](https://source.coop/portolan-mirrors/dlr-wsf)                                           |  62.1 GB |
-| [portolan-mirrors/global-soil-salinity](https://source.coop/portolan-mirrors/global-soil-salinity)                 |  42.1 GB |
 | [portolan-mirrors/ghap-pm25](https://source.coop/portolan-mirrors/ghap-pm25)                                       |  41.9 GB |
-| [portolan-mirrors/landfire](https://source.coop/portolan-mirrors/landfire)                                         |  39.9 GB |
 | [portolan-mirrors/openlandmap-ecodatacube](https://source.coop/portolan-mirrors/openlandmap-ecodatacube)           |  24.7 GB |
 | [portolan-mirrors/usgs-3dhp](https://source.coop/portolan-mirrors/usgs-3dhp)                                       |  24.2 GB |
 | [portolan-mirrors/globathy](https://source.coop/portolan-mirrors/globathy)                                         |  17.4 GB |
 | [portolan-mirrors/copernicus-ems-rapid-mapping](https://source.coop/portolan-mirrors/copernicus-ems-rapid-mapping) |  15.9 GB |
 | [portolan-mirrors/nsidc-sea-ice](https://source.coop/portolan-mirrors/nsidc-sea-ice)                               |  15.8 GB |
 | [portolan-mirrors/planet-open-samples](https://source.coop/portolan-mirrors/planet-open-samples)                   |  12.8 GB |
-| [portolan-mirrors/os-opendata](https://source.coop/portolan-mirrors/os-opendata)                                   |  12.6 GB |
-| [portolan-mirrors/meta-data-for-good](https://source.coop/portolan-mirrors/meta-data-for-good)                     |  12.3 GB |
-| [portolan-mirrors/arcep-mon-reseau-mobile](https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile)           |   6.8 GB |
 | [portolan-mirrors/worldpop](https://source.coop/portolan-mirrors/worldpop)                                         |   5.9 GB |
 | [portolan-mirrors/noaa-digital-coast-lidar](https://source.coop/portolan-mirrors/noaa-digital-coast-lidar)         |   4.6 GB |
 | [portolan-mirrors/global-streetscapes](https://source.coop/portolan-mirrors/global-streetscapes)                   |   4.4 GB |
-| [portolan-mirrors/climate-trace](https://source.coop/portolan-mirrors/climate-trace)                               |   3.6 GB |
 | [portolan-mirrors/iceye-open-data](https://source.coop/portolan-mirrors/iceye-open-data)                           |   3.3 GB |
 | [portolan-mirrors/eth-global-canopy-height](https://source.coop/portolan-mirrors/eth-global-canopy-height)         |   2.7 GB |
-| [portolan-mirrors/pgc-dems](https://source.coop/portolan-mirrors/pgc-dems)                                         |   2.7 GB |
 | [portolan-mirrors/open-buildings-temporal](https://source.coop/portolan-mirrors/open-buildings-temporal)           |   2.3 GB |
-| [portolan-mirrors/light-every-night](https://source.coop/portolan-mirrors/light-every-night)                       |   1.3 GB |
 | [portolan-mirrors/io-lulc-annual](https://source.coop/portolan-mirrors/io-lulc-annual)                             | 335.5 MB |
-| [portolan-mirrors/chelsa](https://source.coop/portolan-mirrors/chelsa)                                             | 325.4 MB |
-| [portolan-mirrors/ibtracs](https://source.coop/portolan-mirrors/ibtracs)                                           | 203.6 MB |
 
 </details>
 
