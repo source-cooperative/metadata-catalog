@@ -1,34 +1,2215 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "pgc-dems",
-  "title": "PGC open DEMs: ArcticDEM, REMA and EarthDEM (Portolan catalog)",
-  "description": "A Portolan catalog of the Polar Geospatial Center's open digital elevation models: ArcticDEM, REMA (Antarctica) and the public part of EarthDEM, all 14 collections of PGC's STAC (2 m strips and 2, 10 and 32 m mosaics). The DEMs stay in PGC's public AWS bucket and are linked in place. This product holds STAC-GeoParquet indexes built from PGC's own item JSON, overview COGs, strip footprint PMTiles, STAC metadata and agent guides. DEMs (c) PGC, CC BY 4.0. Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-25T01:17:01.435Z",
-  "updated_at": "2026-12-25T01:17:01.435Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/pgc-dems/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/pgc-dems",
+  "title": "PGC open DEMs: ArcticDEM, REMA and EarthDEM",
+  "description": "Polar Geospatial Center's open digital elevation models from ArcticDEM, REMA (Antarctica) and the public part of EarthDEM, comprising 2 m time-stamped strip DEMs and seamless mosaics at 2, 10 and 32 m across 14 collections. This Portolan catalog provides STAC-GeoParquet indexes, overviews, strip footprints and documentation, while the DEM files remain in PGC's public AWS bucket.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "digital-elevation-model",
+    "dsm",
+    "elevation",
+    "arctic",
+    "polar",
+    "arcticdem",
+    "rema",
+    "earthdem",
+    "polar-geospatial-center",
+    "topography",
+    "cryosphere",
+    "remote-sensing",
+    "geoparquet",
+    "cloud-optimized-geotiff",
+    "time-series"
+  ],
+  "providers": [
+    {
+      "name": "Polar Geospatial Center",
+      "roles": [
+        "producer",
+        "licensor",
+        "host"
+      ]
+    },
+    {
+      "name": "Byrd Polar and Climate Research Center",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Vantor",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/pgc-dems"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -89.080573,
+          180.0,
+          84.0256068
+        ],
+        [
+          -180.0,
+          50.5938185,
+          180.0,
+          84.0256068
+        ],
+        [
+          -93.4594015,
+          39.7648354,
+          -73.105439,
+          52.0231975
+        ],
+        [
+          -180.0,
+          -89.080573,
+          180.0,
+          -53.5443873
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2007-11-05T00:00:00Z",
+          "2026-01-01T04:14:53Z"
+        ],
+        [
+          "2007-11-05T00:00:00Z",
+          "2025-11-24T06:59:12Z"
+        ],
+        [
+          "2008-02-08T15:40:59Z",
+          "2021-11-04T19:48:48Z"
+        ],
+        [
+          "2007-11-27T00:00:00Z",
+          "2026-01-01T04:14:53Z"
+        ]
+      ]
     }
   },
-  "object_count": 353,
-  "objects_updated_at": "2026-12-25T11:29:05+00:00",
-  "total_bytes": 2676632023,
-  "exts": {
-    "json": 141,
-    "parquet": 112,
-    "md": 66,
-    "png": 15,
-    "tif": 14,
-    "pmtiles": 5
+  "summaries": {
+    "item_count": 67461
   },
+  "assets": {
+    "arcticdem/arcticdem-mosaics-v3-0-10m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-mosaics-v3-0-10m/index/tiles.parquet",
+      "type": "application/x-parquet",
+      "title": "tiles.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Item bounding box (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Item footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "BIGINT"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:data_perc",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:num_components",
+          "type": "BIGINT"
+        },
+        {
+          "name": "pgc:pairname_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:release_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:supertile",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:tile",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC mosaic tile identifier"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat DOUBLE, lon DOUBLE)",
+          "description": "[latlon] Item centroid latitude and longitude"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Footprint in projected coordinates"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 2488
+    },
+    "arcticdem/arcticdem-mosaics-v3-0-10m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-mosaics-v3-0-10m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 2488
+    },
+    "arcticdem/arcticdem-mosaics-v3-0-2m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-mosaics-v3-0-2m/index/tiles.parquet",
+      "type": "application/x-parquet",
+      "title": "tiles.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(browse STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd BIGINT, href VARCHAR, nodata BIGINT, \"proj:bbox\" BIGINT[], \"proj:centroid\" STRUCT(lat DOUBLE, lon DOUBLE), \"proj:code\" VARCHAR, \"proj:geometry\" BLOB, \"proj:shape\" BIGINT[], \"proj:transform\" DOUBLE[], roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Item bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Item footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "BIGINT"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:data_perc",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:num_components",
+          "type": "BIGINT"
+        },
+        {
+          "name": "pgc:pairname_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:release_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:supertile",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:tile",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC mosaic tile identifier"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat DOUBLE, lon DOUBLE)",
+          "description": "[latlon] Item centroid latitude and longitude"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Footprint in projected coordinates"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 9228
+    },
+    "arcticdem/arcticdem-mosaics-v3-0-2m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-mosaics-v3-0-2m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 2488
+    },
+    "arcticdem/arcticdem-mosaics-v3-0-32m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-mosaics-v3-0-32m/index/tiles.parquet",
+      "type": "application/x-parquet",
+      "title": "tiles.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Item bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Item footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "BIGINT"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:data_perc",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:num_components",
+          "type": "BIGINT"
+        },
+        {
+          "name": "pgc:pairname_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:release_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:supertile",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:tile",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC mosaic tile identifier"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat DOUBLE, lon DOUBLE)",
+          "description": "[latlon] Item centroid latitude and longitude"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Footprint in projected coordinates"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 2488
+    },
+    "arcticdem/arcticdem-mosaics-v3-0-32m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-mosaics-v3-0-32m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 2488
+    },
+    "arcticdem/arcticdem-mosaics-v4-1-10m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-mosaics-v4-1-10m/index/tiles.parquet",
+      "type": "application/x-parquet",
+      "title": "tiles.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(count STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), datamask STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), hillshade STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mad STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), maxdate STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mindate STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Item bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Item footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "BIGINT"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:data_perc",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:num_components",
+          "type": "BIGINT"
+        },
+        {
+          "name": "pgc:pairname_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:release_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:supertile",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:tile",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC mosaic tile identifier"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat DOUBLE, lon DOUBLE)",
+          "description": "[latlon] Item centroid latitude and longitude"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Footprint in projected coordinates"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 2485
+    },
+    "arcticdem/arcticdem-mosaics-v4-1-10m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-mosaics-v4-1-10m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 2485
+    },
+    "arcticdem/arcticdem-mosaics-v4-1-2m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-mosaics-v4-1-2m/index/tiles.parquet",
+      "type": "application/x-parquet",
+      "title": "tiles.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(count STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), datamask STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), hillshade STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd BIGINT, href VARCHAR, nodata BIGINT, \"proj:bbox\" BIGINT[], \"proj:centroid\" STRUCT(lat DOUBLE, lon DOUBLE), \"proj:code\" VARCHAR, \"proj:geometry\" BLOB, \"proj:shape\" BIGINT[], \"proj:transform\" DOUBLE[], roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mad STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), maxdate STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mindate STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Item bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Item footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "BIGINT"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:data_perc",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:num_components",
+          "type": "BIGINT"
+        },
+        {
+          "name": "pgc:pairname_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:release_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:supertile",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:tile",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC mosaic tile identifier"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat DOUBLE, lon DOUBLE)",
+          "description": "[latlon] Item centroid latitude and longitude"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Footprint in projected coordinates"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 9126
+    },
+    "arcticdem/arcticdem-mosaics-v4-1-2m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-mosaics-v4-1-2m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 2485
+    },
+    "arcticdem/arcticdem-strips-s2s042-2m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-strips-s2s042-2m/index/year=2017/",
+      "type": "application/x-parquet",
+      "title": "arcticdem/arcticdem-strips-s2s042-2m/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), hillshade STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd \"NULL\", href VARCHAR, nodata BIGINT, \"proj:bbox\" \"NULL\", \"proj:centroid\" STRUCT(lat \"NULL\", lon \"NULL\"), \"proj:code\" \"NULL\", \"proj:shape\" \"NULL\", \"proj:transform\" \"NULL\", roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), hillshade_masked STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd \"NULL\", href VARCHAR, nodata BIGINT, \"proj:bbox\" \"NULL\", \"proj:centroid\" STRUCT(lat \"NULL\", lon \"NULL\"), \"proj:code\" \"NULL\", \"proj:shape\" \"NULL\", \"proj:transform\" \"NULL\", roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mask STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), matchtag STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), readme STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Strip bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Strip footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "instruments",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:avg_convergence_angle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:avg_expected_height_accuracy",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:avg_sun_elevs",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "pgc:cloud_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:cloud_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:geocell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC geographic grid cell"
+        },
+        {
+          "name": "pgc:image_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:is_lsf",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "pgc:is_xtrack",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "pgc:masked_matchtag_density",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:pairname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:rmse",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:s2s_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:setsm_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:stripdemid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:valid_area_matchtag_density",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:valid_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:valid_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:water_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:water_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat \"NULL\", lon \"NULL\")"
+        },
+        {
+          "name": "proj:code",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "proj:shape",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "proj:transform",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "9 files sampled for this table"
+    },
+    "arcticdem/arcticdem-strips-s2s042-2m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-strips-s2s042-2m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 3774
+    },
+    "earthdem/earthdem-strips-s2s041-2m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/earthdem/earthdem-strips-s2s041-2m/index/year=2008/",
+      "type": "application/x-parquet",
+      "title": "earthdem/earthdem-strips-s2s041-2m/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), hillshade STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd BIGINT, href VARCHAR, nodata BIGINT, \"proj:bbox\" DOUBLE[], \"proj:centroid\" STRUCT(lat DOUBLE, lon DOUBLE), \"proj:code\" VARCHAR, \"proj:geometry\" BLOB, \"proj:shape\" BIGINT[], \"proj:transform\" DOUBLE[], roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), hillshade_masked STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd BIGINT, href VARCHAR, nodata BIGINT, \"proj:bbox\" DOUBLE[], \"proj:centroid\" STRUCT(lat DOUBLE, lon DOUBLE), \"proj:code\" VARCHAR, \"proj:geometry\" BLOB, \"proj:shape\" BIGINT[], \"proj:transform\" DOUBLE[], roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mask STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), matchtag STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), readme STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Strip bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Strip footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "BIGINT"
+        },
+        {
+          "name": "instruments",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:avg_convergence_angle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:avg_expected_height_accuracy",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:avg_sun_elevs",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "pgc:cloud_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:cloud_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:geocell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC geographic grid cell"
+        },
+        {
+          "name": "pgc:image_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:is_lsf",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "pgc:is_xtrack",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "pgc:masked_matchtag_density",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:pairname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:rmse",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:s2s_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:setsm_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:stripdemid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:valid_area_matchtag_density",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:valid_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:valid_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:water_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:water_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat DOUBLE, lon DOUBLE)",
+          "description": "[latlon] Strip centroid latitude and longitude"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Footprint in projected coordinates"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "14 files sampled for this table"
+    },
+    "earthdem/earthdem-strips-s2s041-2m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/earthdem/earthdem-strips-s2s041-2m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 142
+    },
+    "rema/rema-mosaics-v2-0-10m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/rema/rema-mosaics-v2-0-10m/index/tiles.parquet",
+      "type": "application/x-parquet",
+      "title": "tiles.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(count STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), hillshade STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mad STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), maxdate STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mindate STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Item bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Item footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "BIGINT"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:data_perc",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:num_components",
+          "type": "BIGINT"
+        },
+        {
+          "name": "pgc:pairname_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:release_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:supertile",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:tile",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC mosaic tile identifier"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat DOUBLE, lon DOUBLE)",
+          "description": "[latlon] Item centroid latitude and longitude"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Footprint in projected coordinates"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 1523
+    },
+    "rema/rema-mosaics-v2-0-10m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/rema/rema-mosaics-v2-0-10m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1523
+    },
+    "rema/rema-mosaics-v2-0-2m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/rema/rema-mosaics-v2-0-2m/index/tiles.parquet",
+      "type": "application/x-parquet",
+      "title": "tiles.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(count STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), hillshade STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd BIGINT, href VARCHAR, nodata BIGINT, \"proj:bbox\" DOUBLE[], \"proj:centroid\" STRUCT(lat DOUBLE, lon DOUBLE), \"proj:code\" VARCHAR, \"proj:geometry\" BLOB, \"proj:shape\" BIGINT[], \"proj:transform\" DOUBLE[], roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mad STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), maxdate STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mindate STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Item bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Item footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "BIGINT"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:data_perc",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:num_components",
+          "type": "BIGINT"
+        },
+        {
+          "name": "pgc:pairname_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:release_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:supertile",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:tile",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC mosaic tile identifier"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat DOUBLE, lon DOUBLE)",
+          "description": "[latlon] Item centroid latitude and longitude"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Footprint in projected coordinates"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 5800
+    },
+    "rema/rema-mosaics-v2-0-2m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/rema/rema-mosaics-v2-0-2m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1523
+    },
+    "rema/rema-mosaics-v2-0-32m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/rema/rema-mosaics-v2-0-32m/index/tiles.parquet",
+      "type": "application/x-parquet",
+      "title": "tiles.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(count STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), hillshade STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mad STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), maxdate STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mindate STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Item bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Item footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "BIGINT"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:data_perc",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:num_components",
+          "type": "BIGINT"
+        },
+        {
+          "name": "pgc:pairname_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:release_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:supertile",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:tile",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC mosaic tile identifier"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat DOUBLE, lon DOUBLE)",
+          "description": "[latlon] Item centroid latitude and longitude"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Footprint in projected coordinates"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "table:row_count": 1523
+    },
+    "rema/rema-mosaics-v2-0-32m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/rema/rema-mosaics-v2-0-32m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 1523
+    },
+    "rema/rema-strips-s2s041-2m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/rema/rema-strips-s2s041-2m/index/year=2007/",
+      "type": "application/x-parquet",
+      "title": "rema/rema-strips-s2s041-2m/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), hillshade STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd BIGINT, href VARCHAR, nodata BIGINT, \"proj:bbox\" DOUBLE[], \"proj:centroid\" STRUCT(lat DOUBLE, lon DOUBLE), \"proj:code\" VARCHAR, \"proj:geometry\" BLOB, \"proj:shape\" BIGINT[], \"proj:transform\" DOUBLE[], roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), hillshade_masked STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd BIGINT, href VARCHAR, nodata BIGINT, \"proj:bbox\" DOUBLE[], \"proj:centroid\" STRUCT(lat DOUBLE, lon DOUBLE), \"proj:code\" VARCHAR, \"proj:geometry\" BLOB, \"proj:shape\" BIGINT[], \"proj:transform\" DOUBLE[], roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mask STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), matchtag STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), readme STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Strip bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Strip footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instruments",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:avg_convergence_angle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:avg_expected_height_accuracy",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:avg_sun_elevs",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "pgc:cloud_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:cloud_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:geocell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC geographic grid cell"
+        },
+        {
+          "name": "pgc:image_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:is_lsf",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "pgc:is_xtrack",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "pgc:masked_matchtag_density",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:pairname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:rmse",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:s2s_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:setsm_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:stripdemid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:valid_area_matchtag_density",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:valid_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:valid_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:water_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:water_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat DOUBLE, lon DOUBLE)",
+          "description": "[latlon] Strip centroid latitude and longitude"
+        },
+        {
+          "name": "proj:code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "proj:epsg",
+          "type": "BIGINT"
+        },
+        {
+          "name": "proj:geometry",
+          "type": "GEOMETRY",
+          "description": "[geometry] Footprint in projected coordinates"
+        },
+        {
+          "name": "proj:shape",
+          "type": "BIGINT[]"
+        },
+        {
+          "name": "proj:transform",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "4 files sampled for this table"
+    },
+    "rema/rema-strips-s2s042-2m/index": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/rema/rema-strips-s2s042-2m/index/year=2018/",
+      "type": "application/x-parquet",
+      "title": "rema/rema-strips-s2s042-2m/index",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "assets",
+          "type": "STRUCT(dem STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR, unit VARCHAR), hillshade STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd \"NULL\", href VARCHAR, nodata BIGINT, \"proj:bbox\" \"NULL\", \"proj:centroid\" STRUCT(lat \"NULL\", lon \"NULL\"), \"proj:code\" \"NULL\", \"proj:shape\" \"NULL\", \"proj:transform\" \"NULL\", roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), hillshade_masked STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, gsd \"NULL\", href VARCHAR, nodata BIGINT, \"proj:bbox\" \"NULL\", \"proj:centroid\" STRUCT(lat \"NULL\", lon \"NULL\"), \"proj:code\" \"NULL\", \"proj:shape\" \"NULL\", \"proj:transform\" \"NULL\", roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), mask STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), matchtag STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), data_type VARCHAR, \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, nodata BIGINT, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), metadata STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR), readme STRUCT(alternate STRUCT(s3 STRUCT(href VARCHAR)), \"file:checksum\" VARCHAR, \"file:size\" BIGINT, href VARCHAR, roles VARCHAR[], title VARCHAR, \"type\" VARCHAR))"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Strip bounding box"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Strip footprint (EPSG:4326)"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, title VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "constellation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "gsd",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "instruments",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:avg_convergence_angle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:avg_expected_height_accuracy",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:avg_sun_elevs",
+          "type": "DOUBLE[]"
+        },
+        {
+          "name": "pgc:cloud_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:cloud_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:geocell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] PGC geographic grid cell"
+        },
+        {
+          "name": "pgc:image_ids",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "pgc:is_lsf",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "pgc:is_xtrack",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "pgc:masked_matchtag_density",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:pairname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:rmse",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:s2s_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:setsm_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:stripdemid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pgc:valid_area_matchtag_density",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:valid_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:valid_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:water_area_percent",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "pgc:water_area_sqkm",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "proj:bbox",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "proj:centroid",
+          "type": "STRUCT(lat \"NULL\", lon \"NULL\")"
+        },
+        {
+          "name": "proj:code",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "proj:shape",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "proj:transform",
+          "type": "\"NULL\""
+        },
+        {
+          "name": "published",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        }
+      ],
+      "description": "9 files sampled for this table"
+    },
+    "rema/rema-strips-s2s042-2m/sync": {
+      "href": "https://data.source.coop/portolan-mirrors/pgc-dems/rema/rema-strips-s2s042-2m/sync/cells.parquet",
+      "type": "application/x-parquet",
+      "title": "cells.parquet",
+      "roles": [
+        "data"
+      ],
+      "table:row_count": 3949
+    }
+  },
+  "table:columns": [
+    {
+      "name": "cell",
+      "type": "VARCHAR",
+      "description": "[spatial_index] STAC catalog grid cell"
+    },
+    {
+      "name": "etag",
+      "type": "VARCHAR"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/pgc-dems/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/pgc-dems",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Catalog icon"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.pgc.umn.edu/data/",
+      "type": "text/html",
+      "title": "Polar Geospatial Center data"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://pgc-opendata-dems.s3.us-west-2.amazonaws.com/pgc-data-stac.json",
+      "type": "application/json",
+      "title": "The publisher's static STAC catalog"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/pgc-dems/catalog.json",
+      "type": "text/html",
+      "title": "PGC open DEMs in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/pgc-dems",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/pgc-dems/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/pgc-dems",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
   "ext_bytes": {
     "parquet": 1370113750,
     "pmtiles": 908671329,
@@ -37,11 +2218,43 @@
     "json": 1393552,
     "md": 220975
   },
-  "store_format": null,
-  "_state": "seed",
+  "created_at": "2026-12-25T01:17:01.435Z",
+  "account_id": "portolan-mirrors",
+  "featured": 0,
+  "disabled": false,
+  "visibility": "public",
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/pgc-dems/"
+    }
+  },
+  "updated_at": "2026-12-25T01:17:01.435Z",
+  "data_mode": null,
+  "product_id": "pgc-dems",
+  "exts": {
+    "json": 141,
+    "parquet": 112,
+    "md": 66,
+    "png": 15,
+    "tif": 14,
+    "pmtiles": 5
+  },
+  "object_count": 353,
+  "total_bytes": 2676632023,
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:46+00:00"
+  "objects_updated_at": "2026-12-25T11:29:05+00:00",
+  "readme": "## README.md\n# PGC open DEMs: ArcticDEM, REMA and EarthDEM\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/pgc-dems/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/pgc-dems) \u00b7 [Report a problem](https://github.com/portolan-mirrors/pgc-dems/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/pgc-dems)\n\n> Agents and scripts: read [AGENTS.md](AGENTS.md) first.\n\nA Portolan catalog of the Polar Geospatial Center's open digital elevation models: ArcticDEM, REMA (Antarctica) and the public part of EarthDEM. It covers 14 collections, every one in PGC's STAC: 2 m time-stamped strip DEMs and seamless mosaics at 2, 10 and 32 m. The 7,946,051 files (555.6 TB) stay in PGC's AWS bucket. This catalog adds STAC-GeoParquet indexes of PGC's own STAC items, overviews, strip footprints and documentation.\n\n| Project | Collection | Rows | Period |\n|---|---|---:|---|\n| ArcticDEM | [ArcticDEM DEM strips, version s2s042, 2m](arcticdem/arcticdem-strips-s2s042-2m/README.md) | 26,350 | 2008-07-19 to 2025-11-24 |\n| ArcticDEM | [ArcticDEM DEM strips, version s2s041, 2m](arcticdem/arcticdem-strips-s2s041-2m/README.md) | 606,436 | 2007-11-25 to 2024-12-31 |\n| ArcticDEM | [ArcticDEM DEM mosaic v4.1, 2m](arcticdem/arcticdem-mosaics-v4-1-2m/README.md) | 9,126 | 2007-11-05 to 2021-11-09 |\n| ArcticDEM | [ArcticDEM DEM mosaic v4.1, 10m](arcticdem/arcticdem-mosaics-v4-1-10m/README.md) | 2,485 | 2007-11-05 to 2021-11-09 |\n| ArcticDEM | [ArcticDEM DEM mosaic v4.1, 32m](arcticdem/arcticdem-mosaics-v4-1-32m/README.md) | 2,485 | 2007-11-05 to 2021-11-09 |\n| ArcticDEM | [ArcticDEM DEM mosaic v3.0, 2m](arcticdem/arcticdem-mosaics-v3-0-2m/README.md) | 9,228 | 2008-02-15 to 2017-09-10 |\n| ArcticDEM | [ArcticDEM DEM mosaic v3.0, 10m](arcticdem/arcticdem-mosaics-v3-0-10m/README.md) | 2,488 | 2008-02-15 to 2017-09-10 |\n| ArcticDEM | [ArcticDEM DEM mosaic v3.0, 32m](arcticdem/arcticdem-mosaics-v3-0-32m/README.md) | 2,488 | 2008-02-15 to 2017-09-10 |\n| REMA | [REMA DEM strips, version s2s042, 2m](rema/rema-strips-s2s042-2m/README.md) | 23,449 | 2007-12-25 to 2026-01-01 |\n| REMA | [REMA DEM strips, version s2s041, 2m](rema/rema-strips-s2s041-2m/README.md) | 443,853 | 2007-11-27 to 2025-01-01 |\n| REMA | [REMA DEM mosaic v2.0, 2m](rema/rema-mosaics-v2-0-2m/README.md) | 5,800 | 2007-11-27 to 2021-10-26 |\n| REMA | [REMA DEM mosaic v2.0, 10m](rema/rema-mosaics-v2-0-10m/README.md) | 1,523 | 2007-11-27 to 2021-10-26 |\n| REMA | [REMA DEM mosaic v2.0, 32m](rema/rema-mosaics-v2-0-32m/README.md) | 1,523 | 2007-11-27 to 2021-10-26 |\n| EarthDEM | [EarthDEM DEM strips, version s2s041, 2m](earthdem/earthdem-strips-s2s041-2m/README.md) | 4,730 | 2008-02-08 to 2021-11-04 |\n\n## Strips and mosaics\n\nPGC publishes two kinds of DEM. Its [products guide](https://www.pgc.umn.edu/guides/stereo-derived-elevation-models/pgc-dem-products-arcticdem-rema-and-earthdem/) explains the difference:\n\"The DEM strips are extracted from Vantor WorldView-1, WorldView-2 and WorldView-3 imagery and correspond to specific times and dates, being especially valuable for time-sensitive analyses. The mosaic tiles are most currently compiled using a median-style mosaicking method, which provides the median value of elevations from repeat strip DEMs at each pixel, with filtering applied to remove outliers.\" It adds: \"Mosaics are not intended for temporal research and are most valuable for visualizations and comprehensive coverage.\"\n\n- **Strips** are 2 m only. Each strip DEM segment comes from one stereo pair and has its\n  acquisition time, a match-point raster (`matchtag`), a quality bitmask (`mask`), a 10 m\n  hillshade and metadata text files. Use them to measure change between dates. The guide says\n  strips are not registered to altimetry (no ground control).\n- **Mosaics** are tiles built from the whole stack of strips. They come at 2 m (50 by 50 km\n  subtiles) and at 10 m and 32 m (100 by 100 km tiles), with rasters of the median absolute\n  deviation, the count of contributing DEMs and the date range of each pixel (from v4.1 and\n  REMA v2.0). Mosaics are registered and edited (water flattening, blunder filtering); see the\n  guide's methodology section.\n\n### Versions\n\n| Product | Version | PGC's release | Method | In this catalog |\n|---|---|---|---|---|\n| Strips, all projects | s2s042 | Not in the products guide yet; every item's `published` date is 2026-12-24 | Not described yet | ArcticDEM, REMA |\n| Strips, all projects | s2s041 | October 2022 | Data mask included, not applied; improved scene merging | ArcticDEM, REMA, EarthDEM |\n| ArcticDEM mosaic | v4.1 | July 2023 | Median-style | 2, 10, 32 m |\n| ArcticDEM mosaic | v3.0 | September 2018 | Manual selection | 2, 10, 32 m |\n| REMA mosaic | v2.0 | October 2022 | Median-style | 2, 10, 32 m |\n\nThe guide says: \"Current DEM strips supercede all previous versions.\" It was written before\ns2s042, a new release in PGC's bucket and STAC that the guide does not yet describe. Most of its\nstrips were acquired in 2024 and 2025 (see each strip collection's partitions), so it adds recent\nstrips rather than reprocessing s2s041, and both are mirrored. PGC still serves ArcticDEM mosaic\nv3.0 beside v4.1, so both are mirrored too.\n<!-- Most arcticdem-strips-s2s042-2m strips were acquired in 2024 or 2025:\nSELECT count(*) FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/pgc-dems/arcticdem/arcticdem-strips-s2s042-2m/index/year=*/items.parquet', hive_partitioning = false)\nHAVING count(*) FILTER (WHERE year(datetime) IN (2024, 2025)) * 2 <= count(*)\n-->\n<!-- Most rema-strips-s2s042-2m strips were acquired in 2024 or 2025:\nSELECT count(*) FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/pgc-dems/rema/rema-strips-s2s042-2m/index/year=*/items.parquet', hive_partitioning = false)\nHAVING count(*) FILTER (WHERE year(datetime) IN (2024, 2025)) * 2 <= count(*)\n-->\n\n### Resolutions\n\nStrips exist at 2 m only. Mosaics come at 2 m (50 by 50 km subtiles) and as reduced-resolution\n10 m and 32 m versions (100 by 100 km tiles) of the same surface. PGC also makes 100 m, 500 m and\n1 km whole-domain mosaics; they are not in its STAC, so they are not indexed here.\n\n## How this catalog stays current\n\nA daily job compares the ETags of the per-cell STAC catalogs in PGC's bucket with the last sync\nand rebuilds only what changed. Each collection's `updated` is when its index or another file hosted for it (such as its overview) last\nchanged.\nSee the [source repository's README](https://github.com/portolan-mirrors/pgc-dems#how-this-mirror-stays-current).\n\n## Licence and acknowledgement\n\nCC BY 4.0, [legal code](https://creativecommons.org/licenses/by/4.0/legalcode). PGC's [acknowledgement policy](https://www.pgc.umn.edu/guides/user-services/acknowledgement-policy/) requires these\nstatements in any published work:\n\n- ArcticDEM: \"DEMs provided by the Polar Geospatial Center under NSF-OPP awards 1043681, 1559691, 1542736, 1810976, and 2129685.\"\n- REMA: \"DEMs provided by the Byrd Polar and Climate Research Center and the Polar Geospatial Center under NSF-OPP awards 1043681, 1542736, 1543501, 1559691, 1810976, and 2129685.\"\n- PGC services, including data access: \"Geospatial support for this work provided by the Polar Geospatial Center under NSF-OPP awards 1043681, 1559691, 2129685, and 2434541.\"\n\nThe policy gives no separate statement for EarthDEM. Each collection README has the dataset\ncitation. For figures: \"DEM(s) created by the Polar Geospatial Center from Vantor imagery.\"\n\n## Maintainer\n\n[Portolan Mirrors](https://source.coop/portolan-mirrors/pgc-dems), nissim@radiant.earth. The catalog is built from the [source repository](https://github.com/portolan-mirrors/pgc-dems).\nReport problems in its [issue tracker](https://github.com/portolan-mirrors/pgc-dems/issues).\n",
+  "_review": [
+    "providers: role [producer] for 'Vantor' is an AI guess \u2014 Assumed to be a producer as the source of the WorldView imagery from which the DEMs are derived.. Verify before flipping to _state: reviewed.",
+    "summaries.item_count: parts overlap, so this is max(part), not the sum \u2014 arcticdem/ 67461, earthdem/earthdem-strips-s2s041-2m/ 4872, rema/ 56790. Sum them only once the parts are known to be disjoint."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-01T09:27:01+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
