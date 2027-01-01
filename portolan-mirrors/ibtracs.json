@@ -1,34 +1,171 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "ibtracs",
-  "title": "IBTrACS v04r01 global tropical cyclone best tracks (Portolan catalog)",
-  "description": "A Portolan catalog of NOAA NCEI's International Best Track Archive for Climate Stewardship (IBTrACS) v04r01: every tropical cyclone position from the world's forecast agencies since the 1840s, with each agency's wind, pressure and wind radii side by side. Track points and per-storm lines as GeoParquet 2.0 partitioned by season, with PMTiles, styles by Saffir-Simpson category and wind, a stac-geoparquet item index, NCEI's column documentation, and the provisional-versus-final track distinction. Rebuilt automatically when NCEI updates the CSV. Data: US public domain (17 U.S.C. 105), produced by NOAA NCEI, doi:10.25921/82ty-9e16. Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-24T22:17:47.947Z",
-  "updated_at": "2026-12-24T22:17:47.947Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/ibtracs/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/ibtracs",
+  "title": "IBTrACS global tropical cyclone best tracks (v04r01)",
+  "description": "A cloud-native mirror of NOAA NCEI's International Best Track Archive for Climate Stewardship (IBTrACS) v04r01, a global record of tropical cyclone tracks merged from WMO regional centres and other agencies, with position, agency-reported wind and pressure, storm type and distance to land. It is published as season-partitioned GeoParquet track points and per-storm track lines with PMTiles, and distinguishes provisional from reanalysed tracks.",
+  "license": "LicenseRef-US-Public-Domain",
+  "keywords": [
+    "tropical-cyclone",
+    "hurricane",
+    "typhoon",
+    "best-track",
+    "ibtracs",
+    "noaa",
+    "meteorology",
+    "ncei",
+    "wmo",
+    "climate",
+    "hazard",
+    "tropical-cyclones",
+    "natural-hazards",
+    "weather",
+    "time-series",
+    "geoparquet",
+    "pmtiles",
+    "vector-tiles"
+  ],
+  "providers": [
+    {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/ibtracs"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -68.5,
+          180.0,
+          83.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
     }
   },
-  "object_count": 859,
-  "objects_updated_at": "2026-12-26T15:59:50+00:00",
-  "total_bytes": 203610596,
-  "exts": {
-    "json": 409,
-    "parquet": 362,
-    "md": 82,
-    "png": 3,
-    "pmtiles": 2,
-    "svg": 1
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/ibtracs/",
+      "type": "application/octet-stream",
+      "title": "Dataset files (2 x .pmtiles)",
+      "roles": [
+        "data"
+      ]
+    }
   },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/ibtracs/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/ibtracs",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.law.cornell.edu/uscode/text/17/105",
+      "type": "text/html",
+      "title": "17 U.S.C. 105: works of the US Government are not subject to copyright (US public domain)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+      "type": "text/html",
+      "title": "IBTrACS product page (NOAA NCEI)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.25921/82ty-9e16",
+      "type": "text/html",
+      "title": "IBTrACS v04r01 dataset DOI"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C01552",
+      "type": "text/html",
+      "title": "NCEI metadata record for IBTrACS v04r01, with use and distribution constraints"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ibtracs/catalog.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/ibtracs",
+      "type": "text/html",
+      "title": "Source repository of this catalog"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/ibtracs/issues",
+      "type": "text/html",
+      "title": "Report a problem with this catalog"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/ibtracs",
+      "type": "text/html",
+      "title": "The mirror's page on Source Cooperative"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Tropical cyclone symbol (catalog icon)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.25921/82ty-9e16"
+    }
+  ],
+  "account_id": "portolan-mirrors",
+  "product_id": "ibtracs",
+  "visibility": "public",
+  "created_at": "2026-12-24T22:17:47.947Z",
+  "object_count": 859,
+  "featured": 0,
   "ext_bytes": {
     "pmtiles": 159480725,
     "parquet": 41198984,
@@ -37,11 +174,36 @@
     "md": 193770,
     "svg": 530
   },
-  "store_format": null,
-  "_state": "seed",
+  "disabled": false,
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/ibtracs/"
+    }
+  },
+  "exts": {
+    "json": 409,
+    "parquet": 362,
+    "md": 82,
+    "png": 3,
+    "pmtiles": 2,
+    "svg": 1
+  },
+  "updated_at": "2026-12-24T22:17:47.947Z",
+  "data_mode": null,
+  "total_bytes": 203610596,
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:34+00:00"
+  "objects_updated_at": "2026-12-26T15:59:50+00:00",
+  "readme": "## README.md\n# IBTrACS global tropical cyclone best tracks (v04r01)\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ibtracs/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/ibtracs) \u00b7 [Report a problem](https://github.com/portolan-mirrors/ibtracs/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/ibtracs)\n\nA cloud-native mirror of the [International Best Track Archive for Climate Stewardship (IBTrACS)](https://www.ncei.noaa.gov/products/international-best-track-archive), version 04r01, from NOAA's National Centers for Environmental Information (NCEI). NCEI describes IBTrACS as \"the most complete global collection of tropical cyclones available\". It merges the best track data of the WMO regional centres and other agencies (US NHC and JTWC, JMA Tokyo, CMA, Hong Kong, KMA, IMD New Delhi, M\u00e9t\u00e9o-France La R\u00e9union, the Australian Bureau of Meteorology, Fiji, New Zealand, and several historical datasets) into one record. Each record is one storm at one time: its position, its wind and pressure as each agency reported them, its storm type, and its distance to land.\n\nHazard analysts, insurers and climate researchers use it to study how often storms reach a coast and how strong they are when they do. NCEI's own [technical details](https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/doc/IBTrACS_version4r01_Technical_Details.pdf) are the place to start before any count or trend: they describe the wind-averaging differences, the provisional data, and the storm-count pitfalls this catalog's guides repeat.\n\nNCEI publishes IBTrACS as CSV, netCDF and shapefiles. This mirror reads the CSV `ibtracs.ALL.list.v04r01.csv` and publishes:\n\n| Collection | What a row is | Open |\n|---|---|---|\n| [track-points](./track-points/README.md) | One storm position at one time, with every column of NCEI's CSV | [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ibtracs/track-points/collection.json) \u00b7 [agent guide](./track-points/AGENTS.md) |\n| [storm-tracks](./storm-tracks/README.md) | One storm: a line through its positions, with lifetime peak wind, lowest pressure and category | [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ibtracs/storm-tracks/collection.json) \u00b7 [agent guide](./storm-tracks/AGENTS.md) |\n\nBoth are GeoParquet, one file per season, grouped into one subcatalog per decade, each with PMTiles vector tiles and several map styles. Row counts and extents are in each collection's `table:row_count` and `extent`; they change with every NCEI update, so this page does not repeat them. Read [AGENTS.md](./AGENTS.md) before you query.\n\n## Quick start\n\nThe North Atlantic storms of one season, peak wind first (DuckDB):\n\n```sql\nINSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\nSELECT NAME, USA_SSHS_MAX, USA_WIND_MAX, START_TIME\nFROM read_parquet('https://data.source.coop/portolan-mirrors/ibtracs/storm-tracks/2020s/2024/storm-tracks-2024.parquet')\nWHERE BASIN = 'NA'\nORDER BY USA_WIND_MAX DESC NULLS LAST;\n```\n\nEvery season at once, through the bucket listing (`partition:glob` in each collection):\n\n```sql\nINSTALL httpfs; LOAD httpfs;\nSET s3_region = 'us-west-2'; SET s3_url_style = 'path';\nSELECT SEASON, count(*) AS storms\nFROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/ibtracs/storm-tracks/*/*/storm-tracks-*.parquet')\nWHERE TRACK_TYPE = 'main' AND USA_SSHS_MAX >= 1 AND BASIN = 'NA'\nGROUP BY SEASON ORDER BY SEASON DESC LIMIT 10;\n```\n\n## Provisional and final data\n\nIBTrACS mixes two kinds of track. `main` tracks have had reanalysis by the agencies. `PROVISIONAL` and `US-PROVISIONAL` tracks are real-time data that NCEI replaces when the agencies reanalyse the storm, \"usually within 2 years of the storm's occurrence\" ([column documentation](https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/doc/IBTrACS_v04r01_column_documentation.pdf)). Every point carries `TRACK_TYPE`, every storm line carries `PROVISIONAL`, every season item carries `ibtracs:provisional_rows`, and each collection lists `ibtracs:provisional_seasons`. Filter on them when consistency matters more than recency.\n\n## How this mirror stays current\n\nNCEI states that IBTrACS v04r01 \"is updated three times a week (usually on Sunday, Tuesday, and Thursday)\" ([product page](https://www.ncei.noaa.gov/products/international-best-track-archive)), and that an update rewrites existing records, not only appends. A scheduled GitHub Actions workflow ([sync.yml](https://github.com/portolan-mirrors/ibtracs/blob/main/.github/workflows/sync.yml)) runs every day with no person or agent involved:\n\n1. It sends one HEAD request for the CSV and compares the `ETag`, `Last-Modified` and `Content-Length` with `state/partitions.json` in the repository. Most days nothing changed and the run stops there.\n2. When the CSV changed, it downloads it, rebuilds every season, and hashes each season's rows. A season whose hash is unchanged is byte-identical and is not uploaded again.\n3. A changed season replaces the published file. If the previous file held no provisional rows, it is first kept under the item's `versions/` directory as an `archive` asset, so a reanalysis of a final season never loses the earlier values. Provisional seasons are replaced in place.\n4. It runs the catalog gates, publishes to Source Cooperative through the portolan-mirrors OIDC role, runs the documented queries against the bucket, and commits the new state to `main`.\n\nEach collection's `updated` is the time of the last sync that changed data, and `ibtracs:source_updated` is NCEI's `Last-Modified` time for the CSV that sync read.\n\n## License and citation\n\nUS public domain: works of the US Government are not subject to copyright ([17 U.S.C. 105](https://www.law.cornell.edu/uscode/text/17/105)). NCEI's [metadata record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C01552) adds that \"NOAA and NCEI cannot provide any warranty as to the accuracy, reliability, or completeness of furnished data\", and asks users to cite both:\n\n- Gahtan, J., K. R. Knapp, C. J. Schreck, H. J. Diamond, J. P. Kossin, M. C. Kruk, 2024: International Best Track Archive for Climate Stewardship (IBTrACS) Project, Version 4r01. NOAA National Centers for Environmental Information. [doi:10.25921/82ty-9e16](https://doi.org/10.25921/82ty-9e16)\n- Knapp, K. R., M. C. Kruk, D. H. Levinson, H. J. Diamond, and C. J. Neumann, 2010: The International Best Track Archive for Climate Stewardship (IBTrACS): Unifying tropical cyclone best track data. Bulletin of the American Meteorological Society, 91, 363-376. [doi:10.1175/2009BAMS2755.1](https://doi.org/10.1175/2009BAMS2755.1)\n\n## Provenance\n\nProducer: NOAA NCEI ([IBTrACS product page](https://www.ncei.noaa.gov/products/international-best-track-archive)). Source file: [ibtracs.ALL.list.v04r01.csv](https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/). Host: Portolan Mirrors on [Source Cooperative](https://source.coop/portolan-mirrors/ibtracs); contact nissim@radiant.earth or [open an issue](https://github.com/portolan-mirrors/ibtracs/issues). The conversion is `tools/build.py` in the [source repository](https://github.com/portolan-mirrors/ibtracs). The catalog icon is a tropical cyclone symbol drawn for this mirror; it is not a NOAA mark.\n",
+  "_review": [
+    "license: US public domain as a work of the US Government (17 U.S.C. 105). NOAA and NCEI provide no warranty on accuracy, reliability or completeness, and ask users to cite the dataset and the 2010 BAMS paper."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-01T09:09:26+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
