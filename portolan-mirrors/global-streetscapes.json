@@ -1,26 +1,1738 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "global-streetscapes",
-  "title": "Global Streetscapes (Portolan mirror)",
-  "description": "A Portolan catalog of Global Streetscapes by the Urban Analytics Lab, National University of Singapore: the attributes of about 10 million crowdsourced street-level images from Mapillary and KartaView in 688 cities (capture metadata, city and admin area, climate zone, degree of urbanisation, nearest OpenStreetMap street, and computer-vision outputs such as segmentation, object counts, weather, scene and perception scores). The publisher's 21 tables from Hugging Face (NUS-UAL/global-streetscapes) are joined into one row per image and stored as one GeoParquet per city with point geometry, plus PMTiles, styles, a stac-geoparquet item index and agent guides. The images are not copied. License: CC BY-SA 4.0 (share-alike); cite Hou et al. 2024, doi:10.1016/j.isprsjprs.2024.06.023. Maintained by Portolan Mirrors, contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-25T21:52:30.270Z",
-  "updated_at": "2026-12-25T21:52:30.270Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/global-streetscapes/"
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/global-streetscapes",
+  "title": "Global Streetscapes (NUS Urban Analytics Lab)",
+  "description": "A mirror of the National University of Singapore Urban Analytics Lab's Global Streetscapes dataset, describing 10,004,551 crowdsourced street-level images from Mapillary and KartaView in 688 cities. The publisher's attribute tables, including capture metadata, location context and computer-vision outputs, are joined into one point GeoParquet per city with map tiles. The images themselves are not included.",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "street-level-imagery",
+    "urban-analytics",
+    "computer-vision",
+    "machine-learning",
+    "global-coverage",
+    "geoparquet",
+    "pmtiles",
+    "vector-tiles",
+    "h3"
+  ],
+  "providers": [
+    {
+      "name": "Urban Analytics Lab, National University of Singapore",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Mapillary",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "KartaView",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/global-streetscapes"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -175.208926,
+          -54.283376,
+          178.439931,
+          78.220026
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1910-07-01T12:00:00Z",
+          "2024-05-07T23:59:37Z"
+        ]
+      ]
     }
   },
-  "object_count": 2334,
-  "objects_updated_at": "2026-12-25T22:31:28+00:00",
-  "total_bytes": 4360194906,
+  "summaries": {
+    "item_count": 65038
+  },
+  "assets": {
+    "streetscapes/data": {
+      "href": "https://data.source.coop/portolan-mirrors/global-streetscapes/streetscapes/data/",
+      "type": "application/x-parquet",
+      "title": "streetscapes/data",
+      "roles": [
+        "data"
+      ],
+      "table:columns": [
+        {
+          "name": "uuid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "orig_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "datetime_local",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "datetime_utc",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "day",
+          "type": "BIGINT"
+        },
+        {
+          "name": "hour",
+          "type": "BIGINT"
+        },
+        {
+          "name": "width",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "height",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "heading",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "projection_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hFoV",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "vFoV",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "sequence_index",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sequence_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sequence_img_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR",
+          "description": "[placename] City name"
+        },
+        {
+          "name": "city_ascii",
+          "type": "VARCHAR",
+          "description": "[placename] City name in ASCII"
+        },
+        {
+          "name": "city_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "city_lat",
+          "type": "DOUBLE",
+          "description": "[latlon] City latitude"
+        },
+        {
+          "name": "city_lon",
+          "type": "DOUBLE",
+          "description": "[latlon] City longitude"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR",
+          "description": "[placename] Country name"
+        },
+        {
+          "name": "iso2",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO 3166-1 alpha-2 country code"
+        },
+        {
+          "name": "iso3",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO 3166-1 alpha-3 country code"
+        },
+        {
+          "name": "admin_name",
+          "type": "VARCHAR",
+          "description": "[placename] Administrative area of the city"
+        },
+        {
+          "name": "capital",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "population",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "continent",
+          "type": "VARCHAR",
+          "description": "[placename] Continent"
+        },
+        {
+          "name": "glare",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "lighting_condition",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pano_status",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "platform",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "quality",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reflection",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "view_direction",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "weather",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "koppen_geiger_zone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "zone_description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "season",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "timezone",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "utc_offset_s",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "calculated_day_night",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hrs_aft_sunrise",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "hrs_aft_sunset",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "urban_code",
+          "type": "BIGINT"
+        },
+        {
+          "name": "urban_term",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GID_0",
+          "type": "VARCHAR",
+          "description": "[admin_code] GADM country identifier"
+        },
+        {
+          "name": "gadm_COUNTRY",
+          "type": "VARCHAR",
+          "description": "[placename] GADM country name"
+        },
+        {
+          "name": "CC_1",
+          "type": "VARCHAR",
+          "description": "[admin_code] National code for level 1 region"
+        },
+        {
+          "name": "ENGTYPE_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GID_1",
+          "type": "VARCHAR",
+          "description": "[admin_code] GADM level 1 identifier"
+        },
+        {
+          "name": "HASC_1",
+          "type": "VARCHAR",
+          "description": "[admin_code] HASC level 1 code"
+        },
+        {
+          "name": "ISO_1",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO code for level 1 region"
+        },
+        {
+          "name": "NAME_1",
+          "type": "VARCHAR",
+          "description": "[placename] GADM level 1 name"
+        },
+        {
+          "name": "NL_NAME_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TYPE_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "VARNAME_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CC_2",
+          "type": "VARCHAR",
+          "description": "[admin_code] National code for level 2 region"
+        },
+        {
+          "name": "ENGTYPE_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GID_2",
+          "type": "VARCHAR",
+          "description": "[admin_code] GADM level 2 identifier"
+        },
+        {
+          "name": "HASC_2",
+          "type": "VARCHAR",
+          "description": "[admin_code] HASC level 2 code"
+        },
+        {
+          "name": "NAME_2",
+          "type": "VARCHAR",
+          "description": "[placename] GADM level 2 name"
+        },
+        {
+          "name": "NL_NAME_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TYPE_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "VARNAME_2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CC_3",
+          "type": "VARCHAR",
+          "description": "[admin_code] National code for level 3 region"
+        },
+        {
+          "name": "ENGTYPE_3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GID_3",
+          "type": "VARCHAR",
+          "description": "[admin_code] GADM level 3 identifier"
+        },
+        {
+          "name": "HASC_3",
+          "type": "VARCHAR",
+          "description": "[admin_code] HASC level 3 code"
+        },
+        {
+          "name": "NAME_3",
+          "type": "VARCHAR",
+          "description": "[placename] GADM level 3 name"
+        },
+        {
+          "name": "NL_NAME_3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TYPE_3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "VARNAME_3",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CC_4",
+          "type": "DOUBLE",
+          "description": "[admin_code] National code for level 4 region"
+        },
+        {
+          "name": "ENGTYPE_4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GID_4",
+          "type": "VARCHAR",
+          "description": "[admin_code] GADM level 4 identifier"
+        },
+        {
+          "name": "NAME_4",
+          "type": "VARCHAR",
+          "description": "[placename] GADM level 4 name"
+        },
+        {
+          "name": "TYPE_4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "VARNAME_4",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "CC_5",
+          "type": "VARCHAR",
+          "description": "[admin_code] National code for level 5 region"
+        },
+        {
+          "name": "ENGTYPE_5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "GID_5",
+          "type": "VARCHAR",
+          "description": "[admin_code] GADM level 5 identifier"
+        },
+        {
+          "name": "NAME_5",
+          "type": "VARCHAR",
+          "description": "[placename] GADM level 5 name"
+        },
+        {
+          "name": "TYPE_5",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "h3_0",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 0"
+        },
+        {
+          "name": "h3_1",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 1"
+        },
+        {
+          "name": "h3_2",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 2"
+        },
+        {
+          "name": "h3_3",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 3"
+        },
+        {
+          "name": "h3_4",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 4"
+        },
+        {
+          "name": "h3_5",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 5"
+        },
+        {
+          "name": "h3_6",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 6"
+        },
+        {
+          "name": "h3_7",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 7"
+        },
+        {
+          "name": "h3_8",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 8"
+        },
+        {
+          "name": "h3_9",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 9"
+        },
+        {
+          "name": "h3_10",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 10"
+        },
+        {
+          "name": "h3_11",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 11"
+        },
+        {
+          "name": "h3_12",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 12"
+        },
+        {
+          "name": "h3_13",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 13"
+        },
+        {
+          "name": "h3_14",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 14"
+        },
+        {
+          "name": "h3_15",
+          "type": "VARCHAR",
+          "description": "[spatial_index] H3 cell, resolution 15"
+        },
+        {
+          "name": "snap_dist",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "u",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "v",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "key",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "osmid",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "oneway",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "lanes",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "highway",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_highway",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "maxspeed",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "junction",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "length",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "from",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "to",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ref",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tunnel_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "bridge_1",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "service",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "access",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "road_width",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "area",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "est_width",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reversed",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seq_dist_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "seq_dist_km",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "seq_time_hr",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "seq_speed_kph",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "seq_img_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "segmt_speed_mean_kph",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "segmt_speed_var_kph2",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "segmt_speed_max_kph",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "segmt_speed_max5_mean_kph",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "distance_from_prev_m",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "distance_from_prev_km",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "time_from_prev_s",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "time_from_prev_hr",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "avg_speed_from_prev_kph",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Beautiful",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Boring",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Depressing",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Lively",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Safe",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Wealthy",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "place",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Bird",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Ground-Animal",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Curb",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Fence",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Guard-Rail",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Barrier",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Wall",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Bike-Lane",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Crosswalk---Plain",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Curb-Cut",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Parking",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Pedestrian-Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Rail-Track",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Road",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Service-Lane",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Sidewalk",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Bridge",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Building",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Tunnel",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Person",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Bicyclist",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Motorcyclist",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Other-Rider",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Lane-Marking---Crosswalk",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Lane-Marking---General",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Mountain",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Sand",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Sky",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Snow",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Terrain",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Vegetation",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Water",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Banner",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Bench",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Bike-Rack",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Billboard",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Catch-Basin",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "CCTV-Camera",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Fire-Hydrant",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Junction-Box",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Mailbox",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Manhole",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Phone-Booth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Pothole",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Street-Light",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Pole",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Traffic-Sign-Frame",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Utility-Pole",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Traffic-Light",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Traffic-Sign-(Back)",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Traffic-Sign-(Front)",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Trash-Can",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Bicycle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Boat",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Bus",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Car",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Caravan",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Motorcycle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "On-Rails",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Other-Vehicle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Trailer",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Truck",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Wheeled-Slow",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Car-Mount",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Ego-Vehicle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Total",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "green_view_index",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "sky_view_index",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Bird",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Ground-Animal",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Curb",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Fence",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Guard-Rail",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Barrier",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Wall",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Bike-Lane",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Crosswalk---Plain",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Curb-Cut",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Parking",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Pedestrian-Area",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Rail-Track",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Road",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Service-Lane",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Sidewalk",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Bridge",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Building",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Tunnel",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Person",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Bicyclist",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Motorcyclist",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Other-Rider",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Lane-Marking---Crosswalk",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Lane-Marking---General",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Mountain",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Sand",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Sky",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Snow",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Terrain",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Vegetation",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Water",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Banner",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Bench",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Bike-Rack",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Billboard",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Catch-Basin",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_CCTV-Camera",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Fire-Hydrant",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Junction-Box",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Mailbox",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Manhole",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Phone-Booth",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Pothole",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Street-Light",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Pole",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Traffic-Sign-Frame",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Utility-Pole",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Traffic-Light",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Traffic-Sign-(Back)",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Traffic-Sign-(Front)",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Trash-Can",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Bicycle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Boat",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Bus",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Car",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Caravan",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Motorcycle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_On-Rails",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Other-Vehicle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Trailer",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Truck",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Wheeled-Slow",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Car-Mount",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "instances_Ego-Vehicle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_captured_at",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_camera_parameters",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mly_quality_score",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_altitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_atomic_scale",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_exif_orientation",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_is_pano",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "mly_organization_id",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_computed_altitude",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_computed_compass_angle",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_computed_rotation",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mly_computed_geometry.type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mly_computed_geometry.coordinates",
+          "type": "VARCHAR",
+          "description": "[latlon] Mapillary computed image coordinates"
+        },
+        {
+          "name": "mly_make",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mly_model",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mly_creator.username",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mly_creator.id",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_merge_cc",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_mesh.id",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_mesh.url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "mly_sfm_cluster.id",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "mly_sfm_cluster.url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_shotDate",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "kv_cameraParameters",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_qualityDetails",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_qualityLevel",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_qualityStatus",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_autoImgProcessingResult",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_autoImgProcessingStatus",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_dateAdded",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_dateProcessed",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "kv_distance",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_fieldOfView",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_filepath",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_filepathLTh",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_filepathProc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_filepathTh",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_fileurl",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_fileurlLTh",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_fileurlProc",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_fileurlTh",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_from",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_gpsAccuracy",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_hasObd",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_headers",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_imagePartProjection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_isUnwrapped",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_isWrapped",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_matchLat",
+          "type": "DOUBLE",
+          "description": "[latlon] KartaView matched latitude"
+        },
+        {
+          "name": "kv_matchLng",
+          "type": "DOUBLE",
+          "description": "[latlon] KartaView matched longitude"
+        },
+        {
+          "name": "kv_matchSegmentId",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_orgCode",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_projectionYaw",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_rawDataId",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_storage",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_to",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_unwrapVersion",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_videoId",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_videoIndex",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_visibility",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_wayId",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_wrapVersion",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_address",
+          "type": "VARCHAR",
+          "description": "[placename] KartaView address"
+        },
+        {
+          "name": "kv_countryCode",
+          "type": "VARCHAR",
+          "description": "[admin_code] KartaView country code"
+        },
+        {
+          "name": "kv_deviceName",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_distanceSeq",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "kv_sequenceType",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "kv_user",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Image point geometry (OGC:CRS84)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box struct of the point geometry"
+        }
+      ],
+      "description": "9 files sampled for this table"
+    },
+    "streetscapes": {
+      "href": "https://data.source.coop/portolan-mirrors/global-streetscapes/streetscapes/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "streetscapes:continent",
+          "type": "VARCHAR",
+          "description": "[placename] Continent"
+        },
+        {
+          "name": "streetscapes:admin_name",
+          "type": "VARCHAR",
+          "description": "[placename] Administrative area name"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(href VARCHAR, rel VARCHAR, \"type\" VARCHAR, title VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, title VARCHAR, description VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, \"table:row_count\" BIGINT, \"table:primary_geometry\" VARCHAR))"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "streetscapes:city_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "streetscapes:city",
+          "type": "VARCHAR",
+          "description": "[placename] City name"
+        },
+        {
+          "name": "streetscapes:country",
+          "type": "VARCHAR",
+          "description": "[placename] Country name"
+        },
+        {
+          "name": "streetscapes:iso3",
+          "type": "VARCHAR",
+          "description": "[admin_code] ISO 3166-1 alpha-3 country code"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Per-city item bounding box"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('OGC:CRS84')",
+          "description": "[geometry] Per-city item footprint (OGC:CRS84)"
+        }
+      ],
+      "table:row_count": 688
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/global-streetscapes/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/global-streetscapes",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Street-view pin (drawn for this mirror, not a NUS or UAL logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://huggingface.co/datasets/NUS-UAL/global-streetscapes",
+      "type": "text/html",
+      "title": "Global Streetscapes on Hugging Face (original source of the tables)"
+    },
+    {
+      "rel": "via",
+      "href": "https://ual.sg/project/global-streetscapes/",
+      "type": "text/html",
+      "title": "Global Streetscapes project page, NUS UAL"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-streetscapes/catalog.json",
+      "type": "text/html",
+      "title": "Global Streetscapes (NUS Urban Analytics Lab) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-streetscapes",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-streetscapes/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-streetscapes",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.1016/j.isprsjprs.2024.06.023"
+    }
+  ],
   "exts": {
     "json": 1008,
     "parquet": 689,
@@ -28,6 +1740,24 @@
     "png": 2,
     "pmtiles": 1
   },
+  "visibility": "public",
+  "account_id": "portolan-mirrors",
+  "object_count": 2334,
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/global-streetscapes/"
+    }
+  },
+  "objects_updated_at": "2026-12-25T22:31:28+00:00",
+  "product_id": "global-streetscapes",
+  "disabled": false,
+  "data_mode": null,
+  "featured": 0,
+  "created_at": "2026-12-25T21:52:30.270Z",
+  "updated_at": "2026-12-25T21:52:30.270Z",
+  "total_bytes": 4360194906,
   "ext_bytes": {
     "parquet": 4133263762,
     "pmtiles": 222921216,
@@ -35,11 +1765,18 @@
     "md": 830806,
     "png": 183751
   },
-  "store_format": null,
-  "_state": "seed",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:30+00:00"
+  "readme": "## README.md\n# Global Streetscapes (NUS Urban Analytics Lab)\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-streetscapes/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/global-streetscapes) \u00b7 [Report a problem](https://github.com/portolan-mirrors/global-streetscapes/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/global-streetscapes)\n\nA Portolan mirror of [Global Streetscapes](https://ual.sg/project/global-streetscapes/), by the [Urban Analytics Lab](https://ual.sg/) of the National University of Singapore: 10,004,551 crowdsourced street-level images from Mapillary and KartaView in 688 cities, each described by the publisher's attribute tables. Here the tables are joined into one GeoParquet per city, with point geometry and map tiles. The images themselves stay on their platforms.\n\n| Collection | Id | Images | Cities |\n|---|---|---|---|\n| [Global Streetscapes: 10 million street-level images in 688 cities, by city](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-streetscapes/streetscapes/collection.json) ([README](streetscapes/README.md)) | `streetscapes` | 10,004,551 | 688 |\n\nStart with the [agent guide](AGENTS.md).\n\n## License\n\n[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as the publisher released the dataset. Attribute it to the Urban Analytics Lab, NUS, and cite [Hou et al. 2024](https://doi.org/10.1016/j.isprsjprs.2024.06.023); the publisher also asks you to mention Mapillary and KartaView. Share-alike: what you derive from these tables is CC BY-SA 4.0 as well.\n\n## How this mirror stays current\n\nA [weekly workflow](https://github.com/portolan-mirrors/global-streetscapes/blob/main/.github/workflows/sync.yml) asks the Hugging Face API for the dataset's current revision and the hashes of the files this mirror reads. When nothing changed, it stops. When a file changed, it opens an issue in the [source repository](https://github.com/portolan-mirrors/global-streetscapes) for a maintainer rebuild, because a rebuild joins 12 GB of tables, more than a CI runner holds. See the [repository README](https://github.com/portolan-mirrors/global-streetscapes#how-this-mirror-stays-current).\n\n## Provenance\n\nSource: the [Global Streetscapes dataset on Hugging Face](https://huggingface.co/datasets/NUS-UAL/global-streetscapes), revision `7bd2e7697a3cb5f74ff05bd718babdb927f8b60d`. See the [collection README](streetscapes/README.md#provenance).\n",
+  "_review": [
+    "providers: role [producer] for 'Mapillary' is an AI guess \u2014 Assumed producer as a source platform of the crowdsourced images and their capture metadata.. Verify before flipping to _state: reviewed.",
+    "providers: role [producer] for 'KartaView' is an AI guess \u2014 Assumed producer as a source platform of the crowdsourced images and their capture metadata.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor] for 'Portolan Mirrors' is an AI guess \u2014 Assumed processor because the mirror joins the publisher's tables into per-city GeoParquet and map tiles.. Verify before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-02T09:07:06+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
