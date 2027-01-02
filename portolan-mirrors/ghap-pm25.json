@@ -1,16 +1,177 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "ghap-pm25",
-  "title": "GlobalHighPM2.5 (GHAP) 1 km PM2.5 (Portolan mirror)",
-  "description": "A Portolan catalog of GlobalHighPM2.5, the PM2.5 product of Wei et al.'s GlobalHighAirPollutants (GHAP) series (Nature Communications 2023): gap-free ground-level fine particulate matter over all land at 0.01 degree (about 1 km), yearly and monthly means from 2000. Each NetCDF from Zenodo (record 21975240 and its per-year records, CC BY 4.0) is converted losslessly to a cloud-optimized GeoTIFF, with a full-resolution picture in the WHO 2021 air quality guideline classes, STAC metadata, item indexes, styles and agent guides. Synced weekly from Zenodo. Contact: nissim@radiant.earth.",
-  "keywords": [],
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/ghap-pm25",
+  "title": "GlobalHighPM2.5 (GHAP): 1 km ground-level PM2.5 over global land",
+  "description": "GlobalHighPM2.5 (GHAP) is a gap-free estimate of ground-level fine particulate matter (PM2.5) at about 1 km resolution over global land except Antarctica, with annual and monthly means for 2000\u20132022. It was produced by fusing ground measurements, satellite remote sensing, atmospheric reanalysis and model simulations with machine learning, and is mirrored here as cloud-optimized GeoTIFFs converted from the original NetCDF files.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "air-quality",
+    "environmental-monitoring",
+    "particulate-matter",
+    "remote-sensing",
+    "machine-learning",
+    "time-series",
+    "global-coverage",
+    "cloud-optimized-geotiff"
+  ],
+  "providers": [
+    {
+      "name": "Jing Wei et al. (GlobalHighAirPollutants, Peking University)",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan (portolan-mirrors)",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/ghap-pm25"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2000-01-01T00:00:00Z",
+          "2022-12-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "pm25-monthly": {
+      "href": "https://data.source.coop/portolan-mirrors/ghap-pm25/pm25-monthly/",
+      "type": "image/tiff; application=geotiff",
+      "title": "pm25-monthly/ (554 \u00d7 .tif)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -180.0,
+        -90.0,
+        180.0,
+        90.0
+      ]
+    },
+    "pm25-yearly": {
+      "href": "https://data.source.coop/portolan-mirrors/ghap-pm25/pm25-yearly/",
+      "type": "image/tiff; application=geotiff",
+      "title": "pm25-yearly/ (48 \u00d7 .tif)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -180.0,
+        -90.0,
+        180.0,
+        90.0
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/ghap-pm25/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/ghap-pm25",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "via",
+      "href": "https://zenodo.org/records/21975240",
+      "type": "text/html",
+      "title": "Zenodo record 21975240: GlobalHighPM2.5 (yearly files and links to each year's record)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10724144/",
+      "type": "text/html",
+      "title": "Wei et al. (2023), Nature Communications 14, 8349, doi:10.1038/s41467-023-43862-3 (PubMed Central copy)"
+    },
+    {
+      "rel": "related",
+      "href": "https://weijing-rs.github.io/product.html",
+      "type": "text/html",
+      "title": "The GHAP products page (all pollutants)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ghap-pm25/catalog.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/ghap-pm25",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/ghap-pm25/issues",
+      "type": "text/html",
+      "title": "Report a problem with this mirror"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/ghap-pm25",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Catalog icon (the eight concentration-band colours; not a publisher logo)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.1038/s41467-023-43862-3"
+    }
+  ],
   "created_at": "2026-12-25T22:22:58.733Z",
-  "updated_at": "2026-12-25T22:22:58.733Z",
   "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -18,16 +179,9 @@
       "prefix": "portolan-mirrors/ghap-pm25/"
     }
   },
-  "object_count": 999,
-  "objects_updated_at": "2026-12-26T03:33:18+00:00",
+  "product_id": "ghap-pm25",
   "total_bytes": 41875840758,
-  "exts": {
-    "tif": 602,
-    "json": 334,
-    "md": 58,
-    "png": 3,
-    "parquet": 2
-  },
+  "account_id": "portolan-mirrors",
   "ext_bytes": {
     "tif": 41872580333,
     "json": 2643205,
@@ -35,11 +189,31 @@
     "parquet": 142811,
     "md": 124490
   },
-  "store_format": null,
-  "_state": "seed",
+  "updated_at": "2026-12-25T22:22:58.733Z",
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:27+00:00"
+  "exts": {
+    "tif": 602,
+    "json": 334,
+    "md": 58,
+    "png": 3,
+    "parquet": 2
+  },
+  "disabled": false,
+  "object_count": 999,
+  "objects_updated_at": "2026-12-26T03:33:18+00:00",
+  "data_mode": null,
+  "featured": 0,
+  "readme": "## README.md\n# GlobalHighPM2.5 (GHAP): 1 km ground-level PM2.5 over global land\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ghap-pm25/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/ghap-pm25) \u00b7 [Report a problem](https://github.com/portolan-mirrors/ghap-pm25/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/ghap-pm25)\n\nGlobalHighPM2.5 estimates fine particulate matter (PM2.5) at ground level everywhere on land except Antarctica, with no gaps from clouds or missing monitors, by fusing ground measurements, satellite remote sensing, atmospheric reanalysis and model simulations with machine learning ([Zenodo record](https://zenodo.org/records/21975240); [Wei et al. 2023, Nature Communications](https://pmc.ncbi.nlm.nih.gov/articles/PMC10724144/)). Jing Wei at Peking University leads the GHAP series, which also covers other pollutants ([product page](https://weijing-rs.github.io/product.html)); this catalog holds PM2.5 only, with collection ids prefixed `pm25-` so other pollutants can sit beside them.\n\n## Collections\n\n| Collection | Items | Period | Docs |\n|---|---|---|---|\n| [GlobalHighPM2.5 annual mean PM2.5, 1 km (yearly)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ghap-pm25/pm25-yearly/collection.json) | 23 | 2000 to 2022 | [README](pm25-yearly/README.md) \u00b7 [AGENTS.md](pm25-yearly/AGENTS.md) |\n| [GlobalHighPM2.5 monthly mean PM2.5, 1 km (monthly)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ghap-pm25/pm25-monthly/collection.json) | 276 | January 2000 to December 2022 | [README](pm25-monthly/README.md) \u00b7 [AGENTS.md](pm25-monthly/AGENTS.md) |\n\nEach item carries the 1 km PM2.5 COG (`data`), a full-resolution picture in concentration bands (`who-class`) and a link to the upstream NetCDF (`source`). Read the [agent guide](AGENTS.md) before scripting reads.\n\n## What is not mirrored\n\nThe daily grids: the per-year Zenodo records hold 276 monthly zip archives of daily NetCDF, 897 GB compressed, which is past this mirror's size limit for a copy without approval. They stay on Zenodo, linked from each year's record.\n\n## Accuracy\n\nThe upstream cross-validation figures, and the limitations that go with them, are in each collection's README: [yearly](pm25-yearly/README.md#accuracy) and [monthly](pm25-monthly/README.md#accuracy).\n\n## Licence and citation\n\nCC BY 4.0, as each Zenodo record states. Cite: Wei, J., Li, Z., Lyapustin, A., et al. (2023) [First close insight into global daily gapless 1 km PM2.5 pollution, variability, and health impact](https://pmc.ncbi.nlm.nih.gov/articles/PMC10724144/). Nature Communications 14, 8349, doi:10.1038/s41467-023-43862-3.\n\n## Provenance\n\nConverted from Zenodo record 21975240 (yearly files) and the per-year records it links to (monthly files), each at its newest version, by the tools in the [source repository](https://github.com/portolan-mirrors/ghap-pm25). A scheduled job checks Zenodo weekly and publishes new or changed files.\n",
+  "_review": [
+    "providers: role [producer, licensor] for 'Jing Wei et al. (GlobalHighAirPollutants, Peking University)' is an AI guess \u2014 The README names Jing Wei at Peking University as series lead; the licensor role is assumed from authorship and the CC BY 4.0 Zenodo record.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor] for 'Portolan (portolan-mirrors)' is an AI guess \u2014 The README describes conversion by tools in the portolan-mirrors source repository; the organization name and processor role are inferred from that.. Verify before flipping to _state: reviewed.",
+    "extent.temporal: None (probe sample) widened to ['2000-01-01T00:00:00Z', '2022-12-01T00:00:00Z'] using README-stated coverage ['2000-01', '2022-12']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-02T09:08:32+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
