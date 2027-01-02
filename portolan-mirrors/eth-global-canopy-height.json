@@ -1,16 +1,139 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "eth-global-canopy-height",
-  "title": "ETH Global Canopy Height 2020, 10 m (Portolan catalog)",
-  "description": "Cloud-native Portolan catalog of the ETH Global Canopy Height 2020 map (Lang et al. 2023): canopy top height at 10 m and its predictive standard deviation, one STAC item per 3 x 3 degree tile (2,651), with a stac-geoparquet item index and two global overview COGs. Items link the Boettiger Lab's byte-for-byte, CORS-enabled copy of the producer's COG tiles on the NRP S3 endpoint; no tile is copied here. Data: EcoVision Lab, ETH Zurich, doi:10.3929/ethz-b-000609802, CC BY 4.0. Contact: nissim@radiant.earth. Source: https://github.com/portolan-mirrors/eth-global-canopy-height",
-  "keywords": [],
-  "created_at": "2026-12-25T23:08:17.605Z",
-  "updated_at": "2026-12-25T23:08:17.605Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/eth-global-canopy-height",
+  "title": "ETH Global Canopy Height 2020",
+  "description": "A global map of canopy top height at 10 m resolution for the year 2020, with a per-pixel predictive standard deviation, produced by the EcoVision Lab at ETH Zurich from Sentinel-2 imagery and GEDI lidar. It is cataloged as 2,651 tiles of 3 x 3 degrees, each with height and standard deviation cloud-optimized GeoTIFFs, plus an item index and global overviews.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "forest",
+    "land-cover",
+    "canopy-height",
+    "remote-sensing",
+    "sentinel-2",
+    "satellite-imagery",
+    "lidar",
+    "cloud-optimized-geotiff",
+    "global-coverage"
+  ],
+  "providers": [
+    {
+      "name": "EcoVision Lab, ETH Zurich",
+      "roles": [
+        "producer",
+        "licensor",
+        "host"
+      ]
+    },
+    {
+      "name": "Boettiger Lab",
+      "roles": [
+        "host"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/eth-global-canopy-height"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -60.0003594,
+          180.0,
+          84.0002531
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2020-01-01T00:00:00Z",
+          "2020-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/eth-global-canopy-height/",
+      "type": "image/tiff; application=geotiff",
+      "title": "Dataset files (3 x .tif)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/eth-global-canopy-height/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/eth-global-canopy-height",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Catalog icon (a canopy profile in the legend's colours)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/eth-global-canopy-height/catalog.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/eth-global-canopy-height",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/eth-global-canopy-height/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/eth-global-canopy-height",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.3929/ethz-b-000609802"
+    }
+  ],
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -18,9 +141,15 @@
       "prefix": "portolan-mirrors/eth-global-canopy-height/"
     }
   },
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
+  },
   "object_count": 3530,
-  "objects_updated_at": "2026-12-26T00:31:05+00:00",
-  "total_bytes": 2704542394,
+  "account_id": "portolan-mirrors",
+  "featured": 0,
+  "updated_at": "2026-12-25T23:08:17.605Z",
+  "visibility": "public",
   "exts": {
     "json": 2944,
     "md": 578,
@@ -29,6 +158,9 @@
     "txt": 2,
     "parquet": 1
   },
+  "created_at": "2026-12-25T23:08:17.605Z",
+  "objects_updated_at": "2026-12-26T00:31:05+00:00",
+  "product_id": "eth-global-canopy-height",
   "ext_bytes": {
     "tif": 2661653847,
     "json": 41317643,
@@ -37,11 +169,18 @@
     "md": 362481,
     "txt": 3219
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "cataloged_at": "2026-12-28T10:55:24+00:00"
+  "total_bytes": 2704542394,
+  "disabled": false,
+  "data_mode": null,
+  "readme": "## README.md\n# ETH Global Canopy Height 2020\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/eth-global-canopy-height/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/eth-global-canopy-height) \u00b7 [Report a problem](https://github.com/portolan-mirrors/eth-global-canopy-height/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/eth-global-canopy-height)\n\nA Portolan catalog of the [ETH Global Canopy Height 2020](https://langnico.github.io/globalcanopyheight/) map: canopy top height at 10 m for the land surface, made by the EcoVision Lab at ETH Zurich from Sentinel-2 images and GEDI lidar, with a per-pixel predictive standard deviation. One collection of 2,651 items, one per 3 x 3 degree tile, each with a height and a standard deviation cloud-optimized GeoTIFF that browsers can read. \n\n| Collection | Items | Height tiles | Standard deviation tiles |\n|---|---:|---:|---:|\n| [canopy-height-2020](canopy-height-2020/README.md) | 2,651 | 375.7 GB | 317.2 GB |\n\n## Where the bytes are\n\nThe producer publishes the tiles on an ETH Zurich [libdrive share](https://libdrive.ethz.ch/index.php/s/cO8or7iOe5dT2Rt), linked from the dataset record [10.3929/ethz-b-000609802](https://doi.org/10.3929/ethz-b-000609802). That share answers range requests but sends no CORS headers, so a browser cannot read it. The items link instead the [Boettiger Lab](https://github.com/boettiger-lab/data-workflows)'s copy of the same files on the National Research Platform's S3 endpoint (`https://s3-west.nrp-nautilus.io/public-land-cover/`), which sends CORS headers and answers range requests. This catalog does not copy the tiles again. On every sync, `tools/upstream.py` checks that the copy holds every file of the share at the same size, and `tools/verify_sample.py` hashed a sample of tiles from both hosts (see the [collection README](canopy-height-2020/README.md)).\n\nThis catalog hosts the metadata, the item index, three overview COGs, the styles and the thumbnail on Source Cooperative.\n\n## License and citation\n\nThe producer's LICENSE.txt: \"The ETH Global Canopy Height 2020 product is provided free of charge, without restriction of use. For the full license information see the Creative Commons Attribution 4.0 International License\". It asks that \"Publications, models and data products that make use of these datasets must include proper acknowledgement, including citing the datasets and the journal article\".\n\n- Article: Lang, N., Jetz, W., Schindler, K., & Wegner, J. D. (2023). A high-resolution canopy height model of the Earth. Nature Ecology & Evolution, 7(11), 1778-1789. [10.1038/s41559-023-02206-6](https://doi.org/10.1038/s41559-023-02206-6)\n- Data: Lang, N., Schindler, K., & Wegner, J. D. (2022). ETH_GlobalCanopyHeight_10m_2020_version1. ETH Zurich. [10.3929/ethz-b-000609802](https://doi.org/10.3929/ethz-b-000609802)\n\n## Maintainer\n\nPortolan Mirrors, nissim@radiant.earth. The tools that build this catalog are in [portolan-mirrors/eth-global-canopy-height](https://github.com/portolan-mirrors/eth-global-canopy-height).\n",
+  "_review": [
+    "providers: role [producer, licensor, host] for 'EcoVision Lab, ETH Zurich' is an AI guess \u2014 Producer is stated; licensor is assumed from the producer's LICENSE.txt, and host from the producer publishing the tiles on an ETH Zurich share.. Verify before flipping to _state: reviewed.",
+    "providers: role [host] for 'Boettiger Lab' is an AI guess \u2014 The README says the items link to this lab's copy of the files on the National Research Platform; the host role is inferred from that.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor] for 'Portolan Mirrors' is an AI guess \u2014 Listed as maintainer of the catalog; processor is assumed because it builds the metadata, item index and overviews.. Verify before flipping to _state: reviewed.",
+    "extent.temporal: None (probe sample) widened to ['2020-01-01T00:00:00Z', '2020-01-01T00:00:00Z'] using README-stated coverage ['2020', '2020']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-02T09:07:52+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
