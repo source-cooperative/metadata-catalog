@@ -1,16 +1,161 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "io-lulc-annual",
-  "title": "Impact Observatory 10 m Annual Land Use Land Cover (Portolan mirror)",
-  "description": "Cloud-native Portolan catalog of Impact Observatory's global 10 m annual land use and land cover maps (with Esri and Microsoft), 2017 onward and synced weekly: one STAC item per tile and year linking the COGs in place in the public AWS bucket s3://io-10m-annual-lulc, with a stac-geoparquet item index, one global overview COG per year, styles and the class legend. No 10 m data is copied. Data CC BY 4.0, Impact Observatory and Esri. Contact: nissim@radiant.earth. Source: https://github.com/portolan-mirrors/io-lulc-annual",
-  "keywords": [],
-  "created_at": "2026-12-24T22:07:59.419Z",
-  "updated_at": "2026-12-24T22:07:59.419Z",
-  "visibility": "public",
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/io-lulc-annual",
+  "title": "Impact Observatory 10 m Annual Land Use Land Cover",
+  "description": "Global 10 m land use and land cover maps in nine classes, one per year from 2017, made by Impact Observatory with Esri and Microsoft from Sentinel-2 imagery. This Portolan mirror catalogs the source Cloud-Optimized GeoTIFFs in Impact Observatory's public AWS bucket with per-tile STAC items, a stac-geoparquet index, yearly global overviews and styles, without copying the 10 m data.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "land-use",
+    "land-cover",
+    "sentinel-2",
+    "satellite-imagery",
+    "global-coverage",
+    "time-series",
+    "cloud-optimized-geotiff",
+    "remote-sensing"
+  ],
+  "providers": [
+    {
+      "name": "Impact Observatory",
+      "roles": [
+        "producer",
+        "licensor",
+        "host"
+      ]
+    },
+    {
+      "name": "Esri",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Microsoft",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/io-lulc-annual"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -85.0511288,
+          180.0,
+          85.0511288
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/io-lulc-annual/",
+      "type": "image/tiff; application=geotiff",
+      "title": "Dataset files (9 x .tif)",
+      "roles": [
+        "data"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/io-lulc-annual/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/io-lulc-annual",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/logo.png",
+      "type": "image/png",
+      "title": "Impact Observatory"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/io-lulc-annual/catalog.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/io-lulc-annual",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/io-lulc-annual/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/io-lulc-annual",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    }
+  ],
+  "ext_bytes": {
+    "tif": 282919873,
+    "json": 49569700,
+    "parquet": 1599882,
+    "md": 1277647,
+    "png": 151134
+  },
+  "total_bytes": 335518236,
   "disabled": false,
+  "updated_at": "2026-12-24T22:07:59.419Z",
+  "exts": {
+    "json": 7207,
+    "md": 1102,
+    "tif": 9,
+    "parquet": 3,
+    "png": 2
+  },
   "featured": 0,
-  "data_mode": null,
+  "created_at": "2026-12-24T22:07:59.419Z",
+  "account_id": "portolan-mirrors",
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -20,26 +165,22 @@
   },
   "object_count": 8323,
   "objects_updated_at": "2026-12-24T22:28:38+00:00",
-  "total_bytes": 335518236,
-  "exts": {
-    "json": 7207,
-    "md": 1102,
-    "tif": 9,
-    "parquet": 3,
-    "png": 2
-  },
-  "ext_bytes": {
-    "tif": 282919873,
-    "json": 49569700,
-    "parquet": 1599882,
-    "md": 1277647,
-    "png": 151134
-  },
-  "store_format": null,
-  "_state": "seed",
+  "product_id": "io-lulc-annual",
+  "visibility": "public",
+  "data_mode": null,
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:36+00:00"
+  "readme": "## README.md\n# Impact Observatory 10 m Annual Land Use Land Cover\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/io-lulc-annual/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/io-lulc-annual) \u00b7 [Report a problem](https://github.com/portolan-mirrors/io-lulc-annual/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/io-lulc-annual)\n\nA Portolan mirror of the global 10 m land use and land cover maps that\n[Impact Observatory](https://www.impactobservatory.com/global_maps) makes with\nEsri and Microsoft from Sentinel-2 imagery: one map per year from 2017, in nine\nclasses. The maps are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).\n\nThe 10 m COGs stay in Impact Observatory's public `io-10m-annual-lulc` bucket on\nAWS. This catalog adds what the bucket lacks: one STAC item per tile and year\nwith its size and sha256, a stac-geoparquet index of all items, a global\noverview COG per year, styles in the publisher's colors, and documentation. A\nscheduled job adds a new year when Impact Observatory publishes one.\n\nRead the [agent guide](AGENTS.md) before querying.\n\n## Contents\n\n| Collection | What it holds | Docs |\n|---|---|---|\n| [10 m Annual Land Use Land Cover (9-class)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/io-lulc-annual/io-lulc-annual/collection.json) | One item per tile and year, grouped by year and UTM zone, with the item index and the yearly overviews | [README](io-lulc-annual/README.md) \u00b7 [AGENTS](io-lulc-annual/AGENTS.md) |\n\n## Maintainer\n\nThis mirror is maintained by Portolan Mirrors (nissim@radiant.earth). Report a\nproblem with the mirror in the\n[issue tracker](https://github.com/portolan-mirrors/io-lulc-annual/issues). For\nquestions about the data itself, contact Impact Observatory at\nhello@impactobservatory.com.\n",
+  "_review": [
+    "providers: role [producer, licensor, host] for 'Impact Observatory' is an AI guess \u2014 Producer and host of the source bucket are stated; licensor is assumed from the CC BY 4.0 attribution.. Verify before flipping to _state: reviewed.",
+    "providers: role [producer, licensor] for 'Esri' is an AI guess \u2014 The README says the maps are made with Esri; licensor is assumed from the 'CC BY 4.0, Impact Observatory and Esri' attribution in the API description.. Verify before flipping to _state: reviewed.",
+    "providers: role [producer] for 'Microsoft' is an AI guess \u2014 The README says the maps are made with Microsoft; its exact role is not specified, so producer is assumed.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor] for 'Portolan Mirrors' is an AI guess \u2014 Listed as mirror maintainer; processor is assumed because the mirror adds STAC items, an index, overviews and styles.. Verify before flipping to _state: reviewed."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-02T09:09:53+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
