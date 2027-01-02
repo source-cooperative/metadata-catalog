@@ -1,33 +1,199 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "noaa-digital-coast-lidar",
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/noaa-digital-coast-lidar",
   "title": "NOAA Digital Coast coastal lidar point clouds (COPC)",
-  "description": "Portolan catalog of the NOAA Office for Coastal Management coastal lidar point clouds, linked in place as COPC in NOAA's public bucket on the Registry of Open Data on AWS: dataset and tile indexes as GeoParquet, STAC items, footprint maps and docs. Mirror maintained by Portolan; contact nissim@radiant.earth.",
-  "keywords": [],
-  "created_at": "2026-12-25T15:20:04.236Z",
-  "updated_at": "2026-12-25T15:20:04.236Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
-  "data_mode": null,
-  "mirrors": {
-    "aws-opendata-us-west-2": {
-      "connection_id": "aws-opendata-us-west-2",
-      "is_primary": true,
-      "prefix": "portolan-mirrors/noaa-digital-coast-lidar/"
+  "description": "Coastal lidar point clouds collected and gathered by the NOAA Office for Coastal Management, cataloged as Cloud-Optimized Point Cloud (COPC) tiles linked in place in NOAA's public AWS bucket, with GeoParquet dataset and tile indexes, STAC items and footprint maps. As listed, it covers 1,131 datasets and 2,280,627 tiles (134.63 TB, about 21.9 trillion points), with start years from 1996 to 2025.",
+  "license": "other",
+  "keywords": [
+    "lidar",
+    "remote-sensing",
+    "point-clouds",
+    "elevation",
+    "topography",
+    "noaa",
+    "meteorology",
+    "coastal",
+    "geoparquet"
+  ],
+  "providers": [
+    {
+      "name": "NOAA Office for Coastal Management",
+      "roles": [
+        "producer",
+        "licensor",
+        "host"
+      ]
+    },
+    {
+      "name": "Portolan",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/noaa-digital-coast-lidar"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -178.3493178,
+          -14.5723698,
+          145.8756508,
+          71.3908642
+        ],
+        [
+          -168.1645467,
+          13.2294712,
+          145.8308156,
+          70.1668009
+        ],
+        [
+          -178.3493178,
+          -14.5640024,
+          145.8362406,
+          71.3908642
+        ],
+        [
+          -171.7915396,
+          -14.5723698,
+          145.8756508,
+          71.3876488
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1996-01-01T00:00:00Z",
+          "2025-01-01T00:00:00Z"
+        ]
+      ]
     }
   },
-  "object_count": 3621,
-  "objects_updated_at": "2026-12-26T03:15:17+00:00",
-  "total_bytes": 4583717326,
-  "exts": {
-    "json": 1593,
-    "parquet": 1165,
-    "md": 800,
-    "png": 32,
-    "pmtiles": 31
+  "assets": {
+    "2000s": {
+      "href": "https://data.source.coop/portolan-mirrors/noaa-digital-coast-lidar/2000s/",
+      "type": "application/octet-stream",
+      "title": "2000s/ (10 \u00d7 .pmtiles)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -168.1645467,
+        13.2294712,
+        145.8308156,
+        70.1668009
+      ]
+    },
+    "2010s": {
+      "href": "https://data.source.coop/portolan-mirrors/noaa-digital-coast-lidar/2010s/",
+      "type": "application/octet-stream",
+      "title": "2010s/ (10 \u00d7 .pmtiles)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -178.3493178,
+        -14.5640024,
+        145.8362406,
+        71.3908642
+      ]
+    },
+    "2020s": {
+      "href": "https://data.source.coop/portolan-mirrors/noaa-digital-coast-lidar/2020s/",
+      "type": "application/octet-stream",
+      "title": "2020s/ (6 \u00d7 .pmtiles)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -171.7915396,
+        -14.5723698,
+        145.8756508,
+        71.3876488
+      ]
+    }
   },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/noaa-digital-coast-lidar/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/noaa-digital-coast-lidar",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Coastal lidar catalog icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://registry.opendata.aws/noaa-coastal-lidar/",
+      "type": "text/html",
+      "title": "NOAA Open Data Dissemination terms (Registry of Open Data on AWS)"
+    },
+    {
+      "rel": "via",
+      "href": "https://coast.noaa.gov/digitalcoast/data/coastallidar.html",
+      "type": "text/html",
+      "title": "Coastal lidar on NOAA Digital Coast"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/stac/catalog.json",
+      "type": "application/json",
+      "title": "NOAA's STAC catalog of the COPC datasets"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/noaa-digital-coast-lidar/catalog.json",
+      "type": "text/html",
+      "title": "Open this catalog in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/noaa-digital-coast-lidar",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/noaa-digital-coast-lidar/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/noaa-digital-coast-lidar",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
   "ext_bytes": {
     "pmtiles": 2291975335,
     "parquet": 1832181031,
@@ -35,11 +201,42 @@
     "png": 5641556,
     "md": 1188280
   },
-  "store_format": null,
-  "_state": "seed",
+  "disabled": false,
+  "product_id": "noaa-digital-coast-lidar",
+  "visibility": "public",
+  "total_bytes": 4583717326,
+  "account_id": "portolan-mirrors",
+  "updated_at": "2026-12-25T15:20:04.236Z",
+  "objects_updated_at": "2026-12-26T03:15:17+00:00",
+  "exts": {
+    "json": 1593,
+    "parquet": 1165,
+    "md": 800,
+    "png": 32,
+    "pmtiles": 31
+  },
+  "data_mode": null,
+  "featured": 0,
+  "mirrors": {
+    "aws-opendata-us-west-2": {
+      "connection_id": "aws-opendata-us-west-2",
+      "is_primary": true,
+      "prefix": "portolan-mirrors/noaa-digital-coast-lidar/"
+    }
+  },
   "_source": {
     "source_coop_api": true,
     "s3_inventory": true
   },
-  "cataloged_at": "2026-12-28T10:55:41+00:00"
+  "created_at": "2026-12-25T15:20:04.236Z",
+  "object_count": 3621,
+  "readme": "## README.md\n# NOAA Digital Coast coastal lidar point clouds (COPC)\n\n[Open in the data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/noaa-digital-coast-lidar/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/noaa-digital-coast-lidar) \u00b7 [Report a problem](https://github.com/portolan-mirrors/noaa-digital-coast-lidar/issues) \u00b7 [Source Cooperative page](https://source.coop/portolan-mirrors/noaa-digital-coast-lidar)\n\nThe NOAA Office for Coastal Management publishes the coastal lidar it\ncollects and gathers on [Digital Coast](https://coast.noaa.gov/digitalcoast/data/coastallidar.html), and keeps\nthe point clouds in the public bucket `noaa-nos-coastal-lidar-pds` on the\n[Registry of Open Data on AWS](https://registry.opendata.aws/noaa-coastal-lidar/). This catalog links\nevery dataset that NOAA serves as COPC (Cloud-Optimized Point Cloud, LAS 1.4\nwith an octree index) in place: no point data is copied. It adds what a\nreader needs to find tiles without listing four million objects: a dataset\nand tile index as GeoParquet, one STAC item per dataset with its tiles as\nSTAC-GeoParquet, footprint maps, and these docs.\n\n1,131 datasets, 2,280,627 COPC tiles, 134.63 TB, 21,887.0 billion points, as\nlisted on 2026-12-28.\n\n| Decade | Start years | Datasets | COPC tiles | TB | Billion points |\n|---|---|---|---|---|---|\n| [1990s](1990s/catalog.json) | 1996 to 1999 | 16 | 1,100 | 0.01 | 1.6 |\n| [2000s](2000s/catalog.json) | 2000 to 2009 | 326 | 292,949 | 7.38 | 1,318.2 |\n| [2010s](2010s/catalog.json) | 2010 to 2019 | 675 | 1,540,100 | 98.87 | 16,104.4 |\n| [2020s](2020s/catalog.json) | 2020 to 2025 | 114 | 446,478 | 28.36 | 4,462.8 |\n| **All** |  | 1131 | 2,280,627 | 134.63 | 21,887.0 |\n\n<!-- claim check: rows mean the table above is wrong\nWITH t AS (SELECT CAST(year // 10 * 10 AS VARCHAR) || 's' AS decade, count(*) AS n, sum(tile_count) AS tiles FROM 'https://data.source.coop/portolan-mirrors/noaa-digital-coast-lidar/index/datasets.parquet' GROUP BY ALL)\nSELECT * FROM t FULL OUTER JOIN (VALUES ('1990s', 16, 1100), ('2000s', 326, 292949), ('2010s', 675, 1540100), ('2020s', 114, 446478)) AS e(e_decade, e_n, e_tiles)\nON t.decade = e.e_decade WHERE t.n IS DISTINCT FROM e.e_n OR t.tiles IS DISTINCT FROM e.e_tiles;\n-->\n\nThe [index collection](index/collection.json) holds every dataset and\nevery tile in two GeoParquet files. Read the [agent guide](AGENTS.md)\nbefore you query.\n\n## Find tiles and read points\n\nDuckDB over the tile index, from anywhere, with no credentials:\n\n```sql\nSELECT dataset_id, tile_id, href, point_count, points_per_m2\nFROM 'https://data.source.coop/portolan-mirrors/noaa-digital-coast-lidar/index/tiles.parquet'\nWHERE bbox.xmin < -85.305 AND bbox.xmax > -85.325\n  AND bbox.ymin < 43.115 AND bbox.ymax > 43.095\nORDER BY dataset_id, tile_id\nLIMIT 5;\n```\n\nEach `href` is a COPC file that a COPC reader such as PDAL, or a browser\nviewer such as [viewer.copc.io](https://viewer.copc.io), reads over HTTP\nrange requests. A PDAL pipeline that reads one tile's coarse levels:\n\n```json\n[\n  {\"type\": \"readers.copc\",\n   \"filename\": \"https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/egm08/10190/necker/20210902_550500e_2582000n.copc.laz\",\n   \"resolution\": 2.0},\n  {\"type\": \"filters.stats\", \"dimensions\": \"Classification\", \"count\": \"Classification\"}\n]\n```\n\n`pdal pipeline pipe.json --metadata meta.json` (PDAL 2.10.2) reads the COPC\nhierarchy over HTTP range requests from the root level down to the first\nlevel whose point spacing is 2 m or finer, and no deeper. On this tile, from\ndataset 10190, the root level has a spacing of 3.40 m (the COPC info record's\n`spacing`, also in `index/tile-headers.parquet`) and holds 53,724 points;\nthe root and the next level, at 1.70 m, hold the 550,231 points read, of the\nfile's 4,904,874. `filters.stats` counted the classes `9` (47,488), `40` (231,394), `41` (96,560) and `42` (174,789).\nAdd `\"bounds\": \"([xmin, xmax], [ymin, ymax])\"` in the file's coordinate\nsystem to read a window, and drop `resolution` to read every point.\n\n## Fitness for use\n\nNOAA's [Coastal Topographic Lidar page](https://coast.noaa.gov/digitalcoast/data/coastallidar.html)\ngives the accuracy as \"Varies, generally less than 15 cm RMSEz\", and warns:\n\"Users should not use the data for critical applications without a full\nawareness of their limitations. NOAA reviews these data but does not guarantee\nreported vertical or horizontal accuracies. Survey reports are linked in the\nmetadata where they exist.\" This catalog does not publish accuracy as data:\neach dataset's stated accuracy is in its ISO record (the item's\n`iso-metadata` asset) and in the survey reports its `related` links name.\n\nThe same page lists derived elevation products beside the point clouds, such\nas the Sea Level Rise Viewer DEMs and NCEI's CUDEM tiles: the point clouds are\nthe input for bare-earth elevation models, shoreline and flood mapping. Point\ndensity limits that use. Datasets per decade with a header point density at or\nabove the [USGS 3DEP quality-level](https://www.usgs.gov/3d-elevation-program/topographic-data-quality-levels-qls)\nthresholds (QL2: 2, QL1: 8 per square metre):\n\n| Decade | Datasets | \u2265 2 points/m\u00b2 | \u2265 8 points/m\u00b2 | Share \u2265 2 |\n|---|---|---|---|---|\n| 1990s | 16 | 0 | 0 | 0% |\n| 2000s | 326 | 104 | 25 | 32% |\n| 2010s | 675 | 565 | 292 | 84% |\n| 2020s | 114 | 114 | 94 | 100% |\n\n<!-- claim check: rows mean the table above is wrong\nWITH t AS (SELECT CAST(year // 10 * 10 AS VARCHAR) || 's' AS decade, count(*) AS n, count(*) FILTER (WHERE points_per_m2 >= 2) AS n2, count(*) FILTER (WHERE points_per_m2 >= 8) AS n8 FROM 'https://data.source.coop/portolan-mirrors/noaa-digital-coast-lidar/index/datasets.parquet' GROUP BY ALL)\nSELECT * FROM t FULL OUTER JOIN (VALUES ('1990s', 16, 0, 0), ('2000s', 326, 104, 25), ('2010s', 675, 565, 292), ('2020s', 114, 114, 94)) AS e(e_decade, e_n, e_n2, e_n8)\nON t.decade = e.e_decade WHERE t.n IS DISTINCT FROM e.e_n OR t.n2 IS DISTINCT FROM e.e_n2 OR t.n8 IS DISTINCT FROM e.e_n8;\n-->\n\nHeader density counts every return, so it overstates the pulse density a\nspecification states (see the [agent guide](AGENTS.md)). A dataset below 2\nhere is below QL2 unless its footprint takes in large empty areas, such as\ndeep water in a bathymetric survey. Low-density datasets suit regional\nterrain and shoreline work, not building- or parcel-scale work. Coverage is coastal and uneven:\n56 dataset names mark a storm or other event survey (\"Post-Sandy\",\n\"Hurricane Michael\", \"(Irma)\", \"Post-Flood\" and the like, matched by `docs.is_event_name` in the\nrepository), so storm-hit coasts tend to have repeat surveys while many other\nplaces have one or none. Datasets keep their delivered vertical\ndatum (see the geoid folders in the agent guide): convert to one datum before\ndifferencing two surveys.\n\n<!-- claim check: rows mean the table above is wrong\nWITH t AS (SELECT count(*) FILTER (WHERE regexp_matches(name, '\\b(?:[Pp]ost|[Pp]re)[- ](?:[Hh]urricanes?\\b|[A-Z][a-z]+)|\\b[Hh]urricanes?\\b|\\b[Tt]ropical [Ss]torm\\b|\\(\\s*(?i:sandy|irma|maria|michael|florence|harvey|matthew|katrina|ike|ian|ida|helene|milton|laura|dorian|isaac|irene|gustav|rita|wilma|charley|frances|ivan|jeanne|dennis|sally|zeta|delta|idalia)\\s*\\)')) AS n FROM 'https://data.source.coop/portolan-mirrors/noaa-digital-coast-lidar/index/datasets.parquet')\nSELECT * FROM t FULL OUTER JOIN (VALUES (56)) AS e(e_n)\nON true WHERE t.n IS DISTINCT FROM e.e_n;\n-->\n\n## The browser and COPC\n\nThe [Portolan data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/noaa-digital-coast-lidar/catalog.json) draws the\nfootprints from each collection's PMTiles and the dataset items' footprints.\nEach dataset item has one `sample` COPC asset, which the browser offers to\nopen in an external COPC viewer; it does not draw points in its own map. The\nother tiles of a dataset are rows of its `tiles.parquet`.\n\n## Datasets not included\n\n17 datasets in NOAA's table or bucket have no COPC file, so this\ncatalog leaves them out.\n\n| ID | Name in NOAA's table | Bucket folders | Point files |\n|---|---|---|---|\n| 9165 | 2016 - 2017 NCDEM NCDOT USGS Lidar: NC Statewide Phase IV | geoid12b | none |\n| 9173 | 2016 - 2017 FEMA Lidar: Neches Basin, TX | geoid12b | none |\n| 9201 | 2018 USGS Lidar: Howard County, MD | geoid12b | none |\n| 9231 | 2019 FEMA Lidar: 19 County MI | geoid18 | 16,849 LAZ (333.6 GB) |\n| 9273 | 2018 FEMA Lidar: Region 9, AZ | geoid12b | none |\n| 9342 | 2019 La DOTD Lidar: LA CPRA | geoid18, geoid12b | none |\n| 9343 | 2020 Pierce County Lidar: Pierce County, WA | geoid12b | none |\n| 9345 | 2015 NYSGPO Lidar: Warren, Washington, and Essex Counties, NY | geoid18 | 2,783 LAZ (263.8 GB) |\n| 9382 | 2018 USGS Lidar: Sabine River, LA | geoid12b | none |\n| 9396 | 2019 - 2020 USGS Lidar: Carr Hirz Delta Fires, CA | geoid12b, geoid18 | none |\n| 9397 | 2020 USGS Lidar: South Coastal Maine (QL2) | geoid12b | none |\n| 9435 | 2020 USGS Lidar: South Coastal Maine (QL1) | geoid12b | none |\n| 9436 | 2020 USGS Lidar: Savannah Pee Dee, SC | geoid12b | none |\n| 9444 | 2017 NCDEM NCDOT USGS Lidar: NC Statewide Phase 5 | geoid12b, geoid18 | none |\n| 9451 | 2017 - 2021 USGS Lidar: Southwest GA 22 County | geoid12b | none |\n| 9452 | 2019 USGS Lidar: Eldorado CA | geoid12b | none |\n| 9497 | 2021 USGS Lidar: Thurston County, WA | geoid18 | none |\n\nTwo of them hold plain LAZ, which is not COPC.\n\n## Licence and citation\n\nNOAA states the terms in the dataset's entry in the [Registry of Open Data on AWS](https://registry.opendata.aws/noaa-coastal-lidar/):\n\n> NOAA data disseminated through NODD are open to the public and can be used as desired. NOAA makes data openly available to ensure maximum use of our data, and to spur and encourage exploration and innovation throughout the industry. NOAA requests attribution for the use or dissemination of unaltered NOAA data. However, it is not permissible to state or imply endorsement by or affiliation with NOAA. If you modify NOAA data, you may not state or imply that it is original, unaltered NOAA data.\n\nThe STAC `license` is `other`, with a `license` link to that page: no SPDX identifier states these terms. Many datasets add their own use constraints and a preferred citation in their ISO metadata; the dataset items carry them as `dav:use_constraints` and `dav:cite_as`, quoted from the record. NOAA's per-dataset STAC collections give `CC-BY-1.0` as the licence, which matches neither statement, so this mirror does not repeat it.\n\n## Provenance\n\n- Tiles: a listing of `s3://noaa-nos-coastal-lidar-pds/laz/`, and the\n  header of every `.copc.laz` file in it (an HTTP range request for the\n  first 4 KiB: LAS header, COPC info record, coordinate system WKT).\n- Dataset names, years and agencies: NOAA's dataset table,\n  [`laz/index.html`](https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/index.html).\n- Descriptions, use constraints and citations: each dataset's ISO 19115-2\n  record in the bucket.\n- Classification classes and per-tile STAC items: NOAA's\n  [STAC catalog](https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/stac/catalog.json), where NOAA publishes one for the dataset.\n- Places: Natural Earth 1:10m admin-1 states and provinces.\n\nContact: nissim@radiant.earth. Report a problem with this mirror in the\n[repository's issues](https://github.com/portolan-mirrors/noaa-digital-coast-lidar/issues). NOAA's own contact for the data\nis in each ISO record.\n",
+  "_review": [
+    "license: Custom NOAA Open Data Dissemination (NODD) terms, stated at https://registry.opendata.aws/noaa-coastal-lidar/: open to the public and usable as desired, attribution requested, no implied NOAA endorsement, and modified data must not be presented as original. Many datasets add their own use constraints in their ISO metadata.",
+    "extent.temporal: None (probe sample) widened to ['1996-01-01T00:00:00Z', '2025-01-01T00:00:00Z'] using README-stated coverage ['1996', '2025']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-02T09:10:17+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
