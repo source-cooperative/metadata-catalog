@@ -1,15 +1,1157 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "open-buildings-temporal",
-  "title": "Google Open Buildings 2.5D Temporal (Portolan catalog)",
-  "description": "A Portolan catalog of Google Research's Open Buildings 2.5D Temporal Dataset, 2016 to 2023: building presence, height and fractional counts. It links the 4.97 million GeoTIFFs in Google's bucket in place and adds STAC-GeoParquet tile indexes and overview COGs. CC BY 4.0 (ODbL 1.0 also offered by Google). Contact: nissim@radiant.earth",
-  "keywords": [],
-  "created_at": "2026-12-25T01:20:37.040Z",
-  "updated_at": "2026-12-25T01:20:37.040Z",
-  "visibility": "public",
-  "disabled": false,
-  "featured": 0,
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "portolan-mirrors/open-buildings-temporal",
+  "title": "Google Open Buildings 2.5D Temporal",
+  "description": "Annual 2016\u20132023 rasters of building presence, building height and fractional building counts across Africa, South and South-East Asia, Latin America and the Caribbean, inferred by Google Research from Sentinel-2 imagery (0.5 m pixels, about 4 m effective resolution). This Portolan catalog links Google's GeoTIFFs in place and adds STAC-GeoParquet tile indexes, overview COGs and STAC metadata.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "building-footprints",
+    "building-height",
+    "built-up-area",
+    "urbanization",
+    "global-south",
+    "sentinel-2",
+    "satellite-imagery",
+    "open-buildings",
+    "google",
+    "time-series",
+    "remote-sensing",
+    "cloud-optimized-geotiff",
+    "geoparquet"
+  ],
+  "providers": [
+    {
+      "name": "Google Research",
+      "roles": [
+        "producer",
+        "licensor",
+        "host"
+      ]
+    },
+    {
+      "name": "European Space Agency",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/open-buildings-temporal"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -118.772,
+          -56.815,
+          141.535,
+          37.973
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2016-01-01T00:00:00Z",
+          "2023-12-27T08:00:00Z"
+        ],
+        [
+          "2016-01-02T08:00:00Z",
+          "2016-12-27T08:00:00Z"
+        ],
+        [
+          "2017-01-01T08:00:00Z",
+          "2017-12-27T08:00:00Z"
+        ],
+        [
+          "2018-01-01T08:00:00Z",
+          "2018-12-27T08:00:00Z"
+        ],
+        [
+          "2019-01-01T08:00:00Z",
+          "2019-12-27T08:00:00Z"
+        ],
+        [
+          "2020-01-02T08:00:00Z",
+          "2020-12-27T08:00:00Z"
+        ],
+        [
+          "2021-01-01T08:00:00Z",
+          "2021-12-27T08:00:00Z"
+        ],
+        [
+          "2022-01-01T08:00:00Z",
+          "2022-12-27T08:00:00Z"
+        ],
+        [
+          "2023-01-01T08:00:00Z",
+          "2023-12-27T08:00:00Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "item_count": 54566
+  },
+  "assets": {
+    "open-buildings-temporal-2016/index": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2016/index/s2_cell=01/",
+      "type": "application/x-parquet",
+      "title": "open-buildings-temporal-2016/index",
+      "roles": [
+        "data"
+      ],
+      "description": "11 files sampled for this table"
+    },
+    "open-buildings-temporal-2016": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2016/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Footprint geometry (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32723\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32724\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32728\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32729\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32730\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32725\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32626\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32627\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32628\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32629\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32630\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32631\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32632\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32633\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32634\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32635\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32636\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32637\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32638\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32734\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32735\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32736\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32737\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32738\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32732\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32733\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32739\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32740\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32741\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32742\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32743\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32749\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32750\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32751\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32752\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32753\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32747\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32748\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32646\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32647\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32648\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32649\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32650\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32651\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32652\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32653\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32642\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32643\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32644\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32645\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32639\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32641\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32754\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32611\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32612\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32613\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32614\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32615\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32616\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32617\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32618\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32619\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32620\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32621\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32622\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32623\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32716\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32717\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32718\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32719\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32720\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32721\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32722\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32712\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32715\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obt:s2_cell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] S2 cell identifier"
+        },
+        {
+          "name": "obt:proj_codes",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "obt:upstream_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 45,
+      "bbox": [
+        -118.772,
+        -56.594,
+        141.535,
+        37.973
+      ],
+      "item_count": 47411
+    },
+    "open-buildings-temporal-2017/index": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2017/index/s2_cell=01/",
+      "type": "application/x-parquet",
+      "title": "open-buildings-temporal-2017/index",
+      "roles": [
+        "data"
+      ],
+      "description": "11 files sampled for this table"
+    },
+    "open-buildings-temporal-2017": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2017/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Footprint geometry (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32723\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32724\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32728\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32729\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32730\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32725\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32626\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32627\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32628\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32629\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32630\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32631\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32632\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32633\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32634\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32635\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32636\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32637\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32638\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32734\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32735\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32736\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32737\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32738\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32732\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32733\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32739\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32740\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32741\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32742\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32743\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32749\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32750\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32751\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32752\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32753\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32747\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32748\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32646\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32647\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32648\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32649\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32650\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32651\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32652\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32653\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32642\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32643\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32644\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32645\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32639\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32641\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32754\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32611\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32612\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32613\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32614\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32615\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32616\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32617\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32618\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32619\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32620\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32621\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32622\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32623\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32716\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32717\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32718\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32719\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32720\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32721\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32722\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32712\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32715\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obt:s2_cell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] S2 cell identifier"
+        },
+        {
+          "name": "obt:proj_codes",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "obt:upstream_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 45,
+      "bbox": [
+        -118.772,
+        -56.594,
+        141.535,
+        37.973
+      ],
+      "item_count": 47435
+    },
+    "open-buildings-temporal-2018/index": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2018/index/s2_cell=01/",
+      "type": "application/x-parquet",
+      "title": "open-buildings-temporal-2018/index",
+      "roles": [
+        "data"
+      ],
+      "description": "11 files sampled for this table"
+    },
+    "open-buildings-temporal-2018": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2018/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Footprint geometry (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32723\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32724\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32728\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32729\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32730\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32725\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32626\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32627\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32628\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32629\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32630\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32631\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32632\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32633\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32634\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32635\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32636\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32637\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32638\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32734\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32735\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32736\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32737\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32738\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32732\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32733\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32739\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32740\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32741\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32742\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32743\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32749\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32750\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32751\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32752\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32753\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32747\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32748\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32646\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32647\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32648\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32649\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32650\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32651\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32652\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32653\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32642\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32643\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32644\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32645\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32639\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32641\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32754\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32611\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32612\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32613\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32614\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32615\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32616\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32617\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32618\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32619\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32620\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32621\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32622\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32623\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32716\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32717\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32718\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32719\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32720\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32721\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32722\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32712\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32715\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obt:s2_cell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] S2 cell identifier"
+        },
+        {
+          "name": "obt:proj_codes",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "obt:upstream_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 45,
+      "bbox": [
+        -118.772,
+        -56.601,
+        141.535,
+        37.973
+      ],
+      "item_count": 53953
+    },
+    "open-buildings-temporal-2019/index": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2019/index/s2_cell=01/",
+      "type": "application/x-parquet",
+      "title": "open-buildings-temporal-2019/index",
+      "roles": [
+        "data"
+      ],
+      "description": "11 files sampled for this table"
+    },
+    "open-buildings-temporal-2019": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2019/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Footprint geometry (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32723\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32724\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32728\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32729\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32730\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32725\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32626\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32627\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32628\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32629\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32630\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32631\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32632\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32633\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32634\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32635\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32636\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32637\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32638\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32734\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32735\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32736\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32737\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32738\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32732\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32733\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32739\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32740\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32741\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32742\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32743\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32749\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32750\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32751\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32752\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32753\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32747\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32748\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32646\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32647\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32648\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32649\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32650\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32651\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32652\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32653\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32642\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32643\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32644\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32645\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32639\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32641\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32754\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32611\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32612\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32613\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32614\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32615\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32616\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32617\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32618\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32619\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32620\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32621\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32622\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32623\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32716\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32717\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32718\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32719\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32720\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32721\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32722\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32712\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32715\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obt:s2_cell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] S2 cell identifier"
+        },
+        {
+          "name": "obt:proj_codes",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "obt:upstream_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 46,
+      "bbox": [
+        -118.772,
+        -56.815,
+        141.535,
+        37.973
+      ],
+      "item_count": 53614
+    },
+    "open-buildings-temporal-2020/index": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2020/index/s2_cell=01/",
+      "type": "application/x-parquet",
+      "title": "open-buildings-temporal-2020/index",
+      "roles": [
+        "data"
+      ],
+      "description": "11 files sampled for this table"
+    },
+    "open-buildings-temporal-2020": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2020/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Footprint geometry (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32723\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32724\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32728\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32729\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32730\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32725\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32626\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32627\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32628\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32629\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32630\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32631\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32632\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32633\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32634\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32635\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32636\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32637\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32638\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32734\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32735\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32736\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32737\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32738\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32732\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32733\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32739\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32740\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32741\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32742\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32743\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32749\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32750\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32751\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32752\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32753\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32747\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32748\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32646\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32647\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32648\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32649\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32650\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32651\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32652\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32653\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32642\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32643\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32644\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32645\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32639\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32641\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32754\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32611\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32612\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32613\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32614\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32615\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32616\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32617\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32618\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32619\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32620\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32621\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32622\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32623\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32716\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32717\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32718\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32719\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32720\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32721\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32722\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32712\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32715\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obt:s2_cell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] S2 cell identifier"
+        },
+        {
+          "name": "obt:proj_codes",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "obt:upstream_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 45,
+      "bbox": [
+        -118.772,
+        -56.815,
+        141.535,
+        37.973
+      ],
+      "item_count": 53474
+    },
+    "open-buildings-temporal-2021/index": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2021/index/s2_cell=01/",
+      "type": "application/x-parquet",
+      "title": "open-buildings-temporal-2021/index",
+      "roles": [
+        "data"
+      ],
+      "description": "11 files sampled for this table"
+    },
+    "open-buildings-temporal-2021": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2021/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Footprint geometry (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32723\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32724\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32728\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32729\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32730\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32725\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32626\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32627\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32628\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32629\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32630\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32631\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32632\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32633\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32634\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32635\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32636\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32637\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32638\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32734\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32735\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32736\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32737\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32738\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32732\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32733\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32739\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32740\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32741\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32742\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32743\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32749\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32750\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32751\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32752\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32753\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32747\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32748\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32646\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32647\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32648\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32649\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32650\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32651\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32652\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32653\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32642\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32643\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32644\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32645\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32639\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32641\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32754\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32611\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32612\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32613\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32614\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32615\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32616\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32617\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32618\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32619\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32620\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32621\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32622\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32623\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32716\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32717\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32718\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32719\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32720\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32721\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32722\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32712\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32715\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obt:s2_cell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] S2 cell identifier"
+        },
+        {
+          "name": "obt:proj_codes",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "obt:upstream_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 45,
+      "bbox": [
+        -118.772,
+        -56.815,
+        141.535,
+        37.973
+      ],
+      "item_count": 53731
+    },
+    "open-buildings-temporal-2022/index": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2022/index/s2_cell=01/",
+      "type": "application/x-parquet",
+      "title": "open-buildings-temporal-2022/index",
+      "roles": [
+        "data"
+      ],
+      "description": "11 files sampled for this table"
+    },
+    "open-buildings-temporal-2022": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2022/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Footprint geometry (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32723\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32724\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32726\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32728\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32729\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32730\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32725\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32626\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32627\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32628\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32629\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32630\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32631\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32632\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32633\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32634\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32635\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32636\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32637\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32638\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32734\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32735\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32736\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32737\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32738\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32731\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32732\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32733\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32739\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32740\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32741\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32742\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32743\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32749\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32750\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32751\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32752\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32753\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32747\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32748\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32646\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32647\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32648\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32649\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32650\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32651\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32652\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32653\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32642\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32643\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32644\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32645\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32639\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32641\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32754\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32611\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32612\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32613\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32614\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32615\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32616\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32617\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32618\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32619\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32620\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32621\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32622\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32623\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32716\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32717\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32718\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32719\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32720\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32721\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32722\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32712\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32713\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32715\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obt:s2_cell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] S2 cell identifier"
+        },
+        {
+          "name": "obt:proj_codes",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "obt:upstream_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 45,
+      "bbox": [
+        -118.772,
+        -56.809,
+        141.535,
+        37.973
+      ],
+      "item_count": 54359
+    },
+    "open-buildings-temporal-2023/index": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2023/index/s2_cell=01/",
+      "type": "application/x-parquet",
+      "title": "open-buildings-temporal-2023/index",
+      "roles": [
+        "data"
+      ],
+      "description": "11 files sampled for this table"
+    },
+    "open-buildings-temporal-2023": {
+      "href": "https://data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2023/items.parquet",
+      "type": "application/x-parquet",
+      "title": "items.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "table:columns": [
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "stac_extensions",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "collection",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "geometry",
+          "type": "GEOMETRY('EPSG:4326')",
+          "description": "[geometry] Footprint geometry (EPSG:4326)"
+        },
+        {
+          "name": "bbox",
+          "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+          "description": "[geometry] Bounding box (xmin, ymin, xmax, ymax)"
+        },
+        {
+          "name": "links",
+          "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+        },
+        {
+          "name": "assets",
+          "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32723\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32724\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32726\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32728\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32729\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32730\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32725\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32626\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32627\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32628\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32629\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32630\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32631\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32632\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32633\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32634\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32635\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32636\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32637\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32638\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32734\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32735\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32736\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32737\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32738\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32731\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32732\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32733\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32739\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32740\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32741\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32742\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32743\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32749\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32750\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32751\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32752\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32753\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32747\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32748\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32646\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32647\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32648\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32649\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32650\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32651\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32652\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32653\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32642\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32643\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32644\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32645\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32639\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32641\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32754\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32611\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32612\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32613\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32614\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32615\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32616\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32617\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32618\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32619\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32620\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32621\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32622\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32623\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32716\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32717\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32718\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32719\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32720\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32721\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32722\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32712\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32713\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR), \"manifest-32715\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], title VARCHAR, description VARCHAR, \"file:size\" BIGINT, \"file:checksum\" VARCHAR))"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "start_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "end_datetime",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "table:row_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "table:primary_geometry",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "obt:s2_cell",
+          "type": "VARCHAR",
+          "description": "[spatial_index] S2 cell identifier"
+        },
+        {
+          "name": "obt:proj_codes",
+          "type": "VARCHAR[]"
+        },
+        {
+          "name": "obt:upstream_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "table:row_count": 46,
+      "bbox": [
+        -118.772,
+        -56.815,
+        141.535,
+        37.973
+      ],
+      "item_count": 54566
+    }
+  },
+  "table:columns": [
+    {
+      "name": "type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "stac_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "stac_extensions",
+      "type": "VARCHAR[]"
+    },
+    {
+      "name": "id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "collection",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY('EPSG:4326')",
+      "description": "[geometry] GeoTIFF tile footprint (EPSG:4326)"
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+      "description": "[geometry] Tile bounding box (xmin, ymin, xmax, ymax)"
+    },
+    {
+      "name": "links",
+      "type": "STRUCT(rel VARCHAR, href VARCHAR, \"type\" VARCHAR)[]"
+    },
+    {
+      "name": "assets",
+      "type": "STRUCT(\"data\" STRUCT(href VARCHAR, \"type\" VARCHAR, roles VARCHAR[], \"file:size\" BIGINT, \"file:checksum\" VARCHAR, alternate STRUCT(gs STRUCT(href VARCHAR)), bands STRUCT(\"name\" VARCHAR, description VARCHAR, data_type VARCHAR, nodata DOUBLE, \"raster:scale\" DOUBLE, \"raster:offset\" DOUBLE, \"raster:spatial_resolution\" DOUBLE, \"statistics\" STRUCT(minimum BIGINT, maximum DOUBLE), unit VARCHAR)[]))"
+    },
+    {
+      "name": "datetime",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "start_datetime",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "end_datetime",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "proj:code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "proj:shape",
+      "type": "BIGINT[]"
+    },
+    {
+      "name": "proj:transform",
+      "type": "DOUBLE[]"
+    },
+    {
+      "name": "obt:location",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "obt:s2_cell",
+      "type": "VARCHAR",
+      "description": "[spatial_index] S2 cell used for partitioning"
+    },
+    {
+      "name": "obt:manifest",
+      "type": "VARCHAR"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/open-buildings-temporal/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/open-buildings-temporal",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://sites.research.google/gr/open-buildings/temporal/",
+      "type": "text/html",
+      "title": "Open Buildings 2.5D Temporal Dataset, Google Research"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (the licence this catalog applies)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Data Commons Open Database License 1.0 (the publisher's alternative licence)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://arxiv.org/abs/2310.11622",
+      "type": "text/html",
+      "title": "Sirko et al. 2023, High-Resolution Building and Road Detection from Sentinel-2"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/catalog.json",
+      "type": "text/html",
+      "title": "Google Open Buildings 2.5D Temporal in the Portolan data browser"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Open Buildings Temporal catalog icon"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/open-buildings-temporal",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/open-buildings-temporal/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/open-buildings-temporal",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "exts": {
+    "json": 435,
+    "parquet": 370,
+    "md": 98,
+    "tif": 24,
+    "png": 9
+  },
   "data_mode": null,
   "mirrors": {
     "aws-opendata-us-west-2": {
@@ -18,16 +1160,15 @@
       "prefix": "portolan-mirrors/open-buildings-temporal/"
     }
   },
-  "object_count": 936,
-  "objects_updated_at": "2026-12-25T02:59:04+00:00",
   "total_bytes": 2280246172,
-  "exts": {
-    "json": 435,
-    "parquet": 370,
-    "md": 98,
-    "tif": 24,
-    "png": 9
+  "account_id": "portolan-mirrors",
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
   },
+  "featured": 0,
+  "disabled": false,
+  "objects_updated_at": "2026-12-25T02:59:04+00:00",
   "ext_bytes": {
     "parquet": 2024633669,
     "tif": 249969546,
@@ -35,11 +1176,20 @@
     "png": 2405753,
     "md": 180516
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
-  },
-  "cataloged_at": "2026-12-28T10:55:44+00:00"
+  "product_id": "open-buildings-temporal",
+  "visibility": "public",
+  "updated_at": "2026-12-25T01:20:37.040Z",
+  "object_count": 936,
+  "created_at": "2026-12-25T01:20:37.040Z",
+  "readme": "## README.md\n# Google Open Buildings 2.5D Temporal\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/open-buildings-temporal) \u00b7 [Report a problem](https://github.com/portolan-mirrors/open-buildings-temporal/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/open-buildings-temporal)\n\nAnnual rasters of building presence, building height and fractional building counts from 2016 to\n2023, across Africa, South and South-East Asia, Latin America and the Caribbean, from Google\nResearch's [Open Buildings 2.5D Temporal Dataset](https://sites.research.google/gr/open-buildings/temporal/).\nGoogle inferred them from Sentinel-2 imagery. The rasters are at 0.5 m pixels, with an effective\nresolution of about 4 m. Google publishes them as 12.5 km GeoTIFFs in its public Cloud Storage bucket\n`gs://open-buildings-temporal-data/v1/`.\n\nThis catalog links those GeoTIFFs where they are, and copies none of them. For each year it adds:\n\n- a STAC-GeoParquet index with one row per GeoTIFF: footprint, UTM zone, transform, dates, URL, size\n  and Google's MD5. It is partitioned by S2 cell, so a query reads only the region it needs;\n- three overview COGs at about 1.2 km: buildings per km\u00b2, the change against 2016, and built volume\n  per m\u00b2 of ground (see [Maps](#maps));\n- STAC metadata and agent guides that say how to mask and use the three bands.\n\n| Year | Collection | Docs |\n|---|---|---|\n| 2016 | [open-buildings-temporal-2016](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2016/collection.json) | [README](open-buildings-temporal-2016/README.md) \u00b7 [AGENTS](open-buildings-temporal-2016/AGENTS.md) |\n| 2017 | [open-buildings-temporal-2017](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2017/collection.json) | [README](open-buildings-temporal-2017/README.md) \u00b7 [AGENTS](open-buildings-temporal-2017/AGENTS.md) |\n| 2018 | [open-buildings-temporal-2018](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2018/collection.json) | [README](open-buildings-temporal-2018/README.md) \u00b7 [AGENTS](open-buildings-temporal-2018/AGENTS.md) |\n| 2019 | [open-buildings-temporal-2019](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2019/collection.json) | [README](open-buildings-temporal-2019/README.md) \u00b7 [AGENTS](open-buildings-temporal-2019/AGENTS.md) |\n| 2020 | [open-buildings-temporal-2020](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2020/collection.json) | [README](open-buildings-temporal-2020/README.md) \u00b7 [AGENTS](open-buildings-temporal-2020/AGENTS.md) |\n| 2021 | [open-buildings-temporal-2021](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2021/collection.json) | [README](open-buildings-temporal-2021/README.md) \u00b7 [AGENTS](open-buildings-temporal-2021/AGENTS.md) |\n| 2022 | [open-buildings-temporal-2022](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2022/collection.json) | [README](open-buildings-temporal-2022/README.md) \u00b7 [AGENTS](open-buildings-temporal-2022/AGENTS.md) |\n| 2023 | [open-buildings-temporal-2023](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/open-buildings-temporal-2023/collection.json) | [README](open-buildings-temporal-2023/README.md) \u00b7 [AGENTS](open-buildings-temporal-2023/AGENTS.md) |\n\nRead the [agent guide](AGENTS.md) for queries and the quirks of the bands. Browse it in the\n[data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/open-buildings-temporal/catalog.json).\n\n<!-- generated: maps (tools/make_catalog.py) -->\n## Maps\n\nEach year has three overview COGs at about 1.2 km, built from each GeoTIFF's 13 px internal overview,\nand a style for each.\n\n**Buildings per km\u00b2** (`overview.tif`, the default style): the building_fractional_count band summed\nper km\u00b2, a proxy for buildings per km\u00b2 (see [AGENTS.md](AGENTS.md#quirks-a-query-will-hit)).\n\n| Sum per km\u00b2 | Colour |\n|---|---|\n| 1 to 10 | `#fff5cc` |\n| 10 to 50 | `#fed976` |\n| 50 to 200 | `#fd8d3c` |\n| 200 to 1,000 | `#e31a1c` |\n| 1,000 to 3,000 | `#b10026` |\n| 3,000 or more | `#67000d` |\n\n**Change against 2016** (`change.tif`): that sum minus the 2016 sum (for 2016, 2023 minus 2016).\n\n| Change per km\u00b2 | Colour |\n|---|---|\n| below -200 | `#2166ac` |\n| -200 to -50 | `#67a9cf` |\n| -50 to -10 | `#d1e5f0` |\n| -10 to 10 | transparent |\n| 10 to 50 | `#fddbc7` |\n| 50 to 200 | `#ef8a62` |\n| 200 or more | `#b2182b` |\n\n**Built volume per m\u00b2 of ground** (`volume.tif`): the building_height band averaged over every\npixel, unmasked. Height was 0 off buildings in every tile this mirror sampled (Google does not say\nso), so this estimates m\u00b3 of building per m\u00b2 of ground.\n\n| m\u00b3 per m\u00b2 | Colour |\n|---|---|\n| 0.01 to 0.05 | `#edf8fb` |\n| 0.05 to 0.2 | `#bfd3e6` |\n| 0.2 to 0.5 | `#9ebcda` |\n| 0.5 to 1 | `#8c96c6` |\n| 1 to 3 | `#8856a7` |\n| 3 or more | `#810f7c` |\n<!-- /generated: maps -->\n\n## Licence\n\nGoogle shares the data under both [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode)\nand the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), at the user's choice. **This\ncatalog applies CC BY 4.0.** You can still take the same data from Google under the ODbL instead,\nfor example to combine it with OpenStreetMap. Attribute as: Google Open Buildings 2.5D Temporal\nDataset, Google Research, CC BY 4.0. Leverages Copernicus Sentinel-2 data (2016-2023) processed by\nthe European Space Agency. Google's dataset page also carries a liability disclaimer.\n\n## Provenance\n\nBuilt from Google's own v1 manifests and the bucket listing, by the scripts in the\n[source repository](https://github.com/portolan-mirrors/open-buildings-temporal). A weekly job\nchecks the bucket for changed manifests and for a new release, and rebuilds only what changed.\n\nThe tile index joins Google's Earth Engine ingestion manifests for each year\n(`v1/manifests/*_<year>_06_30.json`) to the bucket listing, for each file's size, MD5 and\ngeneration. The build fails unless every manifest tile is in the bucket and every GeoTIFF is in\nexactly one manifest. The overviews come from each GeoTIFF's own 13 px internal overview, read with\ntwo small range requests per file; nothing is resampled from full resolution.\n\n## Citation\n\nW. Sirko, E. A. Brempong, J. T. C. Marcos, A. Annkah, A. Korme, M. A. Hassen, K. Sapkota, T. Shekel,\nA. Diack, S. Nevo, J. Hickey, J. Quinn. [High-Resolution Building and Road Detection from\nSentinel-2](https://arxiv.org/abs/2310.11622), 2023.\n\n## Contact\n\nThis mirror: nissim@radiant.earth, or the [issue tracker](https://github.com/portolan-mirrors/open-buildings-temporal/issues).\nThe data: Google's Open Buildings team, through the [dataset page](https://sites.research.google/gr/open-buildings/temporal/).\n",
+  "_review": [
+    "providers: role [producer] for 'European Space Agency' is an AI guess \u2014 Assumed producer of the Copernicus Sentinel-2 source imagery; the README says the data leverages Sentinel-2 data processed by ESA.. Verify before flipping to _state: reviewed.",
+    "providers: role [processor] for 'Portolan Mirrors' is an AI guess \u2014 Assumed from the portolan-mirrors repository whose scripts build the indexes, overviews and STAC metadata.. Verify before flipping to _state: reviewed.",
+    "extent.temporal: ['2016-01-02T08:00:00Z', '2023-12-27T08:00:00Z'] (probe sample) widened to ['2016-01-01T00:00:00Z', '2023-12-27T08:00:00Z'] using README-stated coverage ['2016', '2023'].",
+    "summaries.item_count: parts overlap, so this is max(part), not the sum \u2014 open-buildings-temporal-2016/ 47411, open-buildings-temporal-2017/ 47435, open-buildings-temporal-2018/ 53953, open-buildings-temporal-2019/ 53614, open-buildings-temporal-2020/ 53474, open-buildings-temporal-2021/ 53731, open-buildings-temporal-2022/ 54359, open-buildings-temporal-2023/ 54566. Sum them only once the parts are known to be disjoint."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-02T09:06:28+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
