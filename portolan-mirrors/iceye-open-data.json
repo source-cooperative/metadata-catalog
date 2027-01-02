@@ -1,16 +1,182 @@
 {
   "schema_version": 1,
-  "account_id": "portolan-mirrors",
-  "product_id": "iceye-open-data",
-  "title": "ICEYE SAR Open Data (X-band SAR), Portolan catalog",
-  "description": "A Portolan catalog of ICEYE's SAR Open Data: X-band SAR scenes in ten imaging modes (Spot, Spot Fine, Spot Precise, Spot Extended Area, Dwell, Dwell Fine, Dwell Precise, Stripmap, Scan, Scan Wide) and a Tenerife interferometric stack, with GRD, SLC, CSI, VID and quicklook products. One collection per mode, with stac-geoparquet item indexes, footprint maps and overview mosaics. The imagery stays in ICEYE's AWS open data bucket and is linked in place. Data license: CC BY 4.0, ICEYE. Contact: nissim@radiant.earth. Source: https://github.com/portolan-mirrors/iceye-open-data",
-  "keywords": [],
-  "created_at": "2026-12-25T02:46:27.361Z",
-  "updated_at": "2026-12-25T02:46:27.361Z",
-  "visibility": "public",
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "id": "portolan-mirrors/iceye-open-data",
+  "title": "ICEYE SAR Open Data (X-band SAR)",
+  "description": "X-band synthetic aperture radar (SAR) satellite scenes from ICEYE's Open Data initiative, covering ten imaging modes and a Tenerife interferometric stack, with ground-range (GRD), complex (SLC), sub-aperture and quicklook products. This Portolan mirror catalogs the scenes as STAC items that link to ICEYE's files in place, adding checksums, GeoParquet item indexes, footprint tiles, overviews and map-ready images.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "synthetic-aperture-radar",
+    "radar",
+    "satellite-imagery",
+    "remote-sensing",
+    "cloud-optimized-geotiff",
+    "interferometry",
+    "global-coverage"
+  ],
+  "providers": [
+    {
+      "name": "ICEYE",
+      "roles": [
+        "producer",
+        "licensor",
+        "host"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/iceye-open-data"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -175.4266019,
+          -78.6355913,
+          179.2552217,
+          82.7523612
+        ],
+        [
+          -175.4266019,
+          -78.6355913,
+          179.2552217,
+          82.7523612
+        ],
+        [
+          -175.4259346,
+          -78.6354931,
+          141.8197873,
+          39.0683477
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2023-05-17T00:00:00Z",
+          "2026-11-25T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "assets": {
+    "iceye-sar-by-mode": {
+      "href": "https://data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/",
+      "type": "image/tiff; application=geotiff",
+      "title": "iceye-sar-by-mode/ (10 \u00d7 .tif)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -175.4266019,
+        -78.6355913,
+        179.2552217,
+        82.7523612
+      ]
+    },
+    "visuals": {
+      "href": "https://data.source.coop/portolan-mirrors/iceye-open-data/visuals/",
+      "type": "image/tiff; application=geotiff",
+      "title": "visuals/ (728 \u00d7 .tif)",
+      "roles": [
+        "data"
+      ],
+      "bbox": [
+        -175.4259346,
+        -78.6354931,
+        141.8197873,
+        39.0683477
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://source.coop/portolan-mirrors/iceye-open-data/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://source.coop/portolan-mirrors/iceye-open-data",
+      "title": "Source Cooperative product page"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/logo.png",
+      "type": "image/png",
+      "title": "ICEYE SAR Open Data mirror"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "via",
+      "href": "https://registry.opendata.aws/iceye-opendata/",
+      "type": "text/html",
+      "title": "ICEYE Open Data on the Registry of Open Data on AWS"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://iceye-open-data-catalog.s3.amazonaws.com/catalog.json",
+      "type": "application/json",
+      "title": "Upstream static STAC catalog (ICEYE)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/catalog.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/iceye-open-data",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/iceye-open-data/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/iceye-open-data",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "objects_updated_at": "2026-12-25T09:51:59+00:00",
   "disabled": false,
-  "featured": 0,
-  "data_mode": null,
+  "updated_at": "2026-12-25T02:46:27.361Z",
+  "account_id": "portolan-mirrors",
   "mirrors": {
     "aws-opendata-us-west-2": {
       "connection_id": "aws-opendata-us-west-2",
@@ -19,16 +185,13 @@
     }
   },
   "object_count": 2856,
-  "objects_updated_at": "2026-12-25T09:51:59+00:00",
-  "total_bytes": 3335632776,
-  "exts": {
-    "json": 1213,
-    "md": 856,
-    "tif": 739,
-    "parquet": 25,
-    "png": 12,
-    "pmtiles": 11
+  "product_id": "iceye-open-data",
+  "created_at": "2026-12-25T02:46:27.361Z",
+  "_source": {
+    "source_coop_api": true,
+    "s3_inventory": true
   },
+  "total_bytes": 3335632776,
   "ext_bytes": {
     "tif": 3304054695,
     "pmtiles": 9934972,
@@ -37,11 +200,23 @@
     "parquet": 3370765,
     "md": 969401
   },
-  "store_format": null,
-  "_state": "seed",
-  "_source": {
-    "source_coop_api": true,
-    "s3_inventory": true
+  "data_mode": null,
+  "visibility": "public",
+  "featured": 0,
+  "exts": {
+    "json": 1213,
+    "md": 856,
+    "tif": 739,
+    "parquet": 25,
+    "png": 12,
+    "pmtiles": 11
   },
-  "cataloged_at": "2026-12-28T10:55:35+00:00"
+  "readme": "## README.md\n# ICEYE SAR Open Data (X-band SAR)\n\n[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/catalog.json) \u00b7 [Source repository](https://github.com/portolan-mirrors/iceye-open-data) \u00b7 [Report a problem](https://github.com/portolan-mirrors/iceye-open-data/issues) \u00b7 [Hosting repository](https://source.coop/portolan-mirrors/iceye-open-data)\n\n[ICEYE](https://www.iceye.com/) operates a constellation of small X-band\nsynthetic aperture radar (SAR) satellites, which image the ground\n\"regardless of time of day or weather conditions\". Through its\n[Open Data initiative](https://www.iceye.com/open-data-initiative), ICEYE\npublishes \"a curated selection of SAR imagery\" \"to promote research,\ninnovation, and education\", in an AWS bucket with a static STAC catalog;\nICEYE names \"natural disasters, climate monitoring, infrastructure, and\nmore\" as what the imagery informs\n([Registry of Open Data on AWS](https://registry.opendata.aws/iceye-opendata/)).\nThe items carry no place names or subjects: find scenes by footprint.\n\nThis catalog is a Portolan mirror of that archive. Each scene is a STAC item\nwhose assets are ICEYE's product files: the GRD (ground-range amplitude), the\nSLC (complex slant-range image, for interferometry) on most scenes, the\nCSI and VID sub-aperture products on Dwell and most Spot scenes, and a\nquicklook. The files\nstay in ICEYE's bucket and are linked in place; this mirror adds checksums,\nitem indexes in GeoParquet, footprint tiles, overviews and documentation,\nand one map-ready image per scene (`visual`, below).\nAgents and scripts start at the [agent guide](AGENTS.md).\n\n## Collections\n\nThe scenes are grouped as ICEYE groups them: one collection per imaging mode\nunder [ICEYE SAR scenes by imaging mode](https://source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/README.md),\nand the Tenerife interferometric stack under\n[ICEYE SAR interferometric stacks](https://source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-stacks/README.md).\n\n| Collection | Id | Items | Acquired (UTC) |\n|---|---|---|---|\n| [ICEYE SAR scenes, Dwell mode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/iceye-sar-dwell/collection.json) | `iceye-sar-dwell` | 140 | 2023-07-13 to 2026-11-25 |\n| [ICEYE SAR scenes, Dwell Fine mode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/iceye-sar-dwell-fine/collection.json) | `iceye-sar-dwell-fine` | 107 | 2023-12-25 to 2026-09-22 |\n| [ICEYE SAR scenes, Dwell Precise mode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/iceye-sar-dwell-precise/collection.json) | `iceye-sar-dwell-precise` | 62 | 2024-05-14 to 2026-11-18 |\n| [ICEYE SAR scenes, Scan mode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/iceye-sar-scan/collection.json) | `iceye-sar-scan` | 32 | 2024-01-31 to 2026-09-25 |\n| [ICEYE SAR scenes, Scan Wide mode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/iceye-sar-scan-wide/collection.json) | `iceye-sar-scan-wide` | 9 | 2025-05-04 to 2026-08-29 |\n| [ICEYE SAR scenes, Spot mode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/iceye-sar-spot/collection.json) | `iceye-sar-spot` | 31 | 2023-11-29 to 2026-09-11 |\n| [ICEYE SAR scenes, Spot Extended Area mode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/iceye-sar-spot-extended-area/collection.json) | `iceye-sar-spot-extended-area` | 86 | 2023-05-17 to 2026-09-22 |\n| [ICEYE SAR scenes, Spot Fine mode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/iceye-sar-spot-fine/collection.json) | `iceye-sar-spot-fine` | 85 | 2024-05-16 to 2026-09-22 |\n| [ICEYE SAR scenes, Spot Precise mode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/iceye-sar-spot-precise/collection.json) | `iceye-sar-spot-precise` | 34 | 2025-11-07 to 2025-11-10 |\n| [ICEYE SAR interferometric stack: Tenerife](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-stacks/iceye-sar-stack-tenerife/collection.json) | `iceye-sar-stack-tenerife` | 37 | 2026-02-11 to 2026-03-01 |\n| [ICEYE SAR scenes, Strip mode](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/iceye-open-data/iceye-sar-by-mode/iceye-sar-stripmap/collection.json) | `iceye-sar-stripmap` | 123 | 2023-10-02 to 2026-09-23 |\n\nEach collection's README describes its imaging mode, and its item index\n(`items.parquet`) holds one row per item. Inside a collection, items are\ngrouped by acquisition year and then UTC date.\n\n## Product types\n\nICEYE's [data product specification](https://sar.iceye.com/latest/productspecification/dataproducts/)\ndefines the products. The asset keys are the ones ICEYE's items use.\n\n| Product | Asset key | What it is |\n|---|---|---|\n| GRD, Ground Range Detected | `grd-cog` | Amplitude image projected to ground range on the WGS84 ellipsoid. One band. The product to look at. |\n| SLC, Single Look Complex | `slc-cog` | Complex image in the slant plane, the satellite's acquisition geometry. Two bands. Keeps the phase, for interferometry and coherent change detection. |\n| CSI, Colorized Sub-aperture Image | `csi-cog` | RGB composite of 13 colored sub-aperture images; motion and material show as color. On Dwell, Spot, Spot Precise and most Spot Fine scenes. |\n| VID, SAR video | `vid-cog`, `vid-mp4` | 25 sub-aperture frames, as a 25-band COG and an MP4. Same scenes as CSI. |\n| QLK, quicklook | `qlk-cog`, `qlk-kml` | Reduced-resolution 8-bit preview of the GRD. |\n| Map image (this mirror's) | `visual` | The GRD as calibrated beta0 in dB, warped to Web Mercator, 8-bit RGBA, at most 2,048 pixels a side. Derived by this mirror and hosted with the catalog, because ICEYE's rasters carry ground control points and no geotransform, which web maps cannot draw. For display, not for measurement. |\n| Metadata | `grd-json`, `slc-json`, ... | ICEYE's JSON metadata for each product: acquisition, orbit and processing values; the SLC's also carries an RPC model. |\n| CPHD, SICD, SIDD | `cphd`, `sicd`, `sidd` | Phase history and NGA-format complex and detected images, on a few scenes. |\n| Pair products | `coherence`, `interferogram`, `cca`, `ccc-*`, `mtc` | Tenerife stack only: interferometric and change products from two or three scenes. |\n\n## How this mirror stays current\n\nICEYE says \"new data is added frequently\". A weekly job in the\n[source repository](https://github.com/portolan-mirrors/iceye-open-data)\nlists ICEYE's bucket, and when the listing changed it rebuilds the catalog,\nhashes the new files and republishes what changed. Each collection's\n`updated` field is the time of the sync that last changed its items.\n\n## Changes from upstream\n\n- The `iceye-sar` collection, which links every item a second time, is not\n  mirrored: the mode and stack collections hold each item once.\n- ICEYE's collections give a whole-world extent starting 2020-01-01. This\n  mirror computes each extent from its items.\n- Upstream item links that are not items are not mirrored: a footprint summary file linked as an item (`iceye-sar: stac-items/summary/000-iceye-sar-collection-footprints.json`).\n- Items declare SAR extension v1.3.0, which lets each product asset carry\n  its own `sar:product_type`, and the file extension, for the sizes and\n  sha256 checksums this mirror computed. The `sar.iceye.com` product-spec\n  schemas are dropped from the items: they require `iceye:*` fields that\n  only the per-product metadata JSON carries.\n- The upstream `raster:bands` (raster extension v1.0.0, in the item\n  properties, with `ui16` for `uint16` in some items) becomes `bands` on\n  the GRD asset, under raster extension v2.0.0.\n- Assets get a description, and GeoTIFFs that pass a COG validation get the\n  cloud-optimized media type.\n\n## License\n\nICEYE publishes the data under\n[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)\n(`CC-BY-4.0`): use, modification and redistribution are allowed, including\ncommercially, with attribution to ICEYE\n([open data documentation](https://sar.iceye.com/latest/opendata/opendata/)).\nAttribute as \"ICEYE, CC BY 4.0\".\n\n## Provenance\n\nProducer and licensor: ICEYE. Upstream catalog:\n[iceye-open-data-catalog](https://iceye-open-data-catalog.s3.amazonaws.com/catalog.json)\nin `us-west-2`. Mirror host: Portolan Mirrors on\n[Source Cooperative](https://source.coop/portolan-mirrors/iceye-open-data),\ncontact nissim@radiant.earth. This mirror is not affiliated with ICEYE.\n",
+  "_review": [
+    "extent.temporal: None (probe sample) widened to ['2023-05-17T00:00:00Z', '2026-11-25T00:00:00Z'] using README-stated coverage ['2023-05-17', '2026-11-25']."
+  ],
+  "_state": "drafted",
+  "cataloged_at": "2027-01-02T09:07:39+00:00",
+  "_source_format": "stac",
+  "store_format": null
 }
